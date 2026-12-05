@@ -11,7 +11,7 @@ struct EmailCodeLoginView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Intră cu un cod")
+            Text(L("Intră cu un cod"))
                 .font(.poppins(.light, size: 30))
                 .foregroundStyle(Color.spocoiInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -25,12 +25,12 @@ struct EmailCodeLoginView: View {
                 .disabled(codeSent)
 
             if codeSent {
-                TextField("Codul din email", text: $code)
+                TextField(L("Codul din email"), text: $code)
                     .textContentType(.oneTimeCode)
                     .keyboardType(.numberPad)
                     .spocoiField()
 
-                Text("Am trimis un cod pe \(email). Verifică și emailurile nedorite.")
+                Text(L("Am trimis un cod pe %@. Verifică și emailurile nedorite.", email))
                     .font(.poppins(size: 13))
                     .foregroundStyle(Color.spocoiMuted)
             }
@@ -54,7 +54,7 @@ struct EmailCodeLoginView: View {
                 if authStore.isLoading {
                     ProgressView().tint(Color.spocoiOnBrand)
                 } else {
-                    Text(codeSent ? "Confirmă codul" : "Trimite codul")
+                    Text(codeSent ? L("Confirmă codul") : L("Trimite codul"))
                 }
             }
             .buttonStyle(.spocoiPrimary)

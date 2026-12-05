@@ -62,6 +62,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     .eq("id", user.id)
     .single();
   const tier = profile?.tier ?? "free";
+
+  // A message can only go into a conversation of the sender's own.
+  const { data: owned } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("id", conversationId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!owned) return NextResponse.json({ status: "error", reason: "not-found" }, { status: 404 });
+
   const region = (profile?.region as Region | null) ?? resolveRegion(undefined);
   // Who to call depends on where the person is now, not where they signed up.
   const crisisZone = resolveCrisisZone(request.headers.get(GEO_COUNTRY_HEADER), region);
@@ -77,12 +87,17 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     memoryEntries = data ?? [];
   }
 
-  const rateLimit = await checkRateLimit(supabase, user.id, tier);
-  if (rateLimit.limited) {
-    return NextResponse.json({ status: "rate-limited", reason: rateLimit.reason });
-  }
-  if (await isPlatformCapExceeded(tier)) {
-    return NextResponse.json({ status: "rate-limited", reason: "platform" });
+  // Someone in crisis always gets the emergency numbers, whatever their
+  // message count: that reply costs nothing and must never be withheld.
+  const isCrisis = containsCrisisSignal(trimmed);
+  if (!isCrisis) {
+    const rateLimit = await checkRateLimit(supabase, user.id, tier);
+    if (rateLimit.limited) {
+      return NextResponse.json({ status: "rate-limited", reason: rateLimit.reason });
+    }
+    if (await isPlatformCapExceeded(tier)) {
+      return NextResponse.json({ status: "rate-limited", reason: "platform" });
+    }
   }
 
   const { data: userMessage, error: insertError } = await supabase
@@ -97,7 +112,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   }
 
   let replyText: string;
-  if (containsCrisisSignal(trimmed)) {
+  if (isCrisis) {
     replyText = buildCrisisReply(crisisZone, locale);
   } else {
     const { data: recent } = await supabase

@@ -15,6 +15,7 @@ struct SpocoiApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(\.locale, LanguageStore.shared.locale)
                 .environment(authStore)
                 .environment(subscriptionStore)
         }

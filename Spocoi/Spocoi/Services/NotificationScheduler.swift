@@ -22,22 +22,22 @@ enum NotificationScheduler {
 
     /// Same calm, non-pressuring register throughout — never "you haven't
     /// checked in", never guilt, never urgency.
-    static let reminderBodies = [
-        "O clipă pentru tine, când vrei — fără grabă.",
-        "Dacă ai un gând care te apasă, sunt aici.",
-        "Uneori ajută doar să pui în cuvinte ce simți.",
-        "Nicio presiune — doar o invitație, dacă ai chef de vorbă.",
-        "Cum a fost ziua ta? Poți spune aici, dacă vrei.",
-        "Un minut pentru tine, dacă simți nevoia.",
-        "Ești binevenit oricând ai nevoie să vorbești.",
-        "Nu trebuie să fie ceva anume — poți doar să scrii ce ai pe suflet.",
-        "Dacă vrei o pauză să te asculți pe tine, sunt aici.",
-        "O seară liniștită începe uneori cu un gând pus deoparte.",
-        "Dacă ziua a fost grea, poți lăsa puțin din greutate aici.",
-        "Nu e nicio grabă — doar o amintire că poți vorbi oricând.",
-        "Câteva minute cu tine însuți, dacă ai chef azi.",
-        "Sunt aici, fără așteptări, dacă vrei să spui ceva.",
-    ]
+    static var reminderBodies: [String] { [
+        L("O clipă pentru tine, când vrei — fără grabă."),
+        L("Dacă ai un gând care te apasă, sunt aici."),
+        L("Uneori ajută doar să pui în cuvinte ce simți."),
+        L("Nicio presiune — doar o invitație, dacă ai chef de vorbă."),
+        L("Cum a fost ziua ta? Poți spune aici, dacă vrei."),
+        L("Un minut pentru tine, dacă simți nevoia."),
+        L("Ești binevenit oricând ai nevoie să vorbești."),
+        L("Nu trebuie să fie ceva anume — poți doar să scrii ce ai pe suflet."),
+        L("Dacă vrei o pauză să te asculți pe tine, sunt aici."),
+        L("O seară liniștită începe uneori cu un gând pus deoparte."),
+        L("Dacă ziua a fost grea, poți lăsa puțin din greutate aici."),
+        L("Nu e nicio grabă — doar o amintire că poți vorbi oricând."),
+        L("Câteva minute cu tine însuți, dacă ai chef azi."),
+        L("Sunt aici, fără așteptări, dacă vrei să spui ceva."),
+    ] }
 
     @discardableResult
     static func requestAuthorizationIfNeeded() async -> Bool {

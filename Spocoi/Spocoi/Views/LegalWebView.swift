@@ -29,7 +29,7 @@ struct LegalWebScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Închide") { dismiss() }
+                        Button(L("Închide")) { dismiss() }
                     }
                 }
         }

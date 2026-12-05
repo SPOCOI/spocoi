@@ -45,10 +45,10 @@ struct PaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Mai mult spațiu să vorbești")
+                        Text(L("Mai mult spațiu să vorbești"))
                             .font(.poppins(.light, size: 30))
                             .foregroundStyle(Color.spocoiInk)
-                        Text("Gratuit ai 30 de mesaje pe zi. Un plan plătit îți ridică limita.")
+                        Text(L("Gratuit ai 30 de mesaje pe zi. Un plan plătit îți ridică limita."))
                             .font(.poppins(size: 14))
                             .lineSpacing(3)
                             .foregroundStyle(Color.spocoiMuted)
@@ -56,11 +56,11 @@ struct PaywallView: View {
                     .padding(.bottom, 4)
 
                     if hasWebSubscription {
-                        notice("Ai deja un abonament activ, gestionat pe spocoi.com.")
+                        notice(L("Ai deja un abonament activ, gestionat pe spocoi.com."))
                     } else if subscriptionStore.isLoadingProducts {
                         ProgressView().tint(Color.spocoiMuted).frame(maxWidth: .infinity).padding(.vertical, 40)
                     } else if subscriptionStore.products.isEmpty {
-                        notice("Planurile nu sunt disponibile momentan. Încearcă mai târziu.")
+                        notice(L("Planurile nu sunt disponibile momentan. Încearcă mai târziu."))
                     } else {
                         VStack(spacing: 12) {
                             ForEach(subscriptionStore.products, id: \.id) { product in
@@ -78,11 +78,11 @@ struct PaywallView: View {
                     disclosure
 
                     HStack(spacing: 20) {
-                        Button("Restaurează achizițiile") {
+                        Button(L("Restaurează achizițiile")) {
                             Task { await subscriptionStore.restore() }
                         }
-                        Button("Termeni") { legalScreen = .terms }
-                        Button("Confidențialitate") { legalScreen = .privacy }
+                        Button(L("Termeni")) { legalScreen = .terms }
+                        Button(L("Confidențialitate")) { legalScreen = .privacy }
                     }
                     .font(.poppins(.medium, size: 13))
                     .foregroundStyle(Color.spocoiMuted)
@@ -100,9 +100,9 @@ struct PaywallView: View {
                         if subscriptionStore.isPurchasing {
                             ProgressView().tint(Color.spocoiOnBrand)
                         } else if selectedIsCurrent {
-                            Text("Acesta e planul tău")
+                            Text(L("Acesta e planul tău"))
                         } else {
-                            Text("Alege \(Self.tierByProduct[selectedProduct.id]?.name ?? selectedProduct.displayName), \(selectedProduct.displayPrice) pe lună")
+                            Text(L("Alege %@, %@ pe lună", Self.tierByProduct[selectedProduct.id]?.name ?? selectedProduct.displayName, selectedProduct.displayPrice))
                         }
                     }
                     .buttonStyle(.spocoiPrimary)
@@ -116,7 +116,7 @@ struct PaywallView: View {
             .sensoryFeedback(.selection, trigger: selectedProduct?.id)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Închide") { dismiss() }
+                    Button(L("Închide")) { dismiss() }
                 }
             }
             .sheet(item: $legalScreen) { document in
@@ -145,7 +145,7 @@ struct PaywallView: View {
                         .font(.poppins(.semibold, size: 17))
                         .foregroundStyle(Color.spocoiInk)
                     if let messages = info?.messages {
-                        Text(isCurrent ? "Planul tău acum" : "\(messages) de mesaje pe zi")
+                        Text(isCurrent ? L("Planul tău acum") : L("%@ de mesaje pe zi", messages.formatted(.number.locale(LanguageStore.shared.locale))))
                             .font(.poppins(size: 13))
                             .foregroundStyle(Color.spocoiMuted)
                     }
@@ -155,7 +155,7 @@ struct PaywallView: View {
                     Text(product.displayPrice)
                         .font(.poppins(.semibold, size: 16))
                         .foregroundStyle(Color.spocoiInk)
-                    Text("pe lună")
+                    Text(L("pe lună"))
                         .font(.poppins(size: 12))
                         .foregroundStyle(Color.spocoiMuted)
                 }
@@ -182,7 +182,7 @@ struct PaywallView: View {
 
     /// Required by App Review for auto-renewable subscriptions.
     private var disclosure: some View {
-        Text("Abonamentul se reînnoiește automat în fiecare lună, la prețul afișat, până îl anulezi. Plata se face prin contul tău Apple. Îl poți anula oricând din Setări → numele tău → Abonamente, cu cel puțin 24 de ore înainte de reînnoire.")
+        Text(L("Abonamentul se reînnoiește automat în fiecare lună, la prețul afișat, până îl anulezi. Plata se face prin contul tău Apple. Îl poți anula oricând din Setări → numele tău → Abonamente, cu cel puțin 24 de ore înainte de reînnoire."))
             .font(.poppins(size: 12))
             .lineSpacing(3)
             .foregroundStyle(Color.spocoiMuted)

@@ -27,7 +27,7 @@ struct LoginView: View {
                                         .font(.poppins(.bold, size: 22))
                                         .foregroundStyle(.white)
                                 }
-                                Text("Un loc liniștit\nîn care să vorbești.")
+                                Text(L("Un loc liniștit\nîn care să vorbești."))
                                     .font(.poppins(.light, size: 22))
                                     .lineSpacing(2)
                                     .foregroundStyle(.white.opacity(0.92))
@@ -46,7 +46,7 @@ struct LoginView: View {
                         .autocorrectionDisabled()
                         .spocoiField()
 
-                    SecureField("Parolă", text: $password)
+                    SecureField(L("Parolă"), text: $password)
                         .textContentType(.password)
                         .spocoiField()
 
@@ -63,7 +63,7 @@ struct LoginView: View {
                         if authStore.isLoading {
                             ProgressView().tint(Color.spocoiOnBrand)
                         } else {
-                            Text("Intră în cont")
+                            Text(L("Intră în cont"))
                         }
                     }
                     .buttonStyle(.spocoiPrimary)
@@ -72,7 +72,7 @@ struct LoginView: View {
 
                     HStack(spacing: 12) {
                         Rectangle().fill(Color.spocoiHairline).frame(height: 1)
-                        Text("sau")
+                        Text(L("sau"))
                             .font(.poppins(size: 13))
                             .foregroundStyle(Color.spocoiMuted)
                         Rectangle().fill(Color.spocoiHairline).frame(height: 1)
@@ -97,17 +97,17 @@ struct LoginView: View {
                     .frame(height: 54)
                     .clipShape(Capsule())
 
-                    Button("Continuă cu Google") {
+                    Button(L("Continuă cu Google")) {
                         Task { await authStore.signInWithGoogle() }
                     }
                     .buttonStyle(.spocoiQuiet)
                     .disabled(authStore.isLoading)
 
                     VStack(spacing: 16) {
-                        Button("Intră cu un cod primit pe email") {
+                        Button(L("Intră cu un cod primit pe email")) {
                             showEmailCode = true
                         }
-                        Button("Nu ai cont? Creează unul") {
+                        Button(L("Nu ai cont? Creează unul")) {
                             showSignup = true
                         }
                     }

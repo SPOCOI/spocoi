@@ -1,0 +1,3207 @@
+{
+  "sourceLanguage": "ro",
+  "strings": {
+    "%@ de mesaje pe zi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ messages a day"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de mesaje pe zi"
+          }
+        }
+      }
+    },
+    "%@ din %@ de mesaje azi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@ messages today"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ din %@ de mesaje azi"
+          }
+        }
+      }
+    },
+    "A apărut o eroare.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A apărut o eroare."
+          }
+        }
+      }
+    },
+    "Abonament": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonament"
+          }
+        }
+      }
+    },
+    "Abonament gestionat pe spocoi.com": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan managed on spocoi.com"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonament gestionat pe spocoi.com"
+          }
+        }
+      }
+    },
+    "Abonamentul din App Store nu se anulează singur. Anulează-l din Setări, la numele tău, Abonamente.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your App Store subscription doesn't cancel itself. Cancel it in Settings, under your name, Subscriptions."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonamentul din App Store nu se anulează singur. Anulează-l din Setări, la numele tău, Abonamente."
+          }
+        }
+      }
+    },
+    "Abonamentul se reînnoiește automat în fiecare lună, la prețul afișat, până îl anulezi. Plata se face prin contul tău Apple. Îl poți anula oricând din Setări → numele tău → Abonamente, cu cel puțin 24 de ore înainte de reînnoire.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plan renews automatically every month at the price shown, until you cancel. Payment goes through your Apple account. You can cancel at any time in Settings → your name → Subscriptions, at least 24 hours before renewal."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonamentul se reînnoiește automat în fiecare lună, la prețul afișat, până îl anulezi. Plata se face prin contul tău Apple. Îl poți anula oricând din Setări → numele tău → Abonamente, cu cel puțin 24 de ore înainte de reînnoire."
+          }
+        }
+      }
+    },
+    "Acasă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acasă"
+          }
+        }
+      }
+    },
+    "Acesta e planul tău": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is your plan"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acesta e planul tău"
+          }
+        }
+      }
+    },
+    "Achizițiile nu au putut fi restaurate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your purchases couldn't be restored."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achizițiile nu au putut fi restaurate."
+          }
+        }
+      }
+    },
+    "Ai ajuns la limita de mesaje de azi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've reached today's message limit"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai ajuns la limita de mesaje de azi"
+          }
+        }
+      }
+    },
+    "Ai deja un abonament activ pe spocoi.com. Scrie-ne și rezolvăm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have an active plan on spocoi.com. Write to us and we'll sort it out."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai deja un abonament activ pe spocoi.com. Scrie-ne și rezolvăm."
+          }
+        }
+      }
+    },
+    "Ai deja un abonament activ, gestionat pe spocoi.com.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have an active plan, managed on spocoi.com."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai deja un abonament activ, gestionat pe spocoi.com."
+          }
+        }
+      }
+    },
+    "Ai nevoie de ajutor acum?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Need help right now?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai nevoie de ajutor acum?"
+          }
+        }
+      }
+    },
+    "Ai notat deja cum te simți azi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've already noted how you feel today."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai notat deja cum te simți azi."
+          }
+        }
+      }
+    },
+    "Ai trimis multe mesaje la rând. Mai încearcă într-un minut.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've sent many messages in a row. Try again in a minute."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai trimis multe mesaje la rând. Mai încearcă într-un minut."
+          }
+        }
+      }
+    },
+    "Aici ești acum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are here now"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aici ești acum"
+          }
+        }
+      }
+    },
+    "Alege %@, %@ pe lună": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose %@, %@ a month"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege %@, %@ pe lună"
+          }
+        }
+      }
+    },
+    "Alege din galerie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from your photos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege din galerie"
+          }
+        }
+      }
+    },
+    "Am avut o zi grea.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I've had a hard day."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am avut o zi grea."
+          }
+        }
+      }
+    },
+    "Am trimis un cod pe %@. Verifică și emailurile nedorite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We sent a code to %@. Check your spam folder too."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am trimis un cod pe %@. Verifică și emailurile nedorite."
+          }
+        }
+      }
+    },
+    "Am văzut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am văzut"
+          }
+        }
+      }
+    },
+    "Amintire zilnică": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminder"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amintire zilnică"
+          }
+        }
+      }
+    },
+    "Amintiri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amintiri"
+          }
+        }
+      }
+    },
+    "Amurg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dusk"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amurg"
+          }
+        }
+      }
+    },
+    "Arată fundalurile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the backdrops"
+          }
+        }
+      }
+    },
+    "Ascunde fundalurile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the backdrops"
+          }
+        }
+      }
+    },
+    "Aspect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspect"
+          }
+        }
+      }
+    },
+    "Azi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi"
+          }
+        }
+      }
+    },
+    "Azi e mai greu. Sunt aici, oricând vrei să vorbești.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today is harder. I'm here whenever you want to talk."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi e mai greu. Sunt aici, oricând vrei să vorbești."
+          }
+        }
+      }
+    },
+    "Azi te simți mai bine. Luna crește odată cu tine.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You feel better today. The moon grows with you."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azi te simți mai bine. Luna crește odată cu tine."
+          }
+        }
+      }
+    },
+    "Bine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bine"
+          }
+        }
+      }
+    },
+    "Bună dimineața": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bună dimineața"
+          }
+        }
+      }
+    },
+    "Bună seara": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good evening"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bună seara"
+          }
+        }
+      }
+    },
+    "Bună ziua": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good afternoon"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bună ziua"
+          }
+        }
+      }
+    },
+    "Ceață": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mist"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceață"
+          }
+        }
+      }
+    },
+    "Cer înstelat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starry sky"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cer înstelat"
+          }
+        }
+      }
+    },
+    "Ceva nu a mers. Contul tău e neschimbat. Încearcă din nou peste puțin timp.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong. Your account is unchanged. Try again in a little while."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceva nu a mers. Contul tău e neschimbat. Încearcă din nou peste puțin timp."
+          }
+        }
+      }
+    },
+    "Codul din email": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code from the email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codul din email"
+          }
+        }
+      }
+    },
+    "Conectat cu Apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in with Apple"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectat cu Apple"
+          }
+        }
+      }
+    },
+    "Confidențialitate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidențialitate"
+          }
+        }
+      }
+    },
+    "Confirmă codul": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm code"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmă codul"
+          }
+        }
+      }
+    },
+    "Confirmă parola": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm password"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmă parola"
+          }
+        }
+      }
+    },
+    "Cont": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cont"
+          }
+        }
+      }
+    },
+    "Continuă conversația": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue the conversation"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă conversația"
+          }
+        }
+      }
+    },
+    "Continuă cu Google": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă cu Google"
+          }
+        }
+      }
+    },
+    "Contul nu a fost șters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account wasn't deleted"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contul nu a fost șters"
+          }
+        }
+      }
+    },
+    "Contul tău": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contul tău"
+          }
+        }
+      }
+    },
+    "Conversație nouă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversation"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversație nouă"
+          }
+        }
+      }
+    },
+    "Conversațiile tale": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your conversations"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversațiile tale"
+          }
+        }
+      }
+    },
+    "Conversațiile, starea lunii și tot ce ține de contul tău se șterg pentru totdeauna. Nu putem recupera nimic după aceea.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your conversations, your moon and everything tied to your account are deleted for good. We can't recover any of it afterwards."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversațiile, starea lunii și tot ce ține de contul tău se șterg pentru totdeauna. Nu putem recupera nimic după aceea."
+          }
+        }
+      }
+    },
+    "Copiază": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază"
+          }
+        }
+      }
+    },
+    "Creează cont": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create account"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează cont"
+          }
+        }
+      }
+    },
+    "Cum a fost ziua ta? Poți spune aici, dacă vrei.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How was your day? You can tell me here, if you like."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum a fost ziua ta? Poți spune aici, dacă vrei."
+          }
+        }
+      }
+    },
+    "Cum te simți azi, față de ieri?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you feel today, compared with yesterday?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum te simți azi, față de ieri?"
+          }
+        }
+      }
+    },
+    "Cumpărarea nu a reușit. Încearcă din nou.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase didn't go through. Try again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cumpărarea nu a reușit. Încearcă din nou."
+          }
+        }
+      }
+    },
+    "Curat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curat"
+          }
+        }
+      }
+    },
+    "Câteva minute cu tine însuți, dacă ai chef azi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few minutes with yourself, if you feel like it today."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câteva minute cu tine însuți, dacă ai chef azi."
+          }
+        }
+      }
+    },
+    "Dacă ai un gând care te apasă, sunt aici.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If something is weighing on you, I'm here."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă ai un gând care te apasă, sunt aici."
+          }
+        }
+      }
+    },
+    "Dacă ești în pericol,\nsună acum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you're in danger,\ncall now"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă ești în pericol,\nsună acum"
+          }
+        }
+      }
+    },
+    "Dacă nu poți vorbi la telefon, mergi la cea mai apropiată unitate de primiri urgențe sau cere cuiva de lângă tine să sune.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you can't talk on the phone, go to the nearest emergency department or ask someone near you to call."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă nu poți vorbi la telefon, mergi la cea mai apropiată unitate de primiri urgențe sau cere cuiva de lângă tine să sune."
+          }
+        }
+      }
+    },
+    "Dacă vrei o pauză să te asculți pe tine, sunt aici.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you want a pause to listen to yourself, I'm here."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă vrei o pauză să te asculți pe tine, sunt aici."
+          }
+        }
+      }
+    },
+    "Dacă ziua a fost grea, poți lăsa puțin din greutate aici.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the day was hard, you can leave some of its weight here."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă ziua a fost grea, poți lăsa puțin din greutate aici."
+          }
+        }
+      }
+    },
+    "Data nașterii": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date of birth"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data nașterii"
+          }
+        }
+      }
+    },
+    "Dealuri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hills"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dealuri"
+          }
+        }
+      }
+    },
+    "Deschis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschis"
+          }
+        }
+      }
+    },
+    "E târziu și nu pot să dorm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's late and I can't sleep."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E târziu și nu pot să dorm."
+          }
+        }
+      }
+    },
+    "E târziu. Sunt aici.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's late. I'm here."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E târziu. Sunt aici."
+          }
+        }
+      }
+    },
+    "Eroare necunoscută (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown error (%@)."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eroare necunoscută (%@)."
+          }
+        }
+      }
+    },
+    "Ești aici din %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Here since %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ești aici din %@"
+          }
+        }
+      }
+    },
+    "Ești binevenit oricând ai nevoie să vorbești.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're welcome here whenever you need to talk."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ești binevenit oricând ai nevoie să vorbești."
+          }
+        }
+      }
+    },
+    "Fundalul conversației": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat background"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fundalul conversației"
+          }
+        }
+      }
+    },
+    "Gestionează abonamentul": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage plan"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestionează abonamentul"
+          }
+        }
+      }
+    },
+    "Gratuit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit"
+          }
+        }
+      }
+    },
+    "Gratuit ai 30 de mesaje pe zi. Un plan plătit îți ridică limita.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free plan gives you 30 messages a day. A paid plan raises the limit."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit ai 30 de mesaje pe zi. Un plan plătit îți ridică limita."
+          }
+        }
+      }
+    },
+    "Hârtie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paper"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hârtie"
+          }
+        }
+      }
+    },
+    "Ia-ți un minut pentru tine.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a minute for yourself."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ia-ți un minut pentru tine."
+          }
+        }
+      }
+    },
+    "Ieri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieri"
+          }
+        }
+      }
+    },
+    "Ieri, pe scurt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday, in short"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieri, pe scurt"
+          }
+        }
+      }
+    },
+    "Ieși din cont": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieși din cont"
+          }
+        }
+      }
+    },
+    "Intră cu un cod": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with a code"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intră cu un cod"
+          }
+        }
+      }
+    },
+    "Intră cu un cod primit pe email": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with a code sent by email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intră cu un cod primit pe email"
+          }
+        }
+      }
+    },
+    "Intră în cont": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intră în cont"
+          }
+        }
+      }
+    },
+    "La fel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fel"
+          }
+        }
+      }
+    },
+    "Licurici": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fireflies"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licurici"
+          }
+        }
+      }
+    },
+    "Limbă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limbă"
+          }
+        }
+      }
+    },
+    "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The limit resets overnight. What you wrote is still below; nothing was lost."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut."
+          }
+        }
+      }
+    },
+    "Luna ta, faza %@ din 6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your moon, phase %@ of 6"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna ta, faza %@ din 6"
+          }
+        }
+      }
+    },
+    "Lună": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lună"
+          }
+        }
+      }
+    },
+    "Mai bine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai bine"
+          }
+        }
+      }
+    },
+    "Mai greu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harder"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai greu"
+          }
+        }
+      }
+    },
+    "Mai mult spațiu să vorbești": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More room to talk"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai mult spațiu să vorbești"
+          }
+        }
+      }
+    },
+    "Mai multe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai multe"
+          }
+        }
+      }
+    },
+    "Mare": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sea"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mare"
+          }
+        }
+      }
+    },
+    "Mesajele din ea se șterg definitiv și nu le putem recupera.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its messages are deleted for good and we can't recover them."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajele din ea se șterg definitiv și nu le putem recupera."
+          }
+        }
+      }
+    },
+    "Mesajele se păstrează 30 de zile, apoi se șterg singure.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages are kept for 30 days, then deleted automatically."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajele se păstrează 30 de zile, apoi se șterg singure."
+          }
+        }
+      }
+    },
+    "Mesajul nu a putut fi trimis.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message couldn't be sent."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajul nu a putut fi trimis."
+          }
+        }
+      }
+    },
+    "Mă apasă ceva și nu știu de unde să încep.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something is weighing on me and I don't know where to start."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mă apasă ceva și nu știu de unde să încep."
+          }
+        }
+      }
+    },
+    "Nicio presiune — doar o invitație, dacă ai chef de vorbă.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pressure. Just an invitation, if you feel like talking."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicio presiune — doar o invitație, dacă ai chef de vorbă."
+          }
+        }
+      }
+    },
+    "Nu ai cont? Creează unul": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account yet? Create one"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu ai cont? Creează unul"
+          }
+        }
+      }
+    },
+    "Nu am primit un token valid de la Google.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google didn't return a valid sign-in."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am primit un token valid de la Google."
+          }
+        }
+      }
+    },
+    "Nu am putut opri abonamentul, așa că nu am șters nimic. Încearcă din nou sau scrie-ne la contact@spocoi.com.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't stop your plan, so nothing was deleted. Try again or write to us at contact@spocoi.com."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am putut opri abonamentul, așa că nu am șters nimic. Încearcă din nou sau scrie-ne la contact@spocoi.com."
+          }
+        }
+      }
+    },
+    "Nu am putut porni conectarea cu Google.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't start Google sign-in."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am putut porni conectarea cu Google."
+          }
+        }
+      }
+    },
+    "Nu am putut începe o conversație nouă.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't start a new conversation."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am putut începe o conversație nouă."
+          }
+        }
+      }
+    },
+    "Nu am putut încărca conversația.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't load the conversation."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am putut încărca conversația."
+          }
+        }
+      }
+    },
+    "Nu am putut încărca conversațiile. Încearcă din nou.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't load your conversations. Try again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu am putut încărca conversațiile. Încearcă din nou."
+          }
+        }
+      }
+    },
+    "Nu e nicio grabă — doar o amintire că poți vorbi oricând.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no hurry. Just a reminder that you can talk at any time."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu e nicio grabă — doar o amintire că poți vorbi oricând."
+          }
+        }
+      }
+    },
+    "Nu trebuie să fie ceva anume — poți doar să scrii ce ai pe suflet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It doesn't have to be anything in particular. Just write what's on your mind."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu trebuie să fie ceva anume — poți doar să scrii ce ai pe suflet."
+          }
+        }
+      }
+    },
+    "O clipă pentru tine, când vrei — fără grabă.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A moment for yourself, whenever you like. No rush."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O clipă pentru tine, când vrei — fără grabă."
+          }
+        }
+      }
+    },
+    "O seară liniștită începe uneori cu un gând pus deoparte.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quiet evening sometimes starts with one thought set down."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seară liniștită începe uneori cu un gând pus deoparte."
+          }
+        }
+      }
+    },
+    "O zi nouă. Ia-o încet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new day. Take it slowly."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O zi nouă. Ia-o încet."
+          }
+        }
+      }
+    },
+    "Ora": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora"
+          }
+        }
+      }
+    },
+    "Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără liste de așteptare, fără grabă.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "However hard today is, you can talk about it here. No waiting lists, no rush."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără liste de așteptare, fără grabă."
+          }
+        }
+      }
+    },
+    "Parolele nu coincid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The passwords don't match."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolele nu coincid."
+          }
+        }
+      }
+    },
+    "Parolă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolă"
+          }
+        }
+      }
+    },
+    "Parolă (minim 8 caractere)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password (at least 8 characters)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolă (minim 8 caractere)"
+          }
+        }
+      }
+    },
+    "Planul tău acum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current plan"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planul tău acum"
+          }
+        }
+      }
+    },
+    "Planurile nu s-au putut încărca. Încearcă din nou.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plans couldn't be loaded. Try again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planurile nu s-au putut încărca. Încearcă din nou."
+          }
+        }
+      }
+    },
+    "Planurile nu sunt disponibile momentan. Încearcă mai târziu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plans aren't available right now. Try again later."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planurile nu sunt disponibile momentan. Încearcă mai târziu."
+          }
+        }
+      }
+    },
+    "Plata așteaptă aprobare. Abonamentul se activează imediat ce e confirmată.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The payment is waiting for approval. Your plan starts as soon as it's confirmed."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plata așteaptă aprobare. Abonamentul se activează imediat ce e confirmată."
+          }
+        }
+      }
+    },
+    "Ploaie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ploaie"
+          }
+        }
+      }
+    },
+    "Politica de confidențialitate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politica de confidențialitate"
+          }
+        }
+      }
+    },
+    "Poza asta nu a putut fi deschisă. Încearcă alta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This photo couldn't be opened. Try another one."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poza asta nu a putut fi deschisă. Încearcă alta."
+          }
+        }
+      }
+    },
+    "Poza ta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poza ta"
+          }
+        }
+      }
+    },
+    "Poți opri asta oricând. Nu trimitem niciodată mai mult de o notificare pe zi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can turn this off at any time. We never send more than one notification a day."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poți opri asta oricând. Nu trimitem niciodată mai mult de o notificare pe zi."
+          }
+        }
+      }
+    },
+    "Poți începe cu orice. Rămâne între noi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start anywhere. It stays between us."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poți începe cu orice. Rămâne între noi."
+          }
+        }
+      }
+    },
+    "Prea multe încercări. Încearcă din nou mai târziu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many attempts. Try again later."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prea multe încercări. Încearcă din nou mai târziu."
+          }
+        }
+      }
+    },
+    "Problemă de rețea. Verifică conexiunea.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network problem. Check your connection."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problemă de rețea. Verifică conexiunea."
+          }
+        }
+      }
+    },
+    "Puțin mai încet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little slower"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puțin mai încet"
+          }
+        }
+      }
+    },
+    "Pădure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forest"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pădure"
+          }
+        }
+      }
+    },
+    "Renunță": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renunță"
+          }
+        }
+      }
+    },
+    "Restaurează achizițiile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurează achizițiile"
+          }
+        }
+      }
+    },
+    "Răspuns invalid de la Google.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google sent back an invalid response."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răspuns invalid de la Google."
+          }
+        }
+      }
+    },
+    "Răspuns invalid de la server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server sent back an invalid response."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răspuns invalid de la server."
+          }
+        }
+      }
+    },
+    "Răspuns neașteptat de la server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected response from the server."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răspuns neașteptat de la server."
+          }
+        }
+      }
+    },
+    "Sau pornește de la una dintre astea": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or start from one of these"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau pornește de la una dintre astea"
+          }
+        }
+      }
+    },
+    "Schimbă poza": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbă poza"
+          }
+        }
+      }
+    },
+    "Scoate poza": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoate poza"
+          }
+        }
+      }
+    },
+    "Scrie ce simți…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write what you feel…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie ce simți…"
+          }
+        }
+      }
+    },
+    "Scrie-ne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write to us"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrie-ne"
+          }
+        }
+      }
+    },
+    "Se reînnoiește pe %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews on %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se reînnoiește pe %@"
+          }
+        }
+      }
+    },
+    "Se șterge…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se șterge…"
+          }
+        }
+      }
+    },
+    "Sesiune expirată.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session has expired."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesiune expirată."
+          }
+        }
+      }
+    },
+    "Sesiune expirată. Intră din nou în cont.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session has expired. Sign in again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesiune expirată. Intră din nou în cont."
+          }
+        }
+      }
+    },
+    "Sistem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
+        }
+      }
+    },
+    "Sprijin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprijin"
+          }
+        }
+      }
+    },
+    "Spune-mi\nce ai pe suflet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell me\nwhat's on your mind"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spune-mi\nce ai pe suflet"
+          }
+        }
+      }
+    },
+    "Sunt aici, fără așteptări, dacă vrei să spui ceva.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm here, expecting nothing, if you want to say something."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunt aici, fără așteptări, dacă vrei să spui ceva."
+          }
+        }
+      }
+    },
+    "Sunt de acord ca spocoi să proceseze date despre starea mea emoțională, conform Politicii de Confidențialitate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I agree that spocoi may process data about my emotional state, as set out in the Privacy Policy."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunt de acord ca spocoi să proceseze date despre starea mea emoțională, conform Politicii de Confidențialitate."
+          }
+        }
+      }
+    },
+    "Sună la %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sună la %@"
+          }
+        }
+      }
+    },
+    "Temă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temă"
+          }
+        }
+      }
+    },
+    "Termeni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termeni"
+          }
+        }
+      }
+    },
+    "Termeni și condiții": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms and conditions"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termeni și condiții"
+          }
+        }
+      }
+    },
+    "Trebuie să ai cel puțin %@ ani pentru a folosi spocoi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need to be at least %@ to use spocoi."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trebuie să ai cel puțin %@ ani pentru a folosi spocoi."
+          }
+        }
+      }
+    },
+    "Trebuie să confirmi vârsta și consimțământul.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please confirm your age and your consent."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trebuie să confirmi vârsta și consimțământul."
+          }
+        }
+      }
+    },
+    "Trimite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite"
+          }
+        }
+      }
+    },
+    "Trimite codul": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send code"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite codul"
+          }
+        }
+      }
+    },
+    "Un loc drag, cineva apropiat. Rămâne doar pe telefonul tău.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A place you love, someone close. It stays on your phone only."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un loc drag, cineva apropiat. Rămâne doar pe telefonul tău."
+          }
+        }
+      }
+    },
+    "Un loc liniștit\nîn care să vorbești.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quiet place\nto talk."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un loc liniștit\nîn care să vorbești."
+          }
+        }
+      }
+    },
+    "Un minut pentru tine, dacă simți nevoia.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A minute for yourself, if you need one."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un minut pentru tine, dacă simți nevoia."
+          }
+        }
+      }
+    },
+    "Uneori ajută doar să pui în cuvinte ce simți.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sometimes it helps just to put what you feel into words."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uneori ajută doar să pui în cuvinte ce simți."
+          }
+        }
+      }
+    },
+    "Valabil până pe %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid until %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valabil până pe %@"
+          }
+        }
+      }
+    },
+    "Verifică-ți emailul pentru a confirma contul.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your email to confirm your account."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică-ți emailul pentru a confirma contul."
+          }
+        }
+      }
+    },
+    "Vezi Termenii și Politica de Confidențialitate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the Terms and the Privacy Policy"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi Termenii și Politica de Confidențialitate"
+          }
+        }
+      }
+    },
+    "Vezi planurile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the plans"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi planurile"
+          }
+        }
+      }
+    },
+    "Vezi planurile cu mai multe mesaje": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the plans with more messages"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi planurile cu mai multe mesaje"
+          }
+        }
+      }
+    },
+    "Vreau doar să vorbesc cu cineva.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I just want to talk to someone."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vreau doar să vorbesc cu cineva."
+          }
+        }
+      }
+    },
+    "Ziua s-a dus. Cum a fost?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The day is done. How was it?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziua s-a dus. Cum a fost?"
+          }
+        }
+      }
+    },
+    "Zori": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dawn"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zori"
+          }
+        }
+      }
+    },
+    "pe lună": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a month"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pe lună"
+          }
+        }
+      }
+    },
+    "sau": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "or"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sau"
+          }
+        }
+      }
+    },
+    "spocoi e foarte solicitat acum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi is very busy right now"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi e foarte solicitat acum"
+          }
+        }
+      }
+    },
+    "spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numerele de mai jos răspunde cineva care poate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi can't step in during an emergency and is no substitute for a person who can help you right away. Someone who can will answer at the numbers below."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numerele de mai jos răspunde cineva care poate."
+          }
+        }
+      }
+    },
+    "spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numărul de mai jos răspunde cineva care poate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi can't step in during an emergency and is no substitute for a person who can help you right away. Someone who can will answer at the number below."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numărul de mai jos răspunde cineva care poate."
+          }
+        }
+      }
+    },
+    "spocoi scrie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi is writing"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi scrie"
+          }
+        }
+      }
+    },
+    "stabil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "steady"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stabil"
+          }
+        }
+      }
+    },
+    "Înapoi la conversație": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the conversation"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi la conversație"
+          }
+        }
+      }
+    },
+    "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again a little later. What you wrote is still below."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos."
+          }
+        }
+      }
+    },
+    "Închide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Închide"
+          }
+        }
+      }
+    },
+    "Închis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Închis"
+          }
+        }
+      }
+    },
+    "Încă nu ai nicio conversație. Prima începe când scrii primul mesaj.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have no conversations yet. The first begins when you write your first message."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă nu ai nicio conversație. Prima începe când scrii primul mesaj."
+          }
+        }
+      }
+    },
+    "în creștere": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waxing"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "în creștere"
+          }
+        }
+      }
+    },
+    "în scădere": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waning"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "în scădere"
+          }
+        }
+      }
+    },
+    "Șterge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
+          }
+        }
+      }
+    },
+    "Șterge contul": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge contul"
+          }
+        }
+      }
+    },
+    "Șterge conversația": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete conversation"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge conversația"
+          }
+        }
+      }
+    },
+    "Șterge definitiv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete for good"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge definitiv"
+          }
+        }
+      }
+    },
+    "Ștergi contul definitiv?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete your account for good?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi contul definitiv?"
+          }
+        }
+      }
+    },
+    "Ștergi conversația?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this conversation?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ștergi conversația?"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

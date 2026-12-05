@@ -8,10 +8,10 @@ enum APIError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .network: return "Problemă de rețea. Verifică conexiunea."
-        case .decoding: return "Răspuns neașteptat de la server."
+        case .network: return L("Problemă de rețea. Verifică conexiunea.")
+        case .decoding: return L("Răspuns neașteptat de la server.")
         case .server(let message): return message
-        case .unauthorized: return "Sesiune expirată."
+        case .unauthorized: return L("Sesiune expirată.")
         }
     }
 }
@@ -20,10 +20,9 @@ private struct EmptyBody: Encodable {}
 
 /// The language the app's own screens are written in. Sent with every
 /// request so server-written text (crisis lines, chat replies) matches the
-/// screen it lands on, whatever language the phone is set to. Becomes
-/// dynamic the day the app ships a second language.
+/// screen it lands on, whatever language the phone is set to.
 enum AppLanguage {
-    static let code = "ro"
+    static var code: String { LanguageStore.shared.code }
 }
 
 /// Talks to src/app/api/ios/** — see that folder for the exact route
@@ -89,7 +88,7 @@ final class APIClient {
         guard let http = response as? HTTPURLResponse else { throw APIError.network }
         if http.statusCode == 401 { throw APIError.unauthorized }
         guard (200..<300).contains(http.statusCode) else {
-            let message = String(data: data, encoding: .utf8) ?? "Eroare necunoscută (\(http.statusCode))."
+            let message = String(data: data, encoding: .utf8) ?? L("Eroare necunoscută (%@).", String(http.statusCode))
             throw APIError.server(message)
         }
 

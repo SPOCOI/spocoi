@@ -49,7 +49,7 @@ final class SubscriptionStore {
         do {
             products = try await Product.products(for: Self.productIds).sorted { $0.price < $1.price }
         } catch {
-            errorMessage = "Planurile nu s-au putut încărca. Încearcă din nou."
+            errorMessage = L("Planurile nu s-au putut încărca. Încearcă din nou.")
         }
     }
 
@@ -59,7 +59,7 @@ final class SubscriptionStore {
 
     func purchase(_ product: Product) async {
         guard let userId = authStore.userId else {
-            errorMessage = "Sesiune expirată. Intră din nou în cont."
+            errorMessage = L("Sesiune expirată. Intră din nou în cont.")
             return
         }
         isPurchasing = true
@@ -72,14 +72,14 @@ final class SubscriptionStore {
             case .success(let verification):
                 await handle(verification)
             case .pending:
-                errorMessage = "Plata așteaptă aprobare. Abonamentul se activează imediat ce e confirmată."
+                errorMessage = L("Plata așteaptă aprobare. Abonamentul se activează imediat ce e confirmată.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            errorMessage = "Cumpărarea nu a reușit. Încearcă din nou."
+            errorMessage = L("Cumpărarea nu a reușit. Încearcă din nou.")
         }
         await refreshStatus()
     }
@@ -89,7 +89,7 @@ final class SubscriptionStore {
         do {
             try await AppStore.sync()
         } catch {
-            errorMessage = "Achizițiile nu au putut fi restaurate."
+            errorMessage = L("Achizițiile nu au putut fi restaurate.")
             return
         }
         for await result in Transaction.currentEntitlements {
@@ -106,7 +106,7 @@ final class SubscriptionStore {
                 body: AppleTransactionBody(signedTransaction: result.jwsRepresentation)
             )
             if response.status == "conflict" {
-                errorMessage = "Ai deja un abonament activ pe spocoi.com. Scrie-ne și rezolvăm."
+                errorMessage = L("Ai deja un abonament activ pe spocoi.com. Scrie-ne și rezolvăm.")
             }
             await transaction.finish()
             await refreshStatus()

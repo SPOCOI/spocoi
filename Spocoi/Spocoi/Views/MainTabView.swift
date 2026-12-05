@@ -10,7 +10,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             HomeView(selectedTab: $selectedTab)
-                .tabItem { Label("Acasă", systemImage: "moon.stars.fill") }
+                .tabItem { Label(L("Acasă"), systemImage: "moon.stars.fill") }
                 .tag(0)
 
             ChatView()
@@ -18,7 +18,7 @@ struct MainTabView: View {
                 .tag(1)
 
             AccountView()
-                .tabItem { Label("Cont", systemImage: "person.fill") }
+                .tabItem { Label(L("Cont"), systemImage: "person.fill") }
                 .tag(2)
         }
         .tint(Color.spocoiTint)

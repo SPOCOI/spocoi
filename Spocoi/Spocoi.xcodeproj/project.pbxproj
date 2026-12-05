@@ -86,9 +86,10 @@
 				};
 			};
 			buildConfigurationList = AAB8B2873067F70200720901 /* Build configuration list for PBXProject "Spocoi" */;
-			developmentRegion = en;
+			developmentRegion = ro;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				ro,
 				en,
 				Base,
 			);

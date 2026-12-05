@@ -15,7 +15,7 @@ function isoDateDaysAgo(days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-async function loadOrCreateRecap(supabase: SupabaseClient, userId: string) {
+async function loadOrCreateRecap(supabase: SupabaseClient, userId: string, locale: "ro" | "en") {
   const yesterday = isoDateDaysAgo(1);
 
   const { data: existing } = await supabase
@@ -45,8 +45,7 @@ async function loadOrCreateRecap(supabase: SupabaseClient, userId: string) {
   const tier = profile?.tier ?? "free";
   if (await isPlatformCapExceeded(tier)) return null;
 
-  // No locale switch in the iOS app yet — matches SendMessageBody(locale: "ro") in ChatView.swift.
-  const result = await summarizeConversation(messages, "ro", tier);
+  const result = await summarizeConversation(messages, locale, tier);
   if (!result) return null;
 
   const { data: inserted, error } = await supabase
@@ -67,7 +66,9 @@ export async function GET(request: NextRequest) {
   const auth = await getMobileUser(request);
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
-  const recap = await loadOrCreateRecap(auth.supabase, auth.user.id);
+  // The app sends the language its screens are in (see APIClient.swift).
+  const locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
+  const recap = await loadOrCreateRecap(auth.supabase, auth.user.id, locale);
   return NextResponse.json({ recap });
 }
 

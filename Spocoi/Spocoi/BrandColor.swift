@@ -33,6 +33,19 @@ extension Color {
     static let spocoiCanvas = adaptive(UIColor(hex: 0xFAFAFC), UIColor(hex: 0x10151F))
     static let spocoiSurface = adaptive(UIColor(hex: 0xFFFFFF), UIColor(hex: 0x1A2130))
     static let spocoiHairline = adaptive(UIColor(hex: 0x202836, alpha: 0.09), UIColor(hex: 0xFAFAFC, alpha: 0.1))
+    /// What you wrote, in the chat: a pale moonlit yellow rather than the
+    /// full brand yellow, which stays with the moon and the send button.
+    static let spocoiUserBubble = adaptive(UIColor(hex: 0xFFF1B0), UIColor(hex: 0x443F29))
+    static let spocoiOnUserBubble = adaptive(UIColor(hex: 0x202836), UIColor(hex: 0xFAFAFC))
+
+    /// The chat backdrops: quiet enough that text reads over all of them.
+    static let spocoiBackdropStar = adaptive(UIColor(hex: 0x202836), UIColor(hex: 0xFAFAFC))
+    static let spocoiBackdropHillFar = adaptive(UIColor(hex: 0xEDF0F6), UIColor(hex: 0x182031))
+    static let spocoiBackdropHillNear = adaptive(UIColor(hex: 0xE2E6EF), UIColor(hex: 0x1F2739))
+    static let spocoiBackdropDawn = adaptive(UIColor(hex: 0xFFE7AE), UIColor(hex: 0x3B2E2A))
+    static let spocoiBackdropDusk = adaptive(UIColor(hex: 0xDDD9F3), UIColor(hex: 0x2B2547))
+    static let spocoiBackdropPaper = adaptive(UIColor(hex: 0xF7F1E3), UIColor(hex: 0x17181D))
+
     /// Yellow has too little contrast on a white tab bar, so controls tint
     /// navy in light and yellow in dark.
     static let spocoiTint = adaptive(UIColor(hex: 0x202836), UIColor(hex: 0xFFC700))

@@ -155,3 +155,42 @@ struct DeleteAccountResponse: Codable {
     let status: String
     let reason: String?
 }
+
+/// One entry in the list of conversations a person can go back to.
+struct ConversationSummary: Codable, Identifiable, Equatable {
+    let id: String
+    /// When the first message in it was written.
+    let startedAt: String
+    /// The beginning of that first message.
+    let preview: String
+    let isOpen: Bool
+}
+
+struct ConversationsResponse: Codable {
+    let conversations: [ConversationSummary]
+}
+
+struct SwitchConversationResponse: Codable {
+    let status: String
+    let conversationId: String?
+}
+
+enum ServerDate {
+    /// Supabase timestamps, with or without fractional seconds.
+    static func parse(_ value: String?) -> Date? {
+        guard let value else { return nil }
+        let withFraction = ISO8601DateFormatter()
+        withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return withFraction.date(from: value) ?? ISO8601DateFormatter().date(from: value)
+    }
+
+    /// "Azi", "Ieri", or the day and month.
+    static func dayLabel(_ date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return L("Azi") }
+        if calendar.isDateInYesterday(date) { return L("Ieri") }
+        let sameYear = calendar.isDate(date, equalTo: Date(), toGranularity: .year)
+        let style: Date.FormatStyle = sameYear ? .dateTime.day().month(.wide) : .dateTime.day().month(.wide).year()
+        return date.formatted(style.locale(LanguageStore.shared.locale))
+    }
+}

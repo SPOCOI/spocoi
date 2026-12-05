@@ -23,7 +23,7 @@ struct SignupView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text("Creează cont")
+                Text(L("Creează cont"))
                     .font(.poppins(.light, size: 30))
                     .foregroundStyle(Color.spocoiInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -35,27 +35,27 @@ struct SignupView: View {
                     .autocorrectionDisabled()
                     .spocoiField()
 
-                SecureField("Parolă (minim 8 caractere)", text: $password)
+                SecureField(L("Parolă (minim 8 caractere)"), text: $password)
                     .textContentType(.newPassword)
                     .spocoiField()
 
-                SecureField("Confirmă parola", text: $confirmPassword)
+                SecureField(L("Confirmă parola"), text: $confirmPassword)
                     .textContentType(.newPassword)
                     .spocoiField()
 
                 if !confirmPassword.isEmpty && !passwordsMatch {
-                    Text("Parolele nu coincid.")
+                    Text(L("Parolele nu coincid."))
                         .font(.poppins(size: 13))
                         .foregroundStyle(.red)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Data nașterii")
+                    Text(L("Data nașterii"))
                         .font(.poppins(size: 13))
                         .foregroundStyle(Color.spocoiMuted)
                     DatePicker(
-                        "Data nașterii",
+                        L("Data nașterii"),
                         selection: $birthDate,
                         in: ...Date(),
                         displayedComponents: .date
@@ -66,7 +66,7 @@ struct SignupView: View {
                     .onChange(of: birthDate) { _, _ in birthDateSelected = true }
 
                     if birthDateSelected && !isOldEnough {
-                        Text("Trebuie să ai cel puțin \(Self.minimumAge) ani pentru a folosi spocoi.")
+                        Text(L("Trebuie să ai cel puțin %@ ani pentru a folosi spocoi.", String(Self.minimumAge)))
                             .font(.poppins(size: 13))
                             .foregroundStyle(.red)
                     }
@@ -78,13 +78,13 @@ struct SignupView: View {
                 // health-adjacent data. See CONSENT_POLICY_VERSION in
                 // src/app/api/ios/auth/signup/route.ts.
                 Toggle(isOn: $specialCategoryConsent) {
-                    Text("Sunt de acord ca spocoi să proceseze date despre starea mea emoțională, conform Politicii de Confidențialitate.")
+                    Text(L("Sunt de acord ca spocoi să proceseze date despre starea mea emoțională, conform Politicii de Confidențialitate."))
                         .font(.poppins(size: 13))
                         .foregroundStyle(Color.spocoiInk)
                 }
                 .tint(Color.spocoiBrand)
 
-                Button("Vezi Termenii și Politica de Confidențialitate") {
+                Button(L("Vezi Termenii și Politica de Confidențialitate")) {
                     legalScreen = .terms
                 }
                 .font(.poppins(size: 13))
@@ -109,7 +109,7 @@ struct SignupView: View {
                     if authStore.isLoading {
                         ProgressView().tint(Color.spocoiOnBrand)
                     } else {
-                        Text("Creează cont")
+                        Text(L("Creează cont"))
                     }
                 }
                 .buttonStyle(.spocoiPrimary)

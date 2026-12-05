@@ -63,7 +63,7 @@ final class AuthStore {
             let response: AuthResponse = try await APIClient.shared.post("auth/signup", body: body)
             handle(response)
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
     }
 
@@ -76,7 +76,7 @@ final class AuthStore {
             let response: AuthResponse = try await APIClient.shared.post("auth/signin", body: body)
             handle(response)
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
     }
 
@@ -90,7 +90,7 @@ final class AuthStore {
             let _: EmptyResponse = try await APIClient.shared.post("auth/otp/request", body: OtpRequestBody(email: email))
             return true
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
             return false
         }
     }
@@ -107,7 +107,7 @@ final class AuthStore {
             )
             handle(response)
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
     }
 
@@ -122,7 +122,7 @@ final class AuthStore {
             )
             handle(response)
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
     }
 
@@ -136,14 +136,14 @@ final class AuthStore {
         do {
             let start: OAuthStartResponse = try await APIClient.shared.post("auth/oauth/google/start", body: EmptyEncodable())
             guard start.status == "ok", let urlString = start.url, let url = URL(string: urlString) else {
-                errorMessage = "Nu am putut porni conectarea cu Google."
+                errorMessage = L("Nu am putut porni conectarea cu Google.")
                 return
             }
 
             let callbackURL = try await OAuthWebSession.authenticate(url: url, callbackScheme: "spocoi")
 
             guard let fragment = callbackURL.fragment else {
-                errorMessage = "Răspuns invalid de la Google."
+                errorMessage = L("Răspuns invalid de la Google.")
                 return
             }
             var params: [String: String] = [:]
@@ -155,7 +155,7 @@ final class AuthStore {
 
             guard let access = params["access_token"], let refresh = params["refresh_token"] else {
                 errorMessage = params["error_description"]?.replacingOccurrences(of: "+", with: " ")
-                    ?? "Nu am primit un token valid de la Google."
+                    ?? L("Nu am primit un token valid de la Google.")
                 return
             }
 
@@ -171,7 +171,7 @@ final class AuthStore {
                nsError.code == ASWebAuthenticationSessionError.canceledLogin.rawValue {
                 return
             }
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "A apărut o eroare."
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
     }
 
@@ -180,6 +180,8 @@ final class AuthStore {
         refreshToken = nil
         KeychainStore.remove(accessTokenKey)
         KeychainStore.remove(refreshTokenKey)
+        // The next person to sign in on this phone shouldn't find it.
+        ChatBackdropPhoto.shared.remove()
     }
 
     enum DeleteAccountResult {
@@ -235,7 +237,7 @@ final class AuthStore {
         switch response.status {
         case "ok":
             guard let access = response.accessToken, let refresh = response.refreshToken else {
-                errorMessage = "Răspuns invalid de la server."
+                errorMessage = L("Răspuns invalid de la server.")
                 return
             }
             accessToken = access
@@ -243,13 +245,13 @@ final class AuthStore {
             KeychainStore.set(access, for: accessTokenKey)
             KeychainStore.set(refresh, for: refreshTokenKey)
         case "confirm-email":
-            errorMessage = "Verifică-ți emailul pentru a confirma contul."
+            errorMessage = L("Verifică-ți emailul pentru a confirma contul.")
         case "consent-required":
-            errorMessage = "Trebuie să confirmi vârsta și consimțământul."
+            errorMessage = L("Trebuie să confirmi vârsta și consimțământul.")
         case "rate-limited":
-            errorMessage = "Prea multe încercări. Încearcă din nou mai târziu."
+            errorMessage = L("Prea multe încercări. Încearcă din nou mai târziu.")
         default:
-            errorMessage = response.message ?? "A apărut o eroare."
+            errorMessage = response.message ?? L("A apărut o eroare.")
         }
     }
 

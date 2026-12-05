@@ -19,7 +19,7 @@ struct HomeView: View {
 
                     nightPanel
 
-                    Button("Continuă conversația") {
+                    Button(L("Continuă conversația")) {
                         selectedTab = 1
                     }
                     .buttonStyle(.spocoiPrimary)
@@ -29,7 +29,7 @@ struct HomeView: View {
                             .transition(.opacity.combined(with: .scale(scale: 0.97)))
                     }
 
-                    Text("Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără liste de așteptare, fără grabă.")
+                    Text(L("Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără liste de așteptare, fără grabă."))
                         .font(.poppins(size: 13))
                         .lineSpacing(3)
                         .foregroundStyle(Color.spocoiMuted)
@@ -78,7 +78,7 @@ struct HomeView: View {
                         moodCheckin
                             .transition(.opacity)
                     }
-                    Text("Luna ta, faza \(moodState.phase) din 6" + (moodState.trend != nil ? ", \(trendWord(moodState.trend))" : ""))
+                    Text(L("Luna ta, faza %@ din 6", String(moodState.phase)) + (moodState.trend != nil ? ", \(trendWord(moodState.trend))" : ""))
                         .font(.poppins(size: 12))
                         .foregroundStyle(.white.opacity(0.5))
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -98,22 +98,22 @@ struct HomeView: View {
     private var greetingLine: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return "O zi nouă. Ia-o încet."
-        case 12..<18: return "Ia-ți un minut pentru tine."
-        case 18..<23: return "Ziua s-a dus. Cum a fost?"
-        default: return "E târziu. Sunt aici."
+        case 5..<12: return L("O zi nouă. Ia-o încet.")
+        case 12..<18: return L("Ia-ți un minut pentru tine.")
+        case 18..<23: return L("Ziua s-a dus. Cum a fost?")
+        default: return L("E târziu. Sunt aici.")
         }
     }
 
     private var moodCheckin: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Cum te simți azi, față de ieri?")
+            Text(L("Cum te simți azi, față de ieri?"))
                 .font(.poppins(.medium, size: 16))
                 .foregroundStyle(.white)
             HStack(spacing: 8) {
-                moodButton("Mai greu", value: "worse")
-                moodButton("La fel", value: "same")
-                moodButton("Mai bine", value: "better")
+                moodButton(L("Mai greu"), value: "worse")
+                moodButton(L("La fel"), value: "same")
+                moodButton(L("Mai bine"), value: "better")
             }
         }
     }
@@ -135,14 +135,14 @@ struct HomeView: View {
 
     private func recapCard(_ recap: DailyRecap) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Ieri, pe scurt")
+            Text(L("Ieri, pe scurt"))
                 .font(.poppins(.medium, size: 13))
                 .foregroundStyle(Color.spocoiMuted)
             Text(recap.summary)
                 .font(.poppins(size: 15))
                 .lineSpacing(4)
                 .foregroundStyle(Color.spocoiInk)
-            Button("Am văzut") {
+            Button(L("Am văzut")) {
                 Task { await dismissRecap(recap) }
             }
             .font(.poppins(.medium, size: 14))
@@ -158,25 +158,25 @@ struct HomeView: View {
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return "Bună dimineața"
-        case 12..<18: return "Bună ziua"
-        default: return "Bună seara"
+        case 5..<12: return L("Bună dimineața")
+        case 12..<18: return L("Bună ziua")
+        default: return L("Bună seara")
         }
     }
 
     private func trendWord(_ trend: String?) -> String {
         switch trend {
-        case "better": "în creștere"
-        case "worse": "în scădere"
-        default: "stabil"
+        case "better": L("în creștere")
+        case "worse": L("în scădere")
+        default: L("stabil")
         }
     }
 
     private func trendLabel(_ trend: String?) -> String {
         switch trend {
-        case "better": "Azi te simți mai bine. Luna crește odată cu tine."
-        case "worse": "Azi e mai greu. Sunt aici, oricând vrei să vorbești."
-        default: "Ai notat deja cum te simți azi."
+        case "better": L("Azi te simți mai bine. Luna crește odată cu tine.")
+        case "worse": L("Azi e mai greu. Sunt aici, oricând vrei să vorbești.")
+        default: L("Ai notat deja cum te simți azi.")
         }
     }
 

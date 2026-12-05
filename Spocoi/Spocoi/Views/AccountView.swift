@@ -10,6 +10,8 @@ struct AccountView: View {
     @AppStorage("spocoi.dailyReminderEnabled") private var reminderEnabled = false
     @AppStorage("spocoi.dailyReminderHour") private var reminderHour = 20
     @AppStorage("spocoi.dailyReminderMinute") private var reminderMinute = 0
+    @AppStorage(ChatBackdrop.storageKey) private var chatBackdropRaw = ChatBackdrop.plain.rawValue
+    @State private var backdropExpanded = false
     @State private var legalScreen: LegalDocument?
     @State private var overview: AccountOverview?
     /// An item sheet, so the numbers shown are the ones loaded at the
@@ -30,6 +32,8 @@ struct AccountView: View {
                     subscriptionCard
                     helpCard
                     appearanceCard
+                    backdropCard
+                    languageCard
                     reminderCard
                     privacyCard
                     leavingSection
@@ -56,17 +60,17 @@ struct AccountView: View {
             .onChange(of: showPaywall) { _, isShowing in
                 if !isShowing { Task { await reload() } }
             }
-            .alert("Ștergi contul definitiv?", isPresented: $showDeleteConfirmation) {
-                Button("Șterge definitiv", role: .destructive) { deleteAccount() }
-                Button("Renunță", role: .cancel) {}
+            .alert(L("Ștergi contul definitiv?"), isPresented: $showDeleteConfirmation) {
+                Button(L("Șterge definitiv"), role: .destructive) { deleteAccount() }
+                Button(L("Renunță"), role: .cancel) {}
             } message: {
                 Text(deleteWarning)
             }
-            .alert("Contul nu a fost șters", isPresented: Binding(
+            .alert(L("Contul nu a fost șters"), isPresented: Binding(
                 get: { deleteError != nil },
                 set: { if !$0 { deleteError = nil } }
             )) {
-                Button("Bine", role: .cancel) {}
+                Button(L("Bine"), role: .cancel) {}
             } message: {
                 Text(deleteError ?? "")
             }
@@ -89,7 +93,7 @@ struct AccountView: View {
             .frame(height: 172)
             .overlay(alignment: .topLeading) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Contul tău")
+                    Text(L("Contul tău"))
                         .font(.poppins(.light, size: 26))
                         .foregroundStyle(.white)
                     if let identity {
@@ -117,14 +121,12 @@ struct AccountView: View {
     /// means nothing to the person, so name the sign-in method instead.
     private var identity: String? {
         guard let email = overview?.email, !email.isEmpty else { return nil }
-        return email.hasSuffix("@privaterelay.appleid.com") ? "Conectat cu Apple" : email
+        return email.hasSuffix("@privaterelay.appleid.com") ? L("Conectat cu Apple") : email
     }
 
     private var memberSince: String? {
         guard let date = Self.parseDate(overview?.memberSince) else { return nil }
-        return "Ești aici din " + date.formatted(
-            .dateTime.month(.wide).year().locale(Locale(identifier: "ro_RO"))
-        )
+        return L("Ești aici din %@", date.formatted(.dateTime.month(.wide).year().locale(LanguageStore.shared.locale)))
     }
 
     private static func parseDate(_ value: String?) -> Date? {
@@ -140,7 +142,7 @@ struct AccountView: View {
         let tier = overview?.tier ?? subscriptionStore.status?.tier
         let source = overview?.source ?? subscriptionStore.status?.source
         let isActive = overview?.hasActiveSubscription ?? (subscriptionStore.status?.isActive == true)
-        return cardSection(title: "Abonament") {
+        return cardSection(title: L("Abonament")) {
             HStack(spacing: 14) {
                 MoonPhaseView(phase: planMoon(tier), size: 40)
                 VStack(alignment: .leading, spacing: 2) {
@@ -163,21 +165,21 @@ struct AccountView: View {
 
             Divider().overlay(Color.spocoiHairline)
             if source == "apple" && isActive {
-                rowButton("Gestionează abonamentul") { showManageSubscriptions = true }
+                rowButton(L("Gestionează abonamentul")) { showManageSubscriptions = true }
             } else if source == "stripe" && isActive {
-                Text("Abonament gestionat pe spocoi.com")
+                Text(L("Abonament gestionat pe spocoi.com"))
                     .font(.poppins(size: 14))
                     .foregroundStyle(Color.spocoiMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                rowButton("Vezi planurile") { showPaywall = true }
+                rowButton(L("Vezi planurile")) { showPaywall = true }
             }
         }
     }
 
     private func usageMeter(used: Int, cap: Int) -> some View {
         let fraction = cap > 0 ? min(CGFloat(used) / CGFloat(cap), 1) : 0
-        let romanian = Locale(identifier: "ro_RO")
+        let locale = LanguageStore.shared.locale
         return VStack(alignment: .leading, spacing: 8) {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
@@ -188,7 +190,7 @@ struct AccountView: View {
                 }
             }
             .frame(height: 6)
-            Text("\(used.formatted(.number.locale(romanian))) din \(cap.formatted(.number.locale(romanian))) de mesaje azi")
+            Text(L("%@ din %@ de mesaje azi", used.formatted(.number.locale(locale)), cap.formatted(.number.locale(locale))))
                 .font(.poppins(size: 13))
                 .foregroundStyle(Color.spocoiMuted)
         }
@@ -197,8 +199,8 @@ struct AccountView: View {
 
     private func renewalLine(source: String?, isActive: Bool) -> String? {
         guard isActive, let date = Self.parseDate(overview?.expiresAt) else { return nil }
-        let day = date.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "ro_RO")))
-        return source == "admin" ? "Valabil până pe \(day)" : "Se reînnoiește pe \(day)"
+        let day = date.formatted(.dateTime.day().month(.wide).locale(LanguageStore.shared.locale))
+        return source == "admin" ? L("Valabil până pe %@", day) : L("Se reînnoiește pe %@", day)
     }
 
     /// Same moons as on the plans screen: the moon fills as the plan grows.
@@ -215,7 +217,7 @@ struct AccountView: View {
         case "simplu": "Simplu"
         case "plus": "Plus"
         case "avansat": "Avansat"
-        case "free": "Gratuit"
+        case "free": L("Gratuit")
         default: "…"
         }
     }
@@ -239,10 +241,10 @@ struct AccountView: View {
     // MARK: - Help
 
     private var helpCard: some View {
-        cardSection(title: "Sprijin") {
-            rowButton("Ai nevoie de ajutor acum?") { help = CrisisPresentation(resources: overview?.crisis) }
+        cardSection(title: L("Sprijin")) {
+            rowButton(L("Ai nevoie de ajutor acum?")) { help = CrisisPresentation(resources: overview?.crisis) }
             Divider().overlay(Color.spocoiHairline)
-            rowButton("Scrie-ne") {
+            rowButton(L("Scrie-ne")) {
                 if let url = URL(string: "mailto:contact@spocoi.com") { openURL(url) }
             }
         }
@@ -252,12 +254,12 @@ struct AccountView: View {
 
     private var leavingSection: some View {
         VStack(spacing: 4) {
-            Button("Ieși din cont") { authStore.signOut() }
+            Button(L("Ieși din cont")) { authStore.signOut() }
                 .font(.poppins(.medium, size: 15))
                 .foregroundStyle(Color.spocoiInk)
                 .frame(maxWidth: .infinity, minHeight: 44)
 
-            Button(isDeleting ? "Se șterge…" : "Șterge contul") { showDeleteConfirmation = true }
+            Button(isDeleting ? L("Se șterge…") : L("Șterge contul")) { showDeleteConfirmation = true }
                 .font(.poppins(size: 14))
                 .foregroundStyle(.red)
                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -274,9 +276,9 @@ struct AccountView: View {
     }
 
     private var deleteWarning: String {
-        var text = "Conversațiile, starea lunii și tot ce ține de contul tău se șterg pentru totdeauna. Nu putem recupera nimic după aceea."
+        var text = L("Conversațiile, starea lunii și tot ce ține de contul tău se șterg pentru totdeauna. Nu putem recupera nimic după aceea.")
         if overview?.source == "apple" && overview?.hasActiveSubscription == true {
-            text += "\n\nAbonamentul din App Store nu se anulează singur. Anulează-l din Setări, la numele tău, Abonamente."
+            text += "\n\n" + L("Abonamentul din App Store nu se anulează singur. Anulează-l din Setări, la numele tău, Abonamente.")
         }
         return text
     }
@@ -291,18 +293,77 @@ struct AccountView: View {
                 reminderEnabled = false
                 NotificationScheduler.cancelDailyReminder()
             case .subscriptionBlocked:
-                deleteError = "Nu am putut opri abonamentul, așa că nu am șters nimic. Încearcă din nou sau scrie-ne la contact@spocoi.com."
+                deleteError = L("Nu am putut opri abonamentul, așa că nu am șters nimic. Încearcă din nou sau scrie-ne la contact@spocoi.com.")
             case .failed:
-                deleteError = "Ceva nu a mers. Contul tău e neschimbat. Încearcă din nou peste puțin timp."
+                deleteError = L("Ceva nu a mers. Contul tău e neschimbat. Încearcă din nou peste puțin timp.")
             }
         }
     }
 
     private var appearanceCard: some View {
-        cardSection(title: "Aspect") {
-            Picker("Temă", selection: $appearanceModeRaw) {
+        cardSection(title: L("Aspect")) {
+            Picker(L("Temă"), selection: $appearanceModeRaw) {
                 ForEach(AppearanceMode.allCases) { mode in
                     Text(mode.label).tag(mode.rawValue)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
+    private var backdropCard: some View {
+        let current = ChatBackdrop(rawValue: chatBackdropRaw) ?? .plain
+        // Closed by default: twelve tiles and a photo row are a lot to scroll
+        // past for something most people set once.
+        return cardSection(title: L("Fundalul conversației")) {
+            Button {
+                withAnimation(.spring(duration: 0.35)) { backdropExpanded.toggle() }
+            } label: {
+                HStack(spacing: 12) {
+                    ChatBackdropView(backdrop: current, animated: false)
+                        .frame(width: 34, height: 44)
+                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                .strokeBorder(Color.spocoiHairline)
+                        )
+                    Text(current.label)
+                        .font(.poppins(size: 15))
+                        .foregroundStyle(Color.spocoiInk)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.spocoiMuted)
+                        .rotationEffect(.degrees(backdropExpanded ? 180 : 0))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.spocoiPress)
+            .accessibilityHint(backdropExpanded ? L("Ascunde fundalurile") : L("Arată fundalurile"))
+
+            if backdropExpanded {
+                ChatBackdropPicker(selection: $chatBackdropRaw)
+                    .padding(.top, 4)
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    private var languageCard: some View {
+        cardSection(title: L("Limbă")) {
+            Picker(L("Limbă"), selection: Binding(
+                get: { LanguageStore.shared.code },
+                set: { newCode in
+                    LanguageStore.shared.select(newCode)
+                    // Reminders already queued were written in the old language.
+                    if reminderEnabled {
+                        NotificationScheduler.scheduleDailyReminder(hour: reminderHour, minute: reminderMinute)
+                    }
+                    Task { await reload() }
+                }
+            )) {
+                ForEach(LanguageStore.supported, id: \.self) { code in
+                    Text(LanguageStore.name(of: code)).tag(code)
                 }
             }
             .pickerStyle(.segmented)
@@ -326,8 +387,8 @@ struct AccountView: View {
     }
 
     private var reminderCard: some View {
-        cardSection(title: "Amintiri") {
-            Toggle("Amintire zilnică", isOn: Binding(
+        cardSection(title: L("Amintiri")) {
+            Toggle(L("Amintire zilnică"), isOn: Binding(
                 get: { reminderEnabled },
                 set: { newValue in
                     if newValue {
@@ -352,22 +413,22 @@ struct AccountView: View {
             .tint(Color.spocoiBrand)
 
             if reminderEnabled {
-                DatePicker("Ora", selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
+                DatePicker(L("Ora"), selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
                     .font(.poppins(size: 15))
                     .foregroundStyle(Color.spocoiInk)
             }
 
-            Text("Poți opri asta oricând. Nu trimitem niciodată mai mult de o notificare pe zi.")
+            Text(L("Poți opri asta oricând. Nu trimitem niciodată mai mult de o notificare pe zi."))
                 .font(.poppins(size: 12))
                 .foregroundStyle(Color.spocoiMuted)
         }
     }
 
     private var privacyCard: some View {
-        cardSection(title: "Confidențialitate") {
-            rowButton("Termeni și condiții") { legalScreen = .terms }
+        cardSection(title: L("Confidențialitate")) {
+            rowButton(L("Termeni și condiții")) { legalScreen = .terms }
             Divider().overlay(Color.spocoiHairline)
-            rowButton("Politica de confidențialitate") { legalScreen = .privacy }
+            rowButton(L("Politica de confidențialitate")) { legalScreen = .privacy }
         }
     }
 
@@ -403,15 +464,17 @@ struct CrisisSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Button("Închide") { dismiss() }
+                Button(L("Închide")) { dismiss() }
                     .font(.poppins(.medium, size: 15))
                     .foregroundStyle(Color.spocoiInk)
 
-                Text("Dacă ești în pericol,\nsună acum")
+                Text(L("Dacă ești în pericol,\nsună acum"))
                     .font(.poppins(.light, size: 28))
                     .foregroundStyle(Color.spocoiInk)
 
-                Text("spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La \((resources?.lines.isEmpty ?? true) ? "numărul" : "numerele") de mai jos răspunde cineva care poate.")
+                Text((resources?.lines.isEmpty ?? true)
+                    ? L("spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numărul de mai jos răspunde cineva care poate.")
+                    : L("spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numerele de mai jos răspunde cineva care poate."))
                     .font(.poppins(size: 15))
                     .foregroundStyle(Color.spocoiMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -419,7 +482,7 @@ struct CrisisSheet: View {
                 Button {
                     call(resources?.emergency ?? "112")
                 } label: {
-                    Text("Sună la \(resources?.emergency ?? "112")")
+                    Text(L("Sună la %@", resources?.emergency ?? "112"))
                 }
                 .buttonStyle(.spocoiPrimary)
 
@@ -449,7 +512,7 @@ struct CrisisSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Text("Dacă nu poți vorbi la telefon, mergi la cea mai apropiată unitate de primiri urgențe sau cere cuiva de lângă tine să sune.")
+                Text(L("Dacă nu poți vorbi la telefon, mergi la cea mai apropiată unitate de primiri urgențe sau cere cuiva de lângă tine să sune."))
                     .font(.poppins(size: 13))
                     .foregroundStyle(Color.spocoiMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -474,15 +537,15 @@ enum LegalDocument: String, Identifiable {
 
     var title: String {
         switch self {
-        case .terms: "Termeni și condiții"
-        case .privacy: "Confidențialitate"
+        case .terms: L("Termeni și condiții")
+        case .privacy: L("Confidențialitate")
         }
     }
 
     var url: URL {
         switch self {
-        case .terms: URL(string: "https://www.spocoi.com/ro/legal/terms")!
-        case .privacy: URL(string: "https://www.spocoi.com/ro/legal/privacy")!
+        case .terms: URL(string: "https://www.spocoi.com/\(LanguageStore.shared.code)/legal/terms")!
+        case .privacy: URL(string: "https://www.spocoi.com/\(LanguageStore.shared.code)/legal/privacy")!
         }
     }
 }
