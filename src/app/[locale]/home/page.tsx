@@ -75,21 +75,14 @@ export default async function HomePage({
 
         <HomeNight initialMood={moodState} labels={t} chatHref={localizedHref("/chat", locale)} />
 
-        <div>
-          <HomeTalk
-            chatHref={localizedHref("/chat", locale)}
-            placeholder={t.orWrite}
-            sendLabel={tChat.sendLabel}
-          />
-          {conversations.length > 0 && (
-            <Link
-              href={localizedHref("/chat", locale)}
-              className="mt-3 block text-center text-sm font-medium text-ink underline"
-            >
-              {t.continueChat}
-            </Link>
-          )}
-        </div>
+        <Link
+          href={localizedHref("/chat", locale)}
+          className="block rounded-full bg-brand px-6 py-3.5 text-center font-semibold text-on-brand transition-transform hover:scale-[1.01] active:scale-[0.98]"
+        >
+          {conversations.length > 0 ? t.continueChat : t.startChat}
+        </Link>
+
+        <HomeTalk chatHref={localizedHref("/chat", locale)} placeholder={t.orWrite} sendLabel={tChat.sendLabel} />
 
         {recap && <HomeRecap recap={recap} title={t.recapTitle} dismissLabel={t.recapDismiss} />}
 
