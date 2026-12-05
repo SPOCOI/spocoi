@@ -62,6 +62,7 @@ beforeEach(() => {
   inserted.length = 0;
   deletedIds.length = 0;
   vi.clearAllMocks();
+  checkRateLimit.mockResolvedValue({ limited: false });
 });
 
 describe("sendChatMessage", () => {
@@ -113,5 +114,73 @@ describe("sendChatMessage", () => {
   it("refuses empty and over-long messages", async () => {
     expect(await sendChatMessage({ ...base, supabase: userClient(), content: "   " })).toEqual({ status: "error", reason: "empty" });
     expect(await sendChatMessage({ ...base, supabase: userClient(), content: "a".repeat(4001) })).toEqual({ status: "error", reason: "too-long" });
+  });
+
+  describe("a retried message", () => {
+    const clientMessageId = "3f2b8c1e-5a47-4d09-9b6e-0c1d2e3f4a5b";
+    const stored = { id: "m9", role: "user", modality: "text", content: "salut", created_at: "t1" };
+    const storedReply = { id: "m10", role: "assistant", modality: "text", content: "Te aud.", created_at: "t2" };
+
+    /** Like `userClient`, but the messages table answers lookups by client id. */
+    function clientWithStored(found: { message: unknown; reply: unknown }) {
+      const chain = (table: string) => {
+        let wantsReply = false;
+        const c: Record<string, unknown> = {};
+        c.select = () => c;
+        c.order = () => c;
+        c.gte = () => c;
+        c.eq = (column: string, value: unknown) => {
+          if (column === "role" && value === "assistant") wantsReply = true;
+          return c;
+        };
+        c.limit = () => (wantsReply ? c : Promise.resolve({ data: [], error: null }));
+        c.single = async () => ({
+          data: { tier: "free", region: "RO", personalization_enabled: false, adult_confirmed_at: "2026-12-05" },
+          error: null,
+        });
+        c.maybeSingle = async () => {
+          if (table !== "messages") return { data: { id: "c1" }, error: null };
+          return { data: wantsReply ? found.reply : found.message, error: null };
+        };
+        return c;
+      };
+      return { from: (table: string) => chain(table) } as never;
+    }
+
+    it("is answered from what is stored, without a second save, reply or count", async () => {
+      const supabase = clientWithStored({ message: stored, reply: storedReply });
+      const result = await sendChatMessage({ ...base, supabase, content: "salut", clientMessageId });
+      expect(result).toEqual({ status: "ok", userMessage: stored, assistantMessage: storedReply });
+      expect(inserted).toHaveLength(0);
+      expect(generateAssistantReply).not.toHaveBeenCalled();
+      expect(recordMessageSend).not.toHaveBeenCalled();
+    });
+
+    it("is sent normally, with its id saved, when nothing is stored under it", async () => {
+      generateAssistantReply.mockResolvedValue("Te aud.");
+      const supabase = clientWithStored({ message: null, reply: null });
+      const result = await sendChatMessage({ ...base, supabase, content: "salut", clientMessageId });
+      expect(result.status).toBe("ok");
+      expect(inserted[0].client_id).toBe(clientMessageId);
+      expect(inserted[1].client_id).toBeUndefined();
+    });
+
+    it("ignores an id that isn't a real one", async () => {
+      generateAssistantReply.mockResolvedValue("Te aud.");
+      const supabase = clientWithStored({ message: stored, reply: storedReply });
+      const result = await sendChatMessage({ ...base, supabase, content: "salut", clientMessageId: "abc" });
+      expect(result.status).toBe("ok");
+      expect(inserted[0].client_id).toBeNull();
+    });
+
+    it("says it's in progress while the first attempt has no reply yet", async () => {
+      vi.useFakeTimers();
+      const supabase = clientWithStored({ message: stored, reply: null });
+      const pending = sendChatMessage({ ...base, supabase, content: "salut", clientMessageId });
+      await vi.runAllTimersAsync();
+      expect(await pending).toEqual({ status: "error", reason: "in-progress" });
+      expect(inserted).toHaveLength(0);
+      vi.useRealTimers();
+    });
   });
 });

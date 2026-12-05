@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { sendMessage, type ChatMessage } from "@/app/actions/conversations";
 import { summarizeCurrentConversation } from "@/app/actions/recap";
 import type { Locale } from "@/i18n/config";
@@ -53,6 +53,7 @@ export function ChatConversation({
   const [notice, setNotice] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [summarizing, setSummarizing] = useState(false);
+  const lastAttempt = useRef<{ text: string; id: string } | null>(null);
 
   async function handleSummarize() {
     if (summarizing) return;
@@ -67,14 +68,30 @@ export function ChatConversation({
     const text = draft.trim();
     if (!text || sending) return;
 
+    // The same text sent again after a failure keeps its id, so if the
+    // first attempt did reach the server it isn't saved a second time.
+    const attempt =
+      lastAttempt.current?.text === text ? lastAttempt.current : { text, id: crypto.randomUUID() };
+    lastAttempt.current = attempt;
+
     setSending(true);
     setDraft("");
     setNotice(null);
-    const result = await sendMessage(conversationId, text, locale);
+    let result: Awaited<ReturnType<typeof sendMessage>>;
+    try {
+      result = await sendMessage(conversationId, text, locale, attempt.id);
+    } catch {
+      // The connection dropped: nothing came back, so nothing is known.
+      result = { status: "error", reason: "db-error" };
+    }
     setSending(false);
 
     if (result.status === "ok") {
-      setMessages((prev) => [...prev, result.userMessage, result.assistantMessage]);
+      lastAttempt.current = null;
+      const { userMessage, assistantMessage } = result;
+      setMessages((prev) =>
+        prev.some((m) => m.id === userMessage.id) ? prev : [...prev, userMessage, assistantMessage],
+      );
     } else if (result.status === "rate-limited") {
       const noticeByReason = {
         burst: rateLimitedBurst,

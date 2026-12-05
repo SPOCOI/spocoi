@@ -3,7 +3,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import { recordUsage } from "@/lib/ai/usage-cap";
 import type { Locale } from "@/i18n/config";
 
-const MODEL = "claude-haiku-4-5-20251001";
+// The line is shown to the person on the home screen, so it gets the
+// model whose Romanian holds up (see the chat-model note in CLAUDE.md).
+const MODEL = "claude-sonnet-5";
 
 /**
  * Fixed taxonomy, mirrors the memory-extraction categories in spirit but

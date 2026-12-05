@@ -36,7 +36,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     return NextResponse.json({ error: "invalid-json" }, { status: 400 });
   }
 
-  const { content, locale: rawLocale } = (body ?? {}) as { content?: unknown; locale?: unknown };
+  const { content, locale: rawLocale, clientMessageId } = (body ?? {}) as {
+    content?: unknown;
+    locale?: unknown;
+    clientMessageId?: unknown;
+  };
   if (typeof content !== "string") {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
@@ -49,6 +53,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     content,
     locale,
     geoCountry: request.headers.get(GEO_COUNTRY_HEADER),
+    clientMessageId: typeof clientMessageId === "string" ? clientMessageId : undefined,
   });
 
   // Always 200: the app reads `status` and `reason` from the body. A

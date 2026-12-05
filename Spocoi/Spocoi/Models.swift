@@ -92,6 +92,9 @@ struct RefreshBody: Encodable {
 struct SendMessageBody: Encodable {
     let content: String
     let locale: String
+    /// Made up by the app and sent again on a retry, so a message that did
+    /// reach the server the first time isn't saved twice.
+    let clientMessageId: String
 }
 
 struct MoodState: Codable {

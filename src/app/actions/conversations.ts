@@ -164,6 +164,7 @@ export async function sendMessage(
   conversationId: string,
   content: string,
   locale: Locale,
+  clientMessageId?: string,
 ): Promise<SendMessageResult> {
   const supabase = await createClient();
   const {
@@ -178,5 +179,6 @@ export async function sendMessage(
     content,
     locale,
     geoCountry: (await headers()).get(GEO_COUNTRY_HEADER),
+    clientMessageId,
   });
 }

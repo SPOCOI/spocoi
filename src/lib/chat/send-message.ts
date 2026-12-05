@@ -17,7 +17,7 @@ import type { Locale } from "@/i18n/config";
 // with every turn of a long conversation, and a long-running one would
 // eventually exceed the model's context window. Long-term memory across
 // sessions lives in memory_entries, not in raw message history.
-const AI_CONTEXT_MESSAGE_LIMIT = 20;
+const AI_CONTEXT_MESSAGE_LIMIT = 40;
 
 const MESSAGE_COLUMNS = "id, role, modality, content, created_at";
 
@@ -26,7 +26,7 @@ export type SendChatMessageResult =
   | { status: "rate-limited"; reason: "burst" | "daily" | "platform" }
   | {
       status: "error";
-      reason: "empty" | "too-long" | "adult-confirmation-required" | "not-found" | "ai-unavailable" | "db-error";
+      reason: "empty" | "too-long" | "adult-confirmation-required" | "not-found" | "ai-unavailable" | "db-error" | "in-progress";
     };
 
 /**
@@ -48,6 +48,12 @@ export async function sendChatMessage(input: {
   geoCountry: string | null;
   /** "voice" when the text is the transcript of a voice message. */
   modality?: "text" | "voice";
+  /**
+   * An id the app makes up for this message and sends again if it retries.
+   * A message that was already saved under it is answered from what is
+   * stored instead of being saved and answered a second time.
+   */
+  clientMessageId?: string;
 }): Promise<SendChatMessageResult> {
   const { supabase, userId, conversationId, locale } = input;
   const modality = input.modality ?? "text";
@@ -75,6 +81,12 @@ export async function sendChatMessage(input: {
     .maybeSingle();
   if (!owned) return { status: "error", reason: "not-found" };
 
+  const clientMessageId = isUuid(input.clientMessageId) ? input.clientMessageId : null;
+  if (clientMessageId) {
+    const already = await alreadySent(supabase, userId, conversationId, clientMessageId);
+    if (already) return already;
+  }
+
   // Someone in crisis always gets the emergency numbers, whatever their
   // message count: that reply costs nothing and must never be withheld.
   const isCrisis = containsCrisisSignal(text);
@@ -89,9 +101,23 @@ export async function sendChatMessage(input: {
 
   const { data: userMessage, error: insertError } = await admin
     .from("messages")
-    .insert({ conversation_id: conversationId, user_id: userId, role: "user", modality, content: text })
+    .insert({
+      conversation_id: conversationId,
+      user_id: userId,
+      role: "user",
+      modality,
+      content: text,
+      client_id: clientMessageId,
+    })
     .select(MESSAGE_COLUMNS)
     .single();
+  // The same message arrived twice at once and the other one got there first.
+  if (insertError?.code === UNIQUE_VIOLATION && clientMessageId) {
+    await forgetMessageSend(sendEventId);
+    return (
+      (await alreadySent(supabase, userId, conversationId, clientMessageId)) ?? { status: "error", reason: "in-progress" }
+    );
+  }
   if (insertError || !userMessage) {
     console.error("sendChatMessage (user insert) failed:", insertError);
     await forgetMessageSend(sendEventId);
@@ -149,6 +175,56 @@ export async function sendChatMessage(input: {
     userMessage: userMessage as ChatMessage,
     assistantMessage: assistantMessage as ChatMessage,
   };
+}
+
+const UNIQUE_VIOLATION = "23505";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value: unknown): value is string {
+  return typeof value === "string" && UUID.test(value);
+}
+
+// How long a retry waits for a first attempt that is still being answered.
+const IN_PROGRESS_CHECKS = 5;
+const IN_PROGRESS_WAIT_MS = 1500;
+
+/**
+ * The stored message and its reply, if this message was already sent.
+ * Null when it wasn't (including when it was taken back after a failure,
+ * so a retry starts clean). While the first attempt is still being
+ * answered this waits a little for the reply, then says it's in progress.
+ */
+async function alreadySent(
+  supabase: SupabaseClient,
+  userId: string,
+  conversationId: string,
+  clientMessageId: string,
+): Promise<SendChatMessageResult | null> {
+  for (let check = 0; check < IN_PROGRESS_CHECKS; check++) {
+    const { data: userMessage } = await supabase
+      .from("messages")
+      .select(MESSAGE_COLUMNS)
+      .eq("user_id", userId)
+      .eq("conversation_id", conversationId)
+      .eq("client_id", clientMessageId)
+      .maybeSingle();
+    if (!userMessage) return null;
+
+    const { data: reply } = await supabase
+      .from("messages")
+      .select(MESSAGE_COLUMNS)
+      .eq("conversation_id", conversationId)
+      .eq("role", "assistant")
+      .gte("created_at", (userMessage as ChatMessage).created_at)
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    if (reply) {
+      return { status: "ok", userMessage: userMessage as ChatMessage, assistantMessage: reply as ChatMessage };
+    }
+    if (check < IN_PROGRESS_CHECKS - 1) await new Promise((resolve) => setTimeout(resolve, IN_PROGRESS_WAIT_MS));
+  }
+  return { status: "error", reason: "in-progress" };
 }
 
 async function recentMessages(supabase: SupabaseClient, conversationId: string): Promise<ChatMessage[]> {

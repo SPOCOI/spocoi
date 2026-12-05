@@ -32,6 +32,7 @@ struct ChatView: View {
     @State private var errorMessage: String?
     /// Shown as soon as it's sent, while the reply is on its way.
     @State private var pendingText: String?
+    @State private var lastAttempt: (text: String, id: String)?
     @State private var limit: ChatLimit?
     @State private var showHistory = false
     @State private var showPaywall = false
@@ -502,17 +503,23 @@ struct ChatView: View {
         }
 
         do {
-            let body = SendMessageBody(content: content, locale: AppLanguage.code)
+            // The same text sent again after a failure keeps its id.
+            let attempt = lastAttempt?.text == content ? lastAttempt! : (text: content, id: UUID().uuidString)
+            lastAttempt = attempt
+            let body = SendMessageBody(content: content, locale: AppLanguage.code, clientMessageId: attempt.id)
             let response: SendMessageResponse = try await authStore.authorizedPost(
                 "conversation/\(conversationId)/messages",
                 body: body
             )
             if response.status == "ok", let userMessage = response.userMessage, let assistantMessage = response.assistantMessage {
+                lastAttempt = nil
                 withAnimation(.spring(duration: 0.6)) {
                     pendingText = nil
                     previousConversationId = nil
-                    messages.append(userMessage)
-                    messages.append(assistantMessage)
+                    if !messages.contains(where: { $0.id == userMessage.id }) {
+                        messages.append(userMessage)
+                        messages.append(assistantMessage)
+                    }
                 }
             } else if response.status == "rate-limited" {
                 let reached: ChatLimit = switch response.reason {
