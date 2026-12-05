@@ -171,7 +171,7 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Cum mă dezabonez de la email?",
           answer:
-            "Fiecare email are un link de dezabonare în footer — un click și nu mai primești nimic. Sau scrie-ne oricând la hello@spocoi.com.",
+            "Fiecare email are un link de dezabonare în footer: îl deschizi, confirmi și nu mai primești nimic. Sau scrie-ne oricând la hello@spocoi.com.",
         },
         {
           question: "Ce fac dacă am o urgență emoțională?",
@@ -296,7 +296,7 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "How do I unsubscribe from emails?",
           answer:
-            "Every email has an unsubscribe link in the footer — one click and you're out. Or email us anytime at hello@spocoi.com.",
+            "Every email has an unsubscribe link in the footer: open it, confirm, and you won't hear from us again. Or email us anytime at hello@spocoi.com.",
         },
         {
           question: "What if I'm having an emotional emergency?",

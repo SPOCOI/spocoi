@@ -37,7 +37,9 @@ async function resolveBatchSize(db: ReturnType<typeof supabaseAdmin>): Promise<n
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  const secret = process.env.CRON_SECRET;
+  // Without a secret configured, "Bearer undefined" would match.
+  if (!secret || authHeader !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 

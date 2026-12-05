@@ -30,7 +30,8 @@ async function requireAdminEmail(): Promise<string | null> {
     data: { user },
   } = await supabase.auth.getUser();
   const email = user?.email;
-  if (!email) return null;
+  // An address that was never confirmed proves nothing about who owns it.
+  if (!email || !user.email_confirmed_at) return null;
 
   const adminEmails = (process.env.ADMIN_EMAILS ?? "")
     .split(",")

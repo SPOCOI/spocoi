@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getStripe } from "@/lib/stripe";
 import { localizedHref, type Locale } from "@/i18n/config";
 
 export async function updateDisplayName(displayName: string) {
@@ -85,13 +86,36 @@ export async function resetConversationHistory() {
 
 /** Permanently deletes the account and everything tied to it (cascades
  * through every table via ON DELETE CASCADE). Needs the service-role
- * client — a user can't delete their own auth.users row otherwise. */
+ * client — a user can't delete their own auth.users row otherwise.
+ *
+ * A Stripe subscription is cancelled first, so nobody keeps paying for an
+ * account that no longer exists; if that fails, nothing is deleted. Same
+ * rule as the app's route in src/app/api/ios/account/delete/route.ts. */
 export async function deleteAccount(locale: Locale) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return { status: "error" as const };
+
+  const { data: subscription } = await supabase
+    .from("subscriptions")
+    .select("source, status, stripe_subscription_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (
+    subscription?.source === "stripe" &&
+    subscription.status !== "canceled" &&
+    subscription.stripe_subscription_id
+  ) {
+    try {
+      await getStripe().subscriptions.cancel(subscription.stripe_subscription_id);
+    } catch (error) {
+      console.error("deleteAccount: stripe cancel failed:", error);
+      return { status: "error" as const };
+    }
+  }
 
   const { error } = await supabaseAdmin().auth.admin.deleteUser(user.id);
   if (error) {

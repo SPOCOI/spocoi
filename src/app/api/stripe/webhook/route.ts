@@ -31,6 +31,24 @@ async function upsertSubscription(params: {
   currentPeriodEnd: string | null;
 }) {
   const admin = supabaseAdmin();
+
+  // An ended or unpaid Stripe subscription must not take away a plan that
+  // now comes from somewhere else (an admin grant, the App Store), nor one
+  // from a newer Stripe subscription.
+  if (params.tier === "free") {
+    const { data: existing } = await admin
+      .from("subscriptions")
+      .select("source, status, stripe_subscription_id")
+      .eq("user_id", params.userId)
+      .maybeSingle();
+    const paidElsewhere =
+      existing?.status === "active" &&
+      (existing.source !== "stripe" ||
+        (existing.stripe_subscription_id !== null &&
+          existing.stripe_subscription_id !== params.stripeSubscriptionId));
+    if (paidElsewhere) return;
+  }
+
   const { error } = await admin.from("subscriptions").upsert(
     {
       user_id: params.userId,
@@ -40,6 +58,9 @@ async function upsertSubscription(params: {
       stripe_subscription_id: params.stripeSubscriptionId,
       status: params.status,
       current_period_end: params.currentPeriodEnd,
+      source: "stripe",
+      granted_by: null,
+      expires_at: null,
     },
     { onConflict: "user_id" },
   );

@@ -14,6 +14,7 @@ export function DangerZone({
   deleteLabel,
   deleteButton,
   deleteConfirm,
+  deleteError,
 }: {
   locale: Locale;
   zoneLabel: string;
@@ -24,9 +25,11 @@ export function DangerZone({
   deleteLabel: string;
   deleteButton: string;
   deleteConfirm: string;
+  deleteError: string;
 }) {
   const [resetStatus, setResetStatus] = useState<"idle" | "done">("idle");
   const [deleting, setDeleting] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
 
   async function handleReset() {
     if (!window.confirm(resetConfirm)) return;
@@ -37,7 +40,19 @@ export function DangerZone({
   async function handleDelete() {
     if (!window.confirm(deleteConfirm)) return;
     setDeleting(true);
-    await deleteAccount(locale);
+    setDeleteFailed(false);
+    // On success the action redirects away and returns nothing.
+    let failed = false;
+    try {
+      const result = await deleteAccount(locale);
+      failed = result?.status === "error";
+    } catch {
+      failed = true;
+    }
+    if (failed) {
+      setDeleteFailed(true);
+      setDeleting(false);
+    }
   }
 
   return (
@@ -70,6 +85,11 @@ export function DangerZone({
           {deleteButton}
         </button>
       </div>
+      {deleteFailed && (
+        <p role="alert" className="pt-3 text-xs text-red-600">
+          {deleteError}
+        </p>
+      )}
     </div>
   );
 }
