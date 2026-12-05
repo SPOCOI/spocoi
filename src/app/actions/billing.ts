@@ -28,6 +28,17 @@ export async function createCheckoutSession(
   } = await supabase.auth.getUser();
   if (!user || !user.email) return { status: "error", message: "not-authenticated" };
 
+  // The Stripe webhook upserts on user_id, so a second subscription here
+  // would overwrite the App Store row while Apple keeps billing.
+  const { data: existing } = await supabase
+    .from("subscriptions")
+    .select("source, status")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (existing?.source === "apple" && existing.status !== "canceled") {
+    return { status: "error", message: "managed-by-app-store" };
+  }
+
   const h = await headers();
   const region = (h.get(REGION_HEADER) as ReturnType<typeof resolveRegion> | null) ?? resolveRegion(undefined);
   const origin = await siteOrigin();
@@ -65,10 +76,11 @@ export async function createPortalSession(
 
   const { data: subscription } = await supabase
     .from("subscriptions")
-    .select("stripe_customer_id")
+    .select("stripe_customer_id, source")
     .eq("user_id", user.id)
     .maybeSingle();
 
+  if (subscription?.source === "apple") return { status: "error", message: "managed-by-app-store" };
   if (!subscription?.stripe_customer_id) return { status: "error", message: "no-subscription" };
 
   const origin = await siteOrigin();

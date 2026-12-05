@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(AuthStore.self) private var authStore
+    @Environment(SubscriptionStore.self) private var subscriptionStore
     @AppStorage(AppearanceMode.storageKey) private var appearanceModeRaw = AppearanceMode.system.rawValue
     @AppStorage("spocoi.dailyReminderEnabled") private var reminderEnabled = false
     @AppStorage("spocoi.dailyReminderHour") private var reminderHour = 20
@@ -21,6 +22,7 @@ struct ContentView: View {
         .task {
             await authStore.bootstrap()
             didBootstrap = true
+            subscriptionStore.start()
             // Keeps the rolling reminder window topped up — a fresh install of
             // the 14-day batch every launch is cheap and idempotent.
             if reminderEnabled {
@@ -32,5 +34,8 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView().environment(AuthStore())
+    let authStore = AuthStore()
+    ContentView()
+        .environment(authStore)
+        .environment(SubscriptionStore(authStore: authStore))
 }

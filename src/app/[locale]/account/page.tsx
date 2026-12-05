@@ -52,10 +52,11 @@ export default async function AccountPage({
 
   const { data: subscription } = await supabase
     .from("subscriptions")
-    .select("stripe_customer_id, status")
+    .select("stripe_customer_id, status, source")
     .eq("user_id", user.id)
     .maybeSingle();
   const hasActiveSubscription = Boolean(subscription?.stripe_customer_id) && subscription?.status !== "canceled";
+  const isAppStoreSubscription = subscription?.source === "apple" && subscription?.status !== "canceled";
 
   return (
     <div className="min-h-screen bg-paper px-5 py-10">
@@ -119,7 +120,9 @@ export default async function AccountPage({
               {(profile?.tier ?? "free").toUpperCase()}
             </p>
           </div>
-          {hasActiveSubscription ? (
+          {isAppStoreSubscription ? (
+            <p className="max-w-[12rem] text-right text-xs text-ink-faint">{t.appStoreManagedLabel}</p>
+          ) : hasActiveSubscription ? (
             <ManageSubscriptionButton locale={locale} label={t.manageSubscriptionLabel} errorLabel={t.manageSubscriptionError} />
           ) : (
             <Link

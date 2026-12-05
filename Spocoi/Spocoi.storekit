@@ -1,0 +1,116 @@
+{
+  "identifier" : "4D7C1A2E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "ro",
+    "_storefront" : "MDA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [
+
+      ],
+      "name" : "spocoi",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "2.99",
+          "familyShareable" : false,
+          "groupNumber" : 3,
+          "internalID" : "6750000001",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "150 de mesaje pe zi",
+              "displayName" : "Simplu",
+              "locale" : "ro"
+            }
+          ],
+          "productID" : "com.spocoi.app.simplu.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Simplu lunar",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "6.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6750000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "400 de mesaje pe zi",
+              "displayName" : "Plus",
+              "locale" : "ro"
+            }
+          ],
+          "productID" : "com.spocoi.app.plus.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Plus lunar",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "17.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6750000003",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "1000 de mesaje pe zi",
+              "displayName" : "Avansat",
+              "locale" : "ro"
+            }
+          ],
+          "productID" : "com.spocoi.app.avansat.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Avansat lunar",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

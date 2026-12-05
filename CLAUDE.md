@@ -12,7 +12,11 @@ Fondator & CEO: Daniel Graur. Lead developer/CTO: Nicolae.
 
 ## Entitate legală — folosește ASTA, nu alta
 
-Structură reală: **SPOCOI OÜ** (Estonia, holding, în curs de înregistrare) + **Delgra SRL** (Moldova, operator curent). Site-ul vechi (pierdut) avea pagini legale care spuneau greșit "Spocoi Inc., a Delaware C Corporation" — **nu folosi asta niciodată**. Până se finalizează OÜ-ul, entitatea operațională e Delgra SRL.
+Structură **planificată**: **SPOCOI OÜ** (Estonia, holding) + **Delgra SRL** (Moldova, operator). Site-ul vechi (pierdut) avea pagini legale care spuneau greșit "Spocoi Inc., a Delaware C Corporation" — **nu folosi asta niciodată**.
+
+**Corectat 5 decembrie 2026 (Daniel): niciuna dintre firme nu e încă înregistrată** — nici Delgra SRL, nici OÜ-ul. Consecințe:
+- Contul Apple Developer se face pe **persoană fizică (Daniel Graur, Individual)**, cu conversie la Organization când există o firmă cu D-U-N-S. Publicarea publică în App Store așteaptă firma (ghidul Apple 5.1.1(ix) cere entitate legală pentru aplicații cu date sensibile / domenii reglementate).
+- Footer-ul, Termenii și Politica de confidențialitate încă numesc Delgra SRL operator — **de corectat**, decizie juridică a lui Daniel; nu modifica textul juridic fără confirmarea lui.
 
 ## Reguli de conținut / ce NU includem fără confirmare explicită
 

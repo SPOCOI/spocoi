@@ -11,6 +11,20 @@ final class AuthStore {
 
     var isAuthenticated: Bool { accessToken != nil }
 
+    /// The Supabase user id (the JWT's `sub` claim) — attached to StoreKit
+    /// purchases as `appAccountToken`, so the server can tie an App Store
+    /// subscription to this account.
+    var userId: UUID? {
+        guard let payload = accessToken?.split(separator: ".").dropFirst().first else { return nil }
+        var base64 = payload.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while base64.count % 4 != 0 { base64 += "=" }
+        guard let data = Data(base64Encoded: base64),
+              let claims = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let sub = claims["sub"] as? String
+        else { return nil }
+        return UUID(uuidString: sub)
+    }
+
     private let accessTokenKey = "spocoi.accessToken"
     private let refreshTokenKey = "spocoi.refreshToken"
 

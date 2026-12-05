@@ -26,5 +26,8 @@ struct MainTabView: View {
 }
 
 #Preview {
-    MainTabView().environment(AuthStore())
+    let authStore = AuthStore()
+    MainTabView()
+        .environment(authStore)
+        .environment(SubscriptionStore(authStore: authStore))
 }

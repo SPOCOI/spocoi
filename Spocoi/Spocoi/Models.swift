@@ -106,3 +106,16 @@ struct RecapResponse: Codable {
 struct DismissRecapBody: Encodable {
     let id: String
 }
+
+struct SubscriptionStatus: Codable, Equatable {
+    let tier: String // "free" | "simplu" | "plus" | "avansat"
+    let source: String? // "stripe" | "admin" | "apple"
+    let status: String?
+    let expiresAt: String?
+
+    var isActive: Bool { status != nil && status != "canceled" }
+}
+
+struct AppleTransactionBody: Encodable {
+    let signedTransaction: String
+}

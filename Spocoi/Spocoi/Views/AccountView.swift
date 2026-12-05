@@ -1,7 +1,11 @@
 import SwiftUI
+import StoreKit
 
 struct AccountView: View {
     @Environment(AuthStore.self) private var authStore
+    @Environment(SubscriptionStore.self) private var subscriptionStore
+    @State private var showPaywall = false
+    @State private var showManageSubscriptions = false
     @AppStorage(AppearanceMode.storageKey) private var appearanceModeRaw = AppearanceMode.system.rawValue
     @AppStorage("spocoi.dailyReminderEnabled") private var reminderEnabled = false
     @AppStorage("spocoi.dailyReminderHour") private var reminderHour = 20
@@ -53,6 +57,14 @@ struct AccountView: View {
             .sheet(item: $legalScreen) { document in
                 LegalWebScreen(title: document.title, url: document.url)
             }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
+            .task { await subscriptionStore.refreshStatus() }
+            .onChange(of: showManageSubscriptions) { _, isShowing in
+                if !isShowing { Task { await subscriptionStore.refreshStatus() } }
+            }
         }
     }
 
@@ -84,28 +96,42 @@ struct AccountView: View {
     }
 
     private var subscriptionCard: some View {
-        cardSection(title: "Abonament") {
+        let status = subscriptionStore.status
+        return cardSection(title: "Abonament") {
             HStack {
                 Text("Tier curent")
                     .font(.poppins(size: 15))
                     .foregroundStyle(Color.spocoiInk)
                 Spacer()
-                Text("FREE")
+                Text(status?.tier.uppercased() ?? "…")
                     .font(.poppins(.medium, size: 14))
                     .foregroundStyle(.secondary)
             }
             Divider()
-            Button { legalScreen = .pricing } label: {
-                HStack {
-                    Text("Vezi planurile")
-                        .font(.poppins(.medium, size: 15))
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13))
-                }
+            if status?.source == "apple" && status?.isActive == true {
+                rowButton("Gestionează abonamentul") { showManageSubscriptions = true }
+            } else if status?.source == "stripe" && status?.isActive == true {
+                Text("Abonament gestionat pe spocoi.com")
+                    .font(.poppins(size: 14))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                rowButton("Vezi planurile") { showPaywall = true }
             }
-            .foregroundStyle(Color.spocoiInk)
         }
+    }
+
+    private func rowButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                    .font(.poppins(.medium, size: 15))
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13))
+            }
+        }
+        .foregroundStyle(Color.spocoiInk)
     }
 
     private var appearanceCard: some View {
@@ -215,7 +241,7 @@ struct AccountView: View {
 }
 
 enum LegalDocument: String, Identifiable {
-    case terms, privacy, pricing
+    case terms, privacy
 
     var id: String { rawValue }
 
@@ -223,7 +249,6 @@ enum LegalDocument: String, Identifiable {
         switch self {
         case .terms: "Termeni și condiții"
         case .privacy: "Confidențialitate"
-        case .pricing: "Planuri și prețuri"
         }
     }
 
@@ -231,11 +256,13 @@ enum LegalDocument: String, Identifiable {
         switch self {
         case .terms: URL(string: "https://www.spocoi.com/ro/legal/terms")!
         case .privacy: URL(string: "https://www.spocoi.com/ro/legal/privacy")!
-        case .pricing: URL(string: "https://www.spocoi.com/ro/pricing")!
         }
     }
 }
 
 #Preview {
-    AccountView().environment(AuthStore())
+    let authStore = AuthStore()
+    AccountView()
+        .environment(authStore)
+        .environment(SubscriptionStore(authStore: authStore))
 }
