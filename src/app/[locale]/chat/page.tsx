@@ -9,15 +9,12 @@ import { Logo } from "@/components/Logo";
 import { isAdultConfirmed } from "@/lib/adult-confirmation";
 import { MoodProvider } from "@/components/MoodProvider";
 import { MoodIndicator, MoodStatusLabel } from "@/components/MoodIndicator";
-import { MoodCheckin } from "@/components/MoodCheckin";
-import { DailyRecapCard } from "@/components/DailyRecapCard";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/actions/auth";
 import { getActiveConversation, listConversations, listMessages } from "@/app/actions/conversations";
 import { getMoodState, type MoodState } from "@/app/actions/mood";
-import { getOrCreateDailyRecap } from "@/app/actions/recap";
 
 export async function generateMetadata({
   params,
@@ -56,7 +53,7 @@ export default async function ChatPage({
   // before anything of the chat is loaded. sendMessage enforces the same.
   if (!(await isAdultConfirmed(supabase, user.id))) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-6 px-5 py-10">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-5 py-10">
         <div className="flex justify-center">
           <Logo />
         </div>
@@ -77,22 +74,11 @@ export default async function ChatPage({
     checkedInToday: true,
     trend: null,
   };
-  // Mutually exclusive with the mood check-in — never show both the same
-  // visit, so we only bother computing (or generating) the recap once the
-  // check-in is already out of the way.
-  const dailyRecap = moodState.checkedInToday ? await getOrCreateDailyRecap(locale) : null;
-  const recapTopicLabels = {
-    mood: t.recapTopicMood,
-    stress: t.recapTopicStress,
-    advice: t.recapTopicAdvice,
-    support: t.recapTopicSupport,
-    altele: t.recapTopicAltele,
-  };
 
   return (
     <MoodProvider initialState={moodState}>
       <div
-        className="chat-shell flex min-h-screen flex-col"
+        className="chat-shell flex min-h-dvh flex-col"
         style={{ background: "var(--chat-bg)" }}
       >
         <header
@@ -100,7 +86,7 @@ export default async function ChatPage({
           style={{ background: "color-mix(in srgb, var(--chat-bg) 88%, transparent)" }}
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
-            <Link href={localizedHref("/", locale)} className="flex items-center gap-2.5">
+            <Link href={localizedHref("/home", locale)} className="flex items-center gap-2.5">
               <MoodIndicator
                 statusListening={t.statusListening}
                 trendBetter={t.moodTrendBetter}
@@ -177,23 +163,6 @@ export default async function ChatPage({
           <span className="inline-block w-fit rounded-full border border-line px-3 py-1 text-xs text-ink-faint">
             {t.previewBadge}
           </span>
-          {!moodState.checkedInToday && (
-            <MoodCheckin
-              question={t.moodQuestion}
-              worseLabel={t.moodWorse}
-              sameLabel={t.moodSame}
-              betterLabel={t.moodBetter}
-              skipHint={t.moodSkip}
-            />
-          )}
-          {dailyRecap && (
-            <DailyRecapCard
-              recap={dailyRecap}
-              yesterdayLabel={t.recapYesterday}
-              dismissLabel={t.recapDismiss}
-              topicLabels={recapTopicLabels}
-            />
-          )}
         </div>
 
         <ChatConversation

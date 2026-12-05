@@ -54,7 +54,7 @@ export async function signUp(
     email,
     password,
     options: {
-      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(localizedHref("/chat", locale))}`,
+      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(localizedHref("/home", locale))}`,
     },
   });
 

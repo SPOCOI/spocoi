@@ -16,7 +16,7 @@ export default async function MarketingLayout({
   const typedLocale: Locale = locale;
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       {/* First stop for keyboard users: jump past the navigation. */}
       <a
         href="#content"

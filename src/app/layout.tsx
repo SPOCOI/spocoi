@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             'unsafe-inline'. */}
         <Script src="/theme-init.js" strategy="beforeInteractive" />
       </head>
-      <body className="min-h-screen font-sans antialiased">
+      <body className="min-h-dvh font-sans antialiased">
         {children}
         <Analytics />
         <SiteVisitTracker />

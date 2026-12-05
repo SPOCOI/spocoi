@@ -38,7 +38,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
     );
 
     if (result.status === "ok") {
-      router.push(localizedHref("/chat", locale));
+      router.push(localizedHref("/home", locale));
       router.refresh();
     } else if (result.status === "confirm-email") {
       // The address goes to the next page through the tab, not the URL.

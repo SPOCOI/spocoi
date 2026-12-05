@@ -315,7 +315,7 @@ const QUICK_REPLY_CATEGORIES = {
 // Hidden on /chat (the actual product's AI conversation — a second chat
 // bubble there is redundant and confusing) and /admin (internal tool, not
 // visitor-facing).
-const HIDDEN_PATH_SEGMENTS = ["/chat", "/admin"];
+const HIDDEN_PATH_SEGMENTS = ["/chat", "/home", "/admin"];
 
 export function SupportChatWidget({ locale }: { locale: Locale }) {
   const pathname = usePathname();

@@ -20,7 +20,7 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
     const result = await signIn(email, password);
 
     if (result.status === "ok") {
-      router.push(localizedHref("/chat", locale));
+      router.push(localizedHref("/home", locale));
       router.refresh();
     } else {
       setStatus("error");

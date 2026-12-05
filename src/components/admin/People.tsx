@@ -80,7 +80,7 @@ export function People({ initialPeople, initialTotal }: { initialPeople: Person[
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <section className="grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold text-ink">Oamenii</h2>
@@ -131,7 +131,7 @@ export function People({ initialPeople, initialTotal }: { initialPeople: Person[
                       <span className="block text-sm text-ink">{PLAN[person.tier] ?? person.tier}</span>
                       <span className="block text-xs text-ink-soft">{planNote(person)}</span>
                     </span>
-                    <span className="w-28 text-right">
+                    <span className="w-24 shrink-0 text-right sm:w-28">
                       <span className="block text-sm tabular-nums text-ink">{person.detail?.messages ?? 0} mesaje</span>
                       <span className="block text-xs text-ink-soft">{last ? `ultimul, ${last}` : "n-a scris încă"}</span>
                     </span>

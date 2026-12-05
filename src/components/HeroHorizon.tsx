@@ -5,7 +5,7 @@
 
 /** A ridge line: heights (0 = top, 1 = bottom) at evenly spaced points,
  *  joined into one soft curve. Mirrors HillShape in the iOS app. */
-function ridge(crest: number[]): string {
+export function ridge(crest: number[]): string {
   const points = crest.map((value, index) => ({
     x: (100 * index) / (crest.length - 1),
     y: 100 * value,
@@ -20,7 +20,7 @@ function ridge(crest: number[]): string {
   return `${d} L100,100 L0,100 Z`;
 }
 
-function Hill({ crest, fill, height }: { crest: number[]; fill: string; height: string }) {
+export function Hill({ crest, fill, height }: { crest: number[]; fill: string; height: string }) {
   return (
     <svg
       viewBox="0 0 100 100"

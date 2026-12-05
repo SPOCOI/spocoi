@@ -59,7 +59,7 @@ export default async function AccountPage({
   const isAppStoreSubscription = subscription?.source === "apple" && subscription?.status !== "canceled";
 
   return (
-    <div className="min-h-screen bg-paper px-5 py-10">
+    <div className="min-h-dvh bg-paper px-5 py-10">
       <div className="mx-auto max-w-xl">
         <Link
           href={localizedHref("/chat", locale)}

@@ -15,7 +15,7 @@ export default async function AuthLayout({
   const typedLocale: Locale = locale;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-5 py-16">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-paper px-5 py-16">
       <Link href={localizedHref("/", typedLocale)} className="mb-10">
         <Logo />
       </Link>

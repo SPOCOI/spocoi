@@ -144,7 +144,7 @@ export function ChatConversation({
       </main>
 
       <footer
-        className="sticky bottom-0 border-t border-line/60 px-5 py-4"
+        className="sticky bottom-0 border-t border-line/60 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"
         style={{ background: "color-mix(in srgb, var(--chat-bg) 92%, transparent)" }}
       >
         {notice && (

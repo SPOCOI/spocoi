@@ -62,7 +62,7 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
   }
 
   return (
-    <section className="grid gap-10 border-b border-line py-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-10 border-b border-line py-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div>
         <h2 className="text-lg font-semibold text-ink">Planuri dăruite de tine</h2>
         {grants.length === 0 ? (

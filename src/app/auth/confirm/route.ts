@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
  * as another site, so a link in a confirmation email could otherwise send
  * a freshly signed-in person anywhere. */
 function safeNext(next: string | null): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return "/chat";
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return "/home";
   return next;
 }
 

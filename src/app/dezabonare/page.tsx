@@ -33,7 +33,7 @@ export default async function UnsubscribePage({
         : "not-found";
 
   return (
-    <div className="min-h-screen bg-paper px-5 py-10">
+    <div className="min-h-dvh bg-paper px-5 py-10">
       <div className="mx-auto max-w-md">
         <div className="mb-6 flex items-center gap-2 text-ink">
           <LogoMark className="h-5 w-5" />

@@ -145,7 +145,7 @@ export default async function AdminPage({
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-dvh bg-paper text-ink">
       <Village
         basePath={localizedHref("/admin", locale)}
         accountPath={localizedHref("/account", locale)}
