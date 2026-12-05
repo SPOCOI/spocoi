@@ -5,8 +5,9 @@ import { getMobileUser } from "@/lib/supabase/mobile";
 import { generateAssistantReply } from "@/lib/ai/reply";
 import type { ChatMessage } from "@/app/actions/conversations";
 import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { MAX_MESSAGE_LENGTH, checkRateLimit, recordMessageSend } from "@/lib/rate-limit";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { resolveRegion, type Region } from "@/lib/region";
 import { GEO_COUNTRY_HEADER, resolveCrisisZone } from "@/lib/crisis";
@@ -54,6 +55,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
   const trimmed = content.trim();
+  if (trimmed.length > MAX_MESSAGE_LENGTH) {
+    return NextResponse.json({ status: "error", reason: "too-long" }, { status: 413 });
+  }
   const locale: Locale = typeof rawLocale === "string" && isLocale(rawLocale) ? rawLocale : defaultLocale;
 
   const { data: profile } = await supabase
@@ -96,7 +100,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   // message count: that reply costs nothing and must never be withheld.
   const isCrisis = containsCrisisSignal(trimmed);
   if (!isCrisis) {
-    const rateLimit = await checkRateLimit(supabase, user.id, tier);
+    const rateLimit = await checkRateLimit(user.id, tier);
     if (rateLimit.limited) {
       return NextResponse.json({ status: "rate-limited", reason: rateLimit.reason });
     }
@@ -105,7 +109,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     }
   }
 
-  const { data: userMessage, error: insertError } = await supabase
+  // Messages are written with the service role: users can read and delete
+  // their own, but not insert them. Ownership was checked above.
+  const admin = supabaseAdmin();
+  await recordMessageSend(user.id);
+
+  const { data: userMessage, error: insertError } = await admin
     .from("messages")
     .insert({ conversation_id: conversationId, user_id: user.id, role: "user", modality: "text", content: trimmed })
     .select("id, role, modality, content, created_at")
@@ -139,7 +148,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     }
   }
 
-  const { data: assistantMessage, error: replyError } = await supabase
+  const { data: assistantMessage, error: replyError } = await admin
     .from("messages")
     .insert({ conversation_id: conversationId, user_id: user.id, role: "assistant", modality: "text", content: replyText })
     .select("id, role, modality, content, created_at")

@@ -1,7 +1,7 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
-import { dailyMessageCap, dailyWindowStart } from "@/lib/rate-limit";
+import { countMessagesToday, dailyMessageCap } from "@/lib/rate-limit";
 import { GEO_COUNTRY_HEADER, getCrisisResources, resolveCrisisZone } from "@/lib/crisis";
 import type { Locale } from "@/i18n/config";
 import { resolveRegion, type Region } from "@/lib/region";
@@ -12,15 +12,10 @@ export async function GET(request: NextRequest) {
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { user, supabase } = auth;
 
-  const [{ data: profile }, { data: subscription }, { count: messagesToday }] = await Promise.all([
+  const [{ data: profile }, { data: subscription }, messagesToday] = await Promise.all([
     supabase.from("profiles").select("tier, region, mood_phase").eq("id", user.id).single(),
     supabase.from("subscriptions").select("source, status, expires_at").eq("user_id", user.id).maybeSingle(),
-    supabase
-      .from("messages")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id)
-      .eq("role", "user")
-      .gte("created_at", dailyWindowStart()),
+    countMessagesToday(user.id),
   ]);
 
   const tier = profile?.tier ?? "free";
@@ -39,7 +34,7 @@ export async function GET(request: NextRequest) {
     source: subscription?.source ?? null,
     status: subscription?.status ?? null,
     expiresAt: subscription?.expires_at ?? null,
-    messagesToday: messagesToday ?? 0,
+    messagesToday,
     dailyCap: dailyMessageCap(tier),
     // Only verified numbers: a zone without one sends an empty list plus
     // a note, and the app points to the emergency number alone.

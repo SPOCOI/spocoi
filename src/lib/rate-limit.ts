@@ -1,5 +1,5 @@
 import "server-only";
-import type { createClient } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 
 type Tier = "free" | "simplu" | "plus" | "avansat";
 
@@ -38,34 +38,49 @@ export type RateLimitResult =
   | { limited: false }
   | { limited: true; reason: "burst" | "daily" };
 
-export async function checkRateLimit(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  userId: string,
-  tier: string,
-): Promise<RateLimitResult> {
-  const burstSince = new Date(Date.now() - BURST_WINDOW_SECONDS * 1000).toISOString();
-  const { count: burstCount } = await supabase
-    .from("messages")
+/** A person's message, in characters. Long enough for anything someone
+ * would type about their day; short enough that one account can't spend
+ * the platform's AI budget in a handful of messages. */
+export const MAX_MESSAGE_LENGTH = 4000;
+
+// Counts come from message_send_events, a log only the server can write.
+// Counting rows in `messages` let people reset their own limit by deleting
+// a conversation.
+async function countSendsSince(userId: string, since: string): Promise<number | null> {
+  const { count, error } = await supabaseAdmin()
+    .from("message_send_events")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
-    .eq("role", "user")
-    .gte("created_at", burstSince);
+    .gte("created_at", since);
+  if (error) {
+    console.error("countSendsSince failed:", error);
+    return null;
+  }
+  return count ?? 0;
+}
 
-  if ((burstCount ?? 0) >= BURST_MAX_MESSAGES) {
+export async function countMessagesToday(userId: string): Promise<number> {
+  return (await countSendsSince(userId, dailyWindowStart())) ?? 0;
+}
+
+/** Call once per message accepted for a reply, before generating it. */
+export async function recordMessageSend(userId: string): Promise<void> {
+  const { error } = await supabaseAdmin().from("message_send_events").insert({ user_id: userId });
+  if (error) console.error("recordMessageSend failed:", error);
+}
+
+export async function checkRateLimit(userId: string, tier: string): Promise<RateLimitResult> {
+  const burstSince = new Date(Date.now() - BURST_WINDOW_SECONDS * 1000).toISOString();
+  const burstCount = await countSendsSince(userId, burstSince);
+  const dailyCount = await countSendsSince(userId, dailyWindowStart());
+
+  // If the count can't be read, hold the message rather than wave it
+  // through: an unreadable limit is not an absent one.
+  if (burstCount === null || burstCount >= BURST_MAX_MESSAGES) {
     return { limited: true, reason: "burst" };
   }
-
-  const { count: dailyCount } = await supabase
-    .from("messages")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("role", "user")
-    .gte("created_at", dailyWindowStart());
-
-  const cap = dailyMessageCap(tier);
-  if ((dailyCount ?? 0) >= cap) {
+  if (dailyCount === null || dailyCount >= dailyMessageCap(tier)) {
     return { limited: true, reason: "daily" };
   }
-
   return { limited: false };
 }

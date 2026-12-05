@@ -4,8 +4,9 @@ import { waitUntil } from "@vercel/functions";
 import { createClient } from "@/lib/supabase/server";
 import { generateAssistantReply } from "@/lib/ai/reply";
 import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { MAX_MESSAGE_LENGTH, checkRateLimit, recordMessageSend } from "@/lib/rate-limit";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { headers } from "next/headers";
 import { resolveRegion, type Region } from "@/lib/region";
@@ -197,7 +198,7 @@ export async function sendMessage(
   locale: Locale,
 ): Promise<SendMessageResult> {
   const trimmed = content.trim();
-  if (!trimmed) return { status: "error" };
+  if (!trimmed || trimmed.length > MAX_MESSAGE_LENGTH) return { status: "error" };
 
   const supabase = await createClient();
   const {
@@ -230,16 +231,34 @@ export async function sendMessage(
     memoryEntries = data ?? [];
   }
 
-  const rateLimit = await checkRateLimit(supabase, user.id, tier);
-  if (rateLimit.limited) {
-    return { status: "rate-limited", reason: rateLimit.reason };
+  // A message can only go into a conversation of the sender's own.
+  const { data: owned } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("id", conversationId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!owned) return { status: "error" };
+
+  // Someone in crisis always gets the emergency numbers, whatever their
+  // message count: that reply costs nothing and must never be withheld.
+  if (!containsCrisisSignal(trimmed)) {
+    const rateLimit = await checkRateLimit(user.id, tier);
+    if (rateLimit.limited) {
+      return { status: "rate-limited", reason: rateLimit.reason };
+    }
+
+    if (await isPlatformCapExceeded(tier)) {
+      return { status: "rate-limited", reason: "platform" };
+    }
   }
 
-  if (await isPlatformCapExceeded(tier)) {
-    return { status: "rate-limited", reason: "platform" };
-  }
+  // Messages are written with the service role: users can read and delete
+  // their own, but not insert them.
+  const admin = supabaseAdmin();
+  await recordMessageSend(user.id);
 
-  const { data: userMessage, error: insertError } = await supabase
+  const { data: userMessage, error: insertError } = await admin
     .from("messages")
     .insert({
       conversation_id: conversationId,
@@ -258,7 +277,7 @@ export async function sendMessage(
 
   const replyText = await getReplyText(conversationId, trimmed, crisisZone, locale, tier, memoryEntries);
 
-  const { data: assistantMessage, error: replyError } = await supabase
+  const { data: assistantMessage, error: replyError } = await admin
     .from("messages")
     .insert({
       conversation_id: conversationId,

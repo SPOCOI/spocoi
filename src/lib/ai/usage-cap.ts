@@ -60,14 +60,17 @@ function todayStartUtc(): string {
   return start.toISOString();
 }
 
-async function sumCostSince(since: string, tier?: Tier): Promise<number> {
-  const admin = supabaseAdmin();
-  let query = admin.from("ai_usage_events").select("cost_usd").gte("created_at", since);
-  if (tier) query = query.eq("tier", tier);
-
-  const { data, error } = await query;
-  if (error || !data) return 0;
-  return data.reduce((sum, row) => sum + Number(row.cost_usd), 0);
+// Summed in the database (ai_cost_since). Fetching the rows and adding
+// them here stopped at the API's 1000-row page, so the cap could never
+// trip on a busy day. An unreadable total counts as over the cap: the
+// cap exists for the day something has gone wrong.
+async function sumCostSince(since: string, tier?: Tier | "support"): Promise<number> {
+  const { data, error } = await supabaseAdmin().rpc("ai_cost_since", { since, only_tier: tier ?? null });
+  if (error || data === null) {
+    console.error("sumCostSince failed:", error);
+    return Number.POSITIVE_INFINITY;
+  }
+  return Number(data);
 }
 
 export async function isPlatformCapExceeded(tier: string): Promise<boolean> {

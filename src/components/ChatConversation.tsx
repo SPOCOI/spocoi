@@ -176,6 +176,7 @@ export function ChatConversation({
             style={{ background: "var(--chat-surface)" }}
           >
             <input
+              maxLength={4000}
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}

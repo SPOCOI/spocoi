@@ -382,6 +382,10 @@ struct ChatView: View {
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 6) {
             TextField(L("Scrie ce simți…"), text: $draft, axis: .vertical)
+                // Same ceiling as the server (MAX_MESSAGE_LENGTH in rate-limit.ts).
+                .onChange(of: draft) { _, text in
+                    if text.count > 4000 { draft = String(text.prefix(4000)) }
+                }
                 .font(.poppins(size: 16))
                 .foregroundStyle(Color.spocoiInk)
                 .lineLimit(1...5)
