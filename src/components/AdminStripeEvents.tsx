@@ -2,24 +2,23 @@ import type { StripeEventSummary } from "@/app/actions/admin";
 
 export function AdminStripeEvents({ events }: { events: StripeEventSummary[] }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-brand-deep">
-        Evenimente Stripe recente
-      </p>
+    <section className="border-b border-line pb-10">
+      <h2 className="text-lg font-semibold text-ink">Ce s-a întâmplat în Stripe</h2>
       {events.length === 0 ? (
-        <p className="text-sm text-ink-faint">Niciun eveniment recent.</p>
+        <p className="mt-3 text-sm text-ink-soft">Nicio plată și niciun abonament nou în ultima vreme.</p>
       ) : (
-        <div className="space-y-2">
+        <ul className="mt-4">
           {events.map((event) => (
-            <div key={event.id} className="rounded-lg border border-line px-3 py-2 text-sm">
-              <p className="text-ink">{event.description}</p>
-              <p className="text-xs text-ink-faint">
-                {new Date(event.created * 1000).toLocaleString("ro-RO")}
-              </p>
-            </div>
+            <li
+              key={event.id}
+              className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line py-3 text-sm first:border-t-0"
+            >
+              <span className="text-ink">{event.description}</span>
+              <span className="text-xs text-ink-soft">{new Date(event.created * 1000).toLocaleString("ro-RO")}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </section>
   );
 }

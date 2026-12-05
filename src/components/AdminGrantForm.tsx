@@ -4,6 +4,13 @@ import { useState, useTransition } from "react";
 import { grantTier, revokeGrant, listGrants, type AdminTier, type AdminGrant } from "@/app/actions/admin";
 import type { Region } from "@/lib/region";
 
+const PLAN: Record<string, string> = { simplu: "Simplu", plus: "Plus", avansat: "Avansat" };
+const COUNTRY: Record<string, string> = { MD: "Moldova", RO: "România", UE: "UE" };
+
+const ring = { boxShadow: "inset 0 0 0 1px var(--color-line)" };
+const field =
+  "mt-1 w-full rounded-xl bg-paper px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-faint focus-visible:ring-2 focus-visible:ring-brand";
+
 export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] }) {
   const [email, setEmail] = useState("");
   const [tier, setTier] = useState<AdminTier>("plus");
@@ -26,118 +33,56 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
     startTransition(async () => {
       const result = await grantTier(email, tier, region, expiresAt ? new Date(expiresAt).toISOString() : null);
       if (result.status === "ok") {
-        setMessage(`${email} a primit acum tier-ul ${tier.toUpperCase()}.`);
+        setMessage(`${email} are acum planul ${PLAN[tier]}.`);
         setEmail("");
         setExpiresAt("");
         refresh();
       } else if (result.status === "user-not-found") {
-        setMessage(`Niciun cont găsit cu emailul ${email}.`);
+        setMessage(`Nu există niciun cont cu adresa ${email}.`);
       } else if (result.status === "not-authorized") {
-        setMessage("Nu ai acces la acest panou.");
+        setMessage("Nu mai ești autentificat ca admin.");
       } else {
-        setMessage(`Eroare: ${result.message ?? "necunoscută"}.`);
+        setMessage("Planul nu a putut fi dăruit. Mai încearcă o dată.");
       }
     });
   }
 
   async function handleRevoke(targetEmail: string) {
+    if (!window.confirm(`Retragi planul dăruit pentru ${targetEmail}? Contul revine la Free.`)) return;
     setMessage(null);
     startTransition(async () => {
       const result = await revokeGrant(targetEmail);
       if (result.status === "ok") {
-        setMessage(`Acces retras pentru ${targetEmail}.`);
+        setMessage(`Plan retras pentru ${targetEmail}.`);
         refresh();
       } else {
-        setMessage(`Eroare la retragere: ${"message" in result ? result.message : result.status}.`);
+        setMessage("Planul nu a putut fi retras. Mai încearcă o dată.");
       }
     });
   }
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleGrant} className="rounded-2xl border border-line bg-surface p-5">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-brand-deep">
-          Acordă acces
-        </p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs text-ink-faint">Email utilizator</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="user@exemplu.com"
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs text-ink-faint">Tier</label>
-            <select
-              value={tier}
-              onChange={(e) => setTier(e.target.value as AdminTier)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand"
-            >
-              <option value="simplu">SIMPLU</option>
-              <option value="plus">PLUS</option>
-              <option value="avansat">AVANSAT</option>
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs text-ink-faint">Regiune</label>
-            <select
-              value={region}
-              onChange={(e) => setRegion(e.target.value as Region)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand"
-            >
-              <option value="MD">Moldova</option>
-              <option value="RO">România</option>
-              <option value="UE">Restul UE</option>
-            </select>
-          </div>
-          <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs text-ink-faint">
-              Expiră la (opțional — necompletat = permanent)
-            </label>
-            <input
-              type="date"
-              value={expiresAt}
-              onChange={(e) => setExpiresAt(e.target.value)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand"
-            />
-          </div>
-        </div>
-        <button
-          type="submit"
-          disabled={isPending}
-          className="mt-4 w-full rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
-        >
-          {isPending ? "Se procesează..." : "Acordă tier"}
-        </button>
-        {message && <p className="mt-3 text-sm text-ink-soft">{message}</p>}
-      </form>
-
-      <div className="rounded-2xl border border-line bg-surface p-5">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-brand-deep">
-          Acordate manual ({grants.length})
-        </p>
+    <section className="grid gap-10 border-b border-line py-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div>
+        <h2 className="text-lg font-semibold text-ink">Planuri dăruite de tine</h2>
         {grants.length === 0 ? (
-          <p className="text-sm text-ink-faint">Niciun acces acordat manual momentan.</p>
+          <p className="mt-3 text-sm text-ink-soft">Încă n-ai dăruit niciun plan.</p>
         ) : (
-          <div className="space-y-2">
+          <ul className="mt-4">
             {grants.map((grant) => (
-              <div
+              <li
                 key={grant.email}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 text-sm first:border-t-0"
               >
-                <div>
-                  <p className="font-medium text-ink">{grant.email}</p>
-                  <p className="text-xs text-ink-faint">
-                    {grant.tier.toUpperCase()} · {grant.region} · {grant.status}
-                    {grant.expiresAt
-                      ? ` · expiră ${new Date(grant.expiresAt).toLocaleDateString("ro-RO")}`
-                      : " · permanent"}
-                    {grant.grantedBy ? ` · de la ${grant.grantedBy}` : ""}
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-ink">{grant.email}</p>
+                  <p className="text-xs text-ink-soft">
+                    {PLAN[grant.tier] ?? grant.tier}, {COUNTRY[grant.region] ?? grant.region},{" "}
+                    {grant.status !== "active"
+                      ? "retras"
+                      : grant.expiresAt
+                        ? `până la ${new Date(grant.expiresAt).toLocaleDateString("ro-RO")}`
+                        : "fără termen"}
                   </p>
                 </div>
                 {grant.status === "active" && (
@@ -145,16 +90,85 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
                     type="button"
                     onClick={() => handleRevoke(grant.email)}
                     disabled={isPending}
-                    className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-ink-faint disabled:opacity-60"
+                    className="rounded-full px-4 py-1.5 text-sm font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-60"
+                    style={ring}
                   >
-                    Retrage
+                    Retrage planul
                   </button>
                 )}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
-    </div>
+
+      <form onSubmit={handleGrant} className="self-start rounded-3xl bg-surface p-6" style={ring}>
+        <h3 className="font-semibold text-ink">Dăruiește un plan</h3>
+        <div className="mt-4 space-y-3 text-sm">
+          <label className="block">
+            <span className="text-ink-soft">Emailul contului</span>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="nume@exemplu.com"
+              className={field}
+              style={ring}
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block">
+              <span className="text-ink-soft">Plan</span>
+              <select
+                value={tier}
+                onChange={(e) => setTier(e.target.value as AdminTier)}
+                className={field}
+                style={ring}
+              >
+                <option value="simplu">Simplu</option>
+                <option value="plus">Plus</option>
+                <option value="avansat">Avansat</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-ink-soft">Țară</span>
+              <select
+                value={region}
+                onChange={(e) => setRegion(e.target.value as Region)}
+                className={field}
+                style={ring}
+              >
+                <option value="MD">Moldova</option>
+                <option value="RO">România</option>
+                <option value="UE">Restul UE</option>
+              </select>
+            </label>
+          </div>
+          <label className="block">
+            <span className="text-ink-soft">Până la (gol înseamnă fără termen)</span>
+            <input
+              type="date"
+              value={expiresAt}
+              onChange={(e) => setExpiresAt(e.target.value)}
+              className={field}
+              style={ring}
+            />
+          </label>
+        </div>
+        <button
+          type="submit"
+          disabled={isPending}
+          className="mt-5 rounded-full bg-brand px-5 py-2 text-sm font-medium text-on-brand outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-60"
+        >
+          {isPending ? "Se dăruiește…" : "Dăruiește planul"}
+        </button>
+        {message && (
+          <p role="status" className="mt-3 text-sm text-ink-soft">
+            {message}
+          </p>
+        )}
+      </form>
+    </section>
   );
 }

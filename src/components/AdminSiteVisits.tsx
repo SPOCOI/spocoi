@@ -1,18 +1,9 @@
 import type { SiteVisitStats, SiteVisitBreakdown } from "@/app/actions/admin";
-import { Sparkline } from "@/components/Sparkline";
-
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-xl border border-line bg-paper p-4">
-      <p className="text-xs text-ink-faint">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-ink">{value}</p>
-    </div>
-  );
-}
+import { Figures, Tally } from "@/components/admin/Figures";
 
 const DEVICE_LABELS: Record<string, string> = {
   mobile: "Mobil",
-  desktop: "Desktop",
+  desktop: "Calculator",
   tablet: "Tabletă",
   necunoscut: "Necunoscut",
 };
@@ -26,15 +17,67 @@ export function AdminSiteVisits({
   daily: number[] | null;
   breakdown: SiteVisitBreakdown | null;
 }) {
-  if (!stats) return null;
+  if (!stats) return <p className="text-sm text-ink-soft">Vizitele nu au putut fi citite acum.</p>;
+
+  const week = daily ?? [];
+  const tallest = Math.max(1, ...week);
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-brand-deep">
-        Trafic site
-      </p>
-      <p className="mb-4 text-xs text-ink-faint">
-        Contor propriu, fără cookie-uri — vezi și{" "}
+    <div>
+      <section className="border-b border-line pb-10">
+        <Figures
+          items={[
+            { value: stats.today, label: "azi" },
+            { value: stats.last7d, label: "în 7 zile" },
+            { value: stats.last30d, label: "în 30 de zile" },
+            { value: stats.total, label: "de la început" },
+          ]}
+        />
+      </section>
+
+      {week.length > 1 && (
+        <section className="border-b border-line py-10">
+          <h2 className="text-lg font-semibold text-ink">Ultimele {week.length} zile</h2>
+          <div className="mt-6 flex h-32 items-end gap-3" role="img" aria-label={`Vizite pe zi: ${week.join(", ")}`}>
+            {week.map((visits, index) => (
+              <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                <span className="text-xs tabular-nums text-ink-soft">{visits}</span>
+                <div
+                  className="w-full rounded-t-lg"
+                  style={{
+                    height: `${Math.max(3, (80 * visits) / tallest)}%`,
+                    background: index === week.length - 1 ? "var(--color-brand)" : "var(--color-hill-near)",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-ink-soft">Ultima coloană e ziua de azi.</p>
+        </section>
+      )}
+
+      {breakdown && (
+        <section className="grid gap-10 py-10 sm:grid-cols-3">
+          <Tally
+            title="Pagini, 30 de zile"
+            rows={breakdown.topPages.map((row) => ({ name: row.path, count: row.count }))}
+          />
+          <Tally
+            title="Țări, 30 de zile"
+            rows={breakdown.topCountries.map((row) => ({ name: row.country, count: row.count }))}
+          />
+          <Tally
+            title="Dispozitive, 30 de zile"
+            rows={Object.entries(breakdown.deviceCounts).map(([device, visits]) => ({
+              name: DEVICE_LABELS[device] ?? device,
+              count: visits,
+            }))}
+          />
+        </section>
+      )}
+
+      <p className="text-xs text-ink-soft">
+        Numărăm singuri, fără cookie-uri. Pentru browsere și rata de părăsire, vezi{" "}
         <a
           href="https://vercel.com/spocoi/spocoi/analytics"
           target="_blank"
@@ -42,70 +85,9 @@ export function AdminSiteVisits({
           className="underline hover:text-ink"
         >
           Vercel Analytics
-        </a>{" "}
-        pentru detalii suplimentare (bounce rate, browsere).
+        </a>
+        .
       </p>
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard label="Total" value={stats.total} />
-        <StatCard label="Azi" value={stats.today} />
-        <StatCard label="7 zile" value={stats.last7d} />
-        <StatCard label="30 zile" value={stats.last30d} />
-      </div>
-
-      {daily && daily.length > 1 && (
-        <div className="mt-4">
-          <p className="mb-1 text-xs text-ink-faint">Ultimele 7 zile</p>
-          <Sparkline values={daily} />
-        </div>
-      )}
-
-      {breakdown && (
-        <div className="mt-6 grid gap-4 border-t border-line pt-4 sm:grid-cols-3">
-          <div>
-            <p className="mb-2 text-xs text-ink-faint">Pagini populare (30 zile)</p>
-            <div className="space-y-1.5">
-              {breakdown.topPages.length === 0 && (
-                <p className="text-sm text-ink-faint">Fără date încă.</p>
-              )}
-              {breakdown.topPages.map((row) => (
-                <div key={row.path} className="flex items-center justify-between text-sm">
-                  <span className="truncate text-ink-soft">{row.path}</span>
-                  <span className="font-medium text-ink">{row.count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-2 text-xs text-ink-faint">Țări (30 zile)</p>
-            <div className="space-y-1.5">
-              {breakdown.topCountries.length === 0 && (
-                <p className="text-sm text-ink-faint">Fără date încă.</p>
-              )}
-              {breakdown.topCountries.map((row) => (
-                <div key={row.country} className="flex items-center justify-between text-sm">
-                  <span className="text-ink-soft">{row.country}</span>
-                  <span className="font-medium text-ink">{row.count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-2 text-xs text-ink-faint">Dispozitiv (30 zile)</p>
-            <div className="space-y-1.5">
-              {Object.entries(breakdown.deviceCounts).length === 0 && (
-                <p className="text-sm text-ink-faint">Fără date încă.</p>
-              )}
-              {Object.entries(breakdown.deviceCounts).map(([device, count]) => (
-                <div key={device} className="flex items-center justify-between text-sm">
-                  <span className="text-ink-soft">{DEVICE_LABELS[device] ?? device}</span>
-                  <span className="font-medium text-ink">{count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -1,76 +1,77 @@
 import type { PricingTestResponse } from "@/app/actions/admin";
+import { Figures } from "@/components/admin/Figures";
 
-function average(values: (number | null)[]): number | null {
+function average(values: (number | null)[]): string {
   const nums = values.filter((v): v is number => v !== null);
-  if (nums.length === 0) return null;
-  return nums.reduce((a, b) => a + b, 0) / nums.length;
+  if (nums.length === 0) return "–";
+  return `$${(nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2)}`;
+}
+
+function price(value: number | null): string {
+  return value === null ? "–" : `$${value}`;
 }
 
 export function AdminPricingTest({ responses }: { responses: PricingTestResponse[] }) {
-  const avgBargain = average(responses.map((r) => r.bargain));
-  const avgExpensive = average(responses.map((r) => r.expensive));
-  const avgTooCheap = average(responses.map((r) => r.tooCheap));
-  const avgTooExpensive = average(responses.map((r) => r.tooExpensive));
-
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-brand-deep">
-        Test preț AVANSAT ({responses.length} răspunsuri)
-      </p>
+    <section className="pt-10">
+      <h2 className="text-lg font-semibold text-ink">Cât ar plăti oamenii pentru Avansat</h2>
 
       {responses.length === 0 ? (
-        <p className="text-sm text-ink-faint">
-          Niciun răspuns încă. Trimite tu linkul{" "}
-          <code className="text-xs">/pret-test</code> către grupul mic pe care vrei să-l testezi.
+        <p className="mt-3 max-w-xl text-sm text-ink-soft">
+          Încă n-a răspuns nimeni. Trimite linkul <code className="text-ink">/pret-test</code> grupului mic pe care
+          vrei să-l întrebi.
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-line bg-paper p-3">
-              <p className="text-xs text-ink-faint">Prea ieftin (medie)</p>
-              <p className="text-lg font-semibold text-ink">
-                {avgTooCheap ? `$${avgTooCheap.toFixed(2)}` : "—"}
-              </p>
-            </div>
-            <div className="rounded-xl border border-line bg-paper p-3">
-              <p className="text-xs text-ink-faint">Afacere bună (medie)</p>
-              <p className="text-lg font-semibold text-ink">
-                {avgBargain ? `$${avgBargain.toFixed(2)}` : "—"}
-              </p>
-            </div>
-            <div className="rounded-xl border border-line bg-paper p-3">
-              <p className="text-xs text-ink-faint">Începe să fie scump (medie)</p>
-              <p className="text-lg font-semibold text-ink">
-                {avgExpensive ? `$${avgExpensive.toFixed(2)}` : "—"}
-              </p>
-            </div>
-            <div className="rounded-xl border border-line bg-paper p-3">
-              <p className="text-xs text-ink-faint">Prea scump (medie)</p>
-              <p className="text-lg font-semibold text-ink">
-                {avgTooExpensive ? `$${avgTooExpensive.toFixed(2)}` : "—"}
-              </p>
-            </div>
+          <p className="mt-1 text-sm text-ink-soft">
+            {responses.length === 1 ? "Un răspuns" : `${responses.length} răspunsuri`}, în medie.
+          </p>
+          <div className="mt-8">
+            <Figures
+              size="md"
+              items={[
+                { value: average(responses.map((r) => r.tooCheap)), label: "prea ieftin" },
+                { value: average(responses.map((r) => r.bargain)), label: "afacere bună" },
+                { value: average(responses.map((r) => r.expensive)), label: "începe să fie scump" },
+                { value: average(responses.map((r) => r.tooExpensive)), label: "prea scump" },
+              ]}
+            />
           </div>
-
-          <p className="mt-3 text-xs text-ink-faint">
-            Zona optimă e de obicei între media &quot;afacere bună&quot; și media &quot;începe să
-            fie scump&quot;.
+          <p className="mt-4 text-xs text-ink-soft">
+            Prețul potrivit stă de obicei între „afacere bună” și „începe să fie scump”.
           </p>
 
-          <div className="mt-4 space-y-2">
-            {responses.map((r, i) => (
-              <div key={i} className="rounded-lg border border-line px-3 py-2 text-xs">
-                <p className="text-ink-soft">
-                  {r.region} · ieftin ${r.tooCheap ?? "—"} · afacere ${r.bargain ?? "—"} · scump $
-                  {r.expensive ?? "—"} · prea scump ${r.tooExpensive ?? "—"}
-                  {r.email ? ` · ${r.email}` : ""}
-                </p>
-                {r.feedback && <p className="mt-1 text-ink">{r.feedback}</p>}
-              </div>
-            ))}
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="text-xs text-ink-soft">
+                  <th className="py-2 pr-4 font-medium">Țară</th>
+                  <th className="py-2 pr-4 font-medium">Prea ieftin</th>
+                  <th className="py-2 pr-4 font-medium">Afacere bună</th>
+                  <th className="py-2 pr-4 font-medium">Scump</th>
+                  <th className="py-2 pr-4 font-medium">Prea scump</th>
+                  <th className="py-2 font-medium">Ce a spus</th>
+                </tr>
+              </thead>
+              <tbody>
+                {responses.map((r, i) => (
+                  <tr key={i} className="border-t border-line align-top">
+                    <td className="py-3 pr-4 text-ink">{r.region}</td>
+                    <td className="py-3 pr-4 tabular-nums text-ink">{price(r.tooCheap)}</td>
+                    <td className="py-3 pr-4 tabular-nums text-ink">{price(r.bargain)}</td>
+                    <td className="py-3 pr-4 tabular-nums text-ink">{price(r.expensive)}</td>
+                    <td className="py-3 pr-4 tabular-nums text-ink">{price(r.tooExpensive)}</td>
+                    <td className="py-3 text-ink-soft">
+                      {r.feedback}
+                      {r.email && <span className="block text-xs">{r.email}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </>
       )}
-    </div>
+    </section>
   );
 }

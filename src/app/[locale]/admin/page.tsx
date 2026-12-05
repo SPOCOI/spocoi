@@ -247,7 +247,7 @@ async function VisitsSection() {
 async function MoneySection({ grants }: { grants: AdminGrant[] }) {
   const [stripeEvents, pricingTest] = await Promise.all([getRecentStripeEvents(), getPricingTestResults()]);
   return (
-    <div className="space-y-4 pt-10">
+    <div className="pt-10">
       <AdminStripeEvents events={stripeEvents ?? []} />
       <AdminGrantForm initialGrants={grants} />
       <AdminPricingTest responses={pricingTest ?? []} />
