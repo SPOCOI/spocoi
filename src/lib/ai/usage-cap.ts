@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 type Tier = "free" | "simplu" | "plus" | "avansat";
-export type UsageKind = "reply" | "memory_extraction" | "recap" | "support_chat";
+export type UsageKind = "reply" | "memory_extraction" | "recap" | "support_chat" | "voice_tts" | "voice_stt";
 
 /**
  * $ per 1M tokens — matches CLAUDE.md's documented pricing, plus Sonnet 5 for
@@ -52,6 +52,19 @@ export async function recordUsage(
     cost_usd,
   });
   if (error) console.error("recordUsage failed:", error);
+}
+
+/** For calls priced by something other than tokens (voice: characters, seconds). */
+export async function recordFlatCost(kind: UsageKind, tier: string, model: string, costUsd: number): Promise<void> {
+  const { error } = await supabaseAdmin().from("ai_usage_events").insert({
+    kind,
+    tier,
+    model,
+    input_tokens: 0,
+    output_tokens: 0,
+    cost_usd: costUsd,
+  });
+  if (error) console.error("recordFlatCost failed:", error);
 }
 
 function todayStartUtc(): string {

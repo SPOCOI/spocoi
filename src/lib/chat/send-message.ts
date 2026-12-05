@@ -46,8 +46,11 @@ export async function sendChatMessage(input: {
   locale: Locale;
   /** The visitor's country as the edge saw it, when there is one. */
   geoCountry: string | null;
+  /** "voice" when the text is the transcript of a voice message. */
+  modality?: "text" | "voice";
 }): Promise<SendChatMessageResult> {
   const { supabase, userId, conversationId, locale } = input;
+  const modality = input.modality ?? "text";
 
   const text = input.content.trim();
   if (!text) return { status: "error", reason: "empty" };
@@ -86,7 +89,7 @@ export async function sendChatMessage(input: {
 
   const { data: userMessage, error: insertError } = await admin
     .from("messages")
-    .insert({ conversation_id: conversationId, user_id: userId, role: "user", modality: "text", content: text })
+    .insert({ conversation_id: conversationId, user_id: userId, role: "user", modality, content: text })
     .select(MESSAGE_COLUMNS)
     .single();
   if (insertError || !userMessage) {
@@ -129,7 +132,7 @@ export async function sendChatMessage(input: {
 
   const { data: assistantMessage, error: replyError } = await admin
     .from("messages")
-    .insert({ conversation_id: conversationId, user_id: userId, role: "assistant", modality: "text", content: replyText })
+    .insert({ conversation_id: conversationId, user_id: userId, role: "assistant", modality, content: replyText })
     .select(MESSAGE_COLUMNS)
     .single();
   if (replyError || !assistantMessage) {
