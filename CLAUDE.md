@@ -59,7 +59,14 @@ Waitlist pe 3 niveluri: Fondator (primii 100), Pioneer (101–500), Early Adopte
 
 Infrastructură: Supabase (Frankfurt, GDPR), Vercel, Railway — totul găzduit UE, non-negociabil.
 
-AI — decizie de rutare (14 septembrie 2026): tier-ul **FREE** rămâne pe GPT-4o-mini (text) — cel mai ieftin, relevant la scară mare de utilizatori care nu generează venit. Tier-urile **plătite (SIMPLU/PLUS/AVANSAT) sunt standardizate pe un singur model de text (Claude Haiku)**, ca personalitatea/tonul AI-ului să fie consistent pentru orice utilizator plătitor — planul vechi de rutare pe două providere diferite (OpenAI pe SIMPLU, mix Anthropic pe PLUS/AVANSAT) a fost abandonat după calcul: economisea nesemnificativ, dat fiind că vocea domină costul, nu textul. Voce: GPT-4o-mini Realtime (SIMPLU/PLUS), ElevenLabs Flash (AVANSAT).
+AI — decizie de rutare (14 septembrie 2026): tier-ul **FREE** rămâne pe GPT-4o-mini (text) — cel mai ieftin, relevant la scară mare de utilizatori care nu generează venit. Tier-urile **plătite (SIMPLU/PLUS/AVANSAT) sunt standardizate pe un singur model de text (Claude Haiku)**, ca personalitatea/tonul AI-ului să fie consistent pentru orice utilizator plătitor — planul vechi de rutare pe două providere diferite (OpenAI pe SIMPLU, mix Anthropic pe PLUS/AVANSAT) a fost abandonat după calcul: economisea nesemnificativ, dat fiind că vocea domină costul, nu textul. Voce: GPT-4o-mini Realtime (SIMPLU/PLUS), ElevenLabs (AVANSAT).
+
+**Voce ElevenLabs — decizie Daniel, 5 decembrie 2026** (după teste de ascultare): vocea **„Clara – Reassuring Care Coordinator"** (voice_id `cuTixVvCOWFxeH3oGE9m`), pe modelul **`eleven_v4`**. Flash v2.5 și v4 Turbo au fost ascultate și respinse; la fel vocile gratuite/open-source (macOS, Piper, XTTS) și vocile românești din biblioteca ElevenLabs. Nimic nu e construit încă. Rămâne deschis, de rezolvat înainte de integrare:
+- **Cost**: v4 e listat la ~$0.08/1000 caractere (surse terțe, noiembrie 2026 — de verificat pe pagina oficială), adică estimat ~$0.07/min, nu ~$0.05/min ca Flash. Costul unitar AVANSAT de mai sus ($6.48) e calculat pe Flash și trebuie refăcut; estimare: ~$8.7, marja ~52% / ~65% / ~75% (MD/RO/UE).
+- **Latență**: v4 nu e pentru timp real (~0.6 s până la primul sunet, măsurătoare terță) → potrivit pentru mesaje vocale, nu apel live.
+- **Găzduire UE**: rezidența datelor în UE la ElevenLabs e doar pe Enterprise — conflict cu regula „totul găzduit UE"; decizie Daniel + avocat.
+- **Licență**: Clara e voce din biblioteca publică (autor terț, „notice period" afișat 2 ani); termenii de folosire comercială neverificați.
+- Dacă aceeași voce se aplică și la SIMPLU/PLUS (acum GPT-4o-mini Realtime) — nedecis.
 
 ## Acest repo
 
