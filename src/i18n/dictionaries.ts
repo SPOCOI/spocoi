@@ -42,8 +42,8 @@ export const dictionaries = {
         },
         {
           when: "Sâmbătă, 8:30",
-          title: "Vorbești sau scrii — cum ai chef azi",
-          body: "Unele zile vrei să vorbești cu voce tare, altele doar să scrii în liniște. Alegi tu, iar conversația continuă exact de unde ai lăsat-o.",
+          title: "Scrii când ai nevoie, reiei de unde ai rămas",
+          body: "Conversația te așteaptă: te întorci peste o oră sau peste câteva zile și reiei firul, fără s-o iei de la capăt. Mesajele vocale sunt în lucru și nu sunt disponibile încă.",
           user: "Nu s-a întâmplat nimic anume. Doar că e prea liniște în casă de când au plecat copiii.",
           reply: "Nu trebuie să se fi întâmplat ceva ca să conteze. Ce îți lipsește cel mai mult din zilele în care casa era plină?",
         },
@@ -291,8 +291,8 @@ export const dictionaries = {
         },
         {
           when: "Saturday, 8:30 am",
-          title: "Talk or type — whatever fits today",
-          body: "Some days you want to talk out loud, others you'd rather write in silence. You choose, and the conversation picks up right where you left it.",
+          title: "Write when you need to, pick up where you left off",
+          body: "The conversation waits for you: come back in an hour or in a few days and pick up the thread, without starting over. Voice messages are being built and aren't available yet.",
           user: "Nothing in particular happened. The house is just too quiet since the kids moved out.",
           reply: "Nothing has to have happened for it to matter. What do you miss most from the days when the house was full?",
         },
