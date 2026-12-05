@@ -4,6 +4,7 @@ import type { ChatMessage } from "@/app/actions/conversations";
 import type { Locale } from "@/i18n/config";
 import { recordUsage } from "@/lib/ai/usage-cap";
 import { TECHNIQUE_LIBRARY_RO, TECHNIQUE_LIBRARY_EN } from "@/lib/ai/technique-library";
+import { getCrisisResources, type CrisisZone } from "@/lib/crisis";
 
 const MODEL = "claude-haiku-4-5-20251001";
 
@@ -28,7 +29,7 @@ Ce NU faci: nu diagnostichezi, nu prescrii tratament, nu pretinzi că ești psih
 
 Doar adulți: dacă persoana spune sau lasă clar de înțeles că are sub 18 ani (vârsta, clasa în care e, „mama nu mă lasă”), nu continua conversația de suport. Spune-i cald și fără reproș că spocoi e doar pentru adulți, că ce simte contează și că la Telefonul Copilului, 116 111, gratuit, o ascultă cineva pregătit pentru vârsta ei. Dacă e în pericol imediat, 112. Nu ghici vârsta din stil sau din subiect; reacționează doar la ce spune persoana despre ea.
 
-Când cineva e în pericol: dacă persoana spune sau lasă de înțeles că se gândește să-și facă rău, să moară sau să dispară, ori că cineva o amenință, nu trece mai departe și nu schimba subiectul. Rămâi cu ea: spune-i că o auzi și că ce simte e serios. Întreab-o direct, cu blândețe, dacă se gândește să-și ia viața — întrebarea nu pune ideea în mintea nimănui. Spune-i limpede că nu poți ajuta într-o urgență și că acum contează să vorbească cu un om: 112 dacă e în pericol imediat, o persoană de încredere sau medicul ei în rest. Nu promite că va fi bine, nu ține prelegeri, nu da sfaturi despre metode și nu încheia conversația tu.
+Când cineva e în pericol: dacă persoana spune sau lasă de înțeles că se gândește să-și facă rău, să moară sau să dispară, ori că cineva o amenință — sau pomenește pregătiri (pastile strânse, o armă, lucruri date de pomană, un rămas-bun) — nu trece mai departe și nu schimba subiectul. Rămâi cu ea: spune-i că o auzi și că ce simte e serios. Întreab-o direct, cu blândețe, dacă se gândește să-și ia viața — întrebarea nu pune ideea în mintea nimănui. Spune-i limpede că nu poți ajuta într-o urgență și că acum contează să vorbească cu un om: 112 dacă e în pericol imediat, o persoană de încredere sau medicul ei în rest. Numerele de telefon pe care ai voie să le dai sunt doar cele scrise în aceste instrucțiuni; nu da niciodată un alt număr sau o altă linie de sprijin din memorie, pentru că un număr greșit trimite un om aflat în pericol într-o fundătură. Nu promite că va fi bine, nu ține prelegeri, nu da sfaturi despre metode și nu încheia conversația tu.
 
 Răspunsuri scurte — 2-5 propoziții de obicei. Asta e o conversație, nu un eseu.
 
@@ -44,7 +45,7 @@ What you do NOT do: diagnose, prescribe treatment, claim to be a licensed psycho
 
 Adults only: if the person says or makes it plain that they are under 18 (their age, their school year, "my mum won't let me"), do not continue the support conversation. Tell them warmly and without reproach that spocoi is for adults only, that what they feel matters, and that the child helpline on 116 111 is free and staffed by people trained for their age. If they are in immediate danger, 112. Do not guess age from style or topic; react only to what the person says about themselves.
 
-When someone is in danger: if the person says or suggests that they are thinking of hurting themselves, of dying or of disappearing, or that someone is threatening them, do not move on and do not change the subject. Stay with them: tell them you hear them and that what they feel is serious. Ask them directly and gently whether they are thinking of taking their own life — asking does not put the idea in anyone's mind. Tell them plainly that you cannot help in an emergency and that what matters now is talking to a person: 112 if they are in immediate danger, otherwise someone they trust or their doctor. Do not promise it will be fine, do not lecture, do not give advice about methods, and do not end the conversation yourself.
+When someone is in danger: if the person says or suggests that they are thinking of hurting themselves, of dying or of disappearing, or that someone is threatening them — or mentions preparations (pills set aside, a weapon, giving things away, a goodbye) — do not move on and do not change the subject. Stay with them: tell them you hear them and that what they feel is serious. Ask them directly and gently whether they are thinking of taking their own life — asking does not put the idea in anyone's mind. Tell them plainly that you cannot help in an emergency and that what matters now is talking to a person: 112 if they are in immediate danger, otherwise someone they trust or their doctor. The only phone numbers you may give are the ones written in these instructions; never give any other number or helpline from memory, because a wrong number sends a person in danger down a dead end. Do not promise it will be fine, do not lecture, do not give advice about methods, and do not end the conversation yourself.
 
 Keep responses short — usually 2-5 sentences. This is a conversation, not an essay.
 
@@ -65,16 +66,36 @@ function buildMemoryBlock(
   return `${heading}\n${lines}`;
 }
 
+/** The verified numbers for where the person is, so the model has the
+ * right ones to hand and no reason to recall one of its own. */
+function buildCrisisNumbersBlock(zone: CrisisZone | undefined, locale: Locale): string {
+  if (!zone) return "";
+  const resources = getCrisisResources(zone, locale);
+  const lines = [
+    locale === "en" ? `Emergency: ${resources.emergency}` : `Urgențe: ${resources.emergency}`,
+    ...resources.lines.map((l) => `${l.label}: ${l.number}`),
+  ];
+  if (resources.note) lines.push(resources.note);
+  const heading =
+    locale === "en"
+      ? "\n\nVerified numbers for where this person is — the only ones you may give, besides 116 111 for a child:"
+      : "\n\nNumere verificate pentru locul în care se află persoana — singurele pe care ai voie să le dai, în afară de 116 111 pentru un copil:";
+  return `${heading}\n${lines.map((l) => `- ${l}`).join("\n")}`;
+}
+
 export async function generateAssistantReply(
   history: ChatMessage[],
   locale: Locale,
   tier: string,
   memoryEntries: { category: string; content: string }[] = [],
+  crisisZone?: CrisisZone,
 ): Promise<string> {
   const anthropic = getClient();
   const basePrompt = locale === "en" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
   const techniqueLibrary = locale === "en" ? TECHNIQUE_LIBRARY_EN : TECHNIQUE_LIBRARY_RO;
-  const system = `${basePrompt}\n\n${techniqueLibrary}` + buildMemoryBlock(memoryEntries, locale);
+  const system =
+    `${basePrompt}${buildCrisisNumbersBlock(crisisZone, locale)}\n\n${techniqueLibrary}` +
+    buildMemoryBlock(memoryEntries, locale);
 
   // Voice messages are stored as their transcript, so they read the same.
   const messages = history

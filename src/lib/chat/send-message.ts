@@ -103,12 +103,14 @@ export async function sendChatMessage(input: {
     await forgetMessageSend(sendEventId);
   };
 
+  // Who to call depends on where the person is now, not where they
+  // signed up; the profile's region is only the fallback.
+  const region = (profile.region as Region | null) ?? resolveRegion(undefined);
+  const crisisZone = resolveCrisisZone(input.geoCountry, region);
+
   let replyText: string;
   if (isCrisis) {
-    // Who to call depends on where the person is now, not where they
-    // signed up; the profile's region is only the fallback.
-    const region = (profile.region as Region | null) ?? resolveRegion(undefined);
-    replyText = buildCrisisReply(resolveCrisisZone(input.geoCountry, region), locale);
+    replyText = buildCrisisReply(crisisZone, locale);
   } else {
     try {
       replyText = await generateAssistantReply(
@@ -116,6 +118,7 @@ export async function sendChatMessage(input: {
         locale,
         tier,
         await memoryEntries(supabase, userId, profile.personalization_enabled === true),
+        crisisZone,
       );
     } catch (err) {
       console.error("sendChatMessage: reply generation failed:", err);
