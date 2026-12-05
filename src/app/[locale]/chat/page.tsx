@@ -209,6 +209,7 @@ export default async function ChatPage({
           rateLimitedBurst={t.rateLimitedBurst}
           rateLimitedDaily={t.rateLimitedDaily}
           rateLimitedPlatform={t.rateLimitedPlatform}
+          sendFailed={t.sendFailed}
           summarizeLabel={t.summarizeLabel}
           summaryHeading={t.summaryHeading}
           summaryClose={t.summaryClose}

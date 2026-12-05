@@ -27,6 +27,7 @@ export function ChatConversation({
   rateLimitedBurst,
   rateLimitedDaily,
   rateLimitedPlatform,
+  sendFailed,
   summarizeLabel,
   summaryHeading,
   summaryClose,
@@ -41,6 +42,7 @@ export function ChatConversation({
   rateLimitedBurst: string;
   rateLimitedDaily: string;
   rateLimitedPlatform: string;
+  sendFailed: string;
   summarizeLabel: string;
   summaryHeading: string;
   summaryClose: string;
@@ -82,6 +84,7 @@ export function ChatConversation({
       setNotice(noticeByReason[result.reason]);
       setDraft(text);
     } else {
+      setNotice(sendFailed);
       setDraft(text);
     }
   }

@@ -1,0 +1,172 @@
+import "server-only";
+import { waitUntil } from "@vercel/functions";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ChatMessage } from "@/app/actions/conversations";
+import { generateAssistantReply } from "@/lib/ai/reply";
+import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
+import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
+import { supabaseAdmin } from "@/lib/supabase-admin";
+import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
+import { resolveCrisisZone } from "@/lib/crisis";
+import { resolveRegion, type Region } from "@/lib/region";
+import { MAX_MESSAGE_LENGTH, checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
+import type { Locale } from "@/i18n/config";
+
+// How much history gets sent to the AI per reply — deliberately NOT what
+// the UI shows, which is everything. Without a cap, cost per message grows
+// with every turn of a long conversation, and a long-running one would
+// eventually exceed the model's context window. Long-term memory across
+// sessions lives in memory_entries, not in raw message history.
+const AI_CONTEXT_MESSAGE_LIMIT = 20;
+
+const MESSAGE_COLUMNS = "id, role, modality, content, created_at";
+
+export type SendChatMessageResult =
+  | { status: "ok"; userMessage: ChatMessage; assistantMessage: ChatMessage }
+  | { status: "rate-limited"; reason: "burst" | "daily" | "platform" }
+  | {
+      status: "error";
+      reason: "empty" | "too-long" | "adult-confirmation-required" | "not-found" | "ai-unavailable" | "db-error";
+    };
+
+/**
+ * One person's message in, one reply out. The website and the iOS app both
+ * come through here, so the checks and their order can't drift apart.
+ *
+ * `supabase` is the caller's own client (cookie or bearer token): reads go
+ * through it and so through row-level security. Messages are written with
+ * the service role, because people can read and delete their own messages
+ * but not insert them.
+ */
+export async function sendChatMessage(input: {
+  supabase: SupabaseClient;
+  userId: string;
+  conversationId: string;
+  content: string;
+  locale: Locale;
+  /** The visitor's country as the edge saw it, when there is one. */
+  geoCountry: string | null;
+}): Promise<SendChatMessageResult> {
+  const { supabase, userId, conversationId, locale } = input;
+
+  const text = input.content.trim();
+  if (!text) return { status: "error", reason: "empty" };
+  if (text.length > MAX_MESSAGE_LENGTH) return { status: "error", reason: "too-long" };
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("tier, region, personalization_enabled, adult_confirmed_at")
+    .eq("id", userId)
+    .single();
+  // Unconfirmed accounts are asked their age before they see the chat;
+  // this is the lock behind that door.
+  if (!profile?.adult_confirmed_at) return { status: "error", reason: "adult-confirmation-required" };
+  const tier: string = profile.tier ?? "free";
+
+  // A message can only go into a conversation of the sender's own.
+  const { data: owned } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("id", conversationId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!owned) return { status: "error", reason: "not-found" };
+
+  // Someone in crisis always gets the emergency numbers, whatever their
+  // message count: that reply costs nothing and must never be withheld.
+  const isCrisis = containsCrisisSignal(text);
+  if (!isCrisis) {
+    const rateLimit = await checkRateLimit(userId, tier);
+    if (rateLimit.limited) return { status: "rate-limited", reason: rateLimit.reason };
+    if (await isPlatformCapExceeded(tier)) return { status: "rate-limited", reason: "platform" };
+  }
+
+  const admin = supabaseAdmin();
+  const sendEventId = await recordMessageSend(userId);
+
+  const { data: userMessage, error: insertError } = await admin
+    .from("messages")
+    .insert({ conversation_id: conversationId, user_id: userId, role: "user", modality: "text", content: text })
+    .select(MESSAGE_COLUMNS)
+    .single();
+  if (insertError || !userMessage) {
+    console.error("sendChatMessage (user insert) failed:", insertError);
+    await forgetMessageSend(sendEventId);
+    return { status: "error", reason: "db-error" };
+  }
+
+  // If no reply can be produced or saved, the message is taken back: it
+  // doesn't count against the day's limit, and no apology is stored as if
+  // spocoi had said it. The app puts the text back in the composer.
+  const takeBack = async () => {
+    await admin.from("messages").delete().eq("id", userMessage.id);
+    await forgetMessageSend(sendEventId);
+  };
+
+  let replyText: string;
+  if (isCrisis) {
+    // Who to call depends on where the person is now, not where they
+    // signed up; the profile's region is only the fallback.
+    const region = (profile.region as Region | null) ?? resolveRegion(undefined);
+    replyText = buildCrisisReply(resolveCrisisZone(input.geoCountry, region), locale);
+  } else {
+    try {
+      replyText = await generateAssistantReply(
+        await recentMessages(supabase, conversationId),
+        locale,
+        tier,
+        await memoryEntries(supabase, userId, profile.personalization_enabled === true),
+      );
+    } catch (err) {
+      console.error("sendChatMessage: reply generation failed:", err);
+      await takeBack();
+      return { status: "error", reason: "ai-unavailable" };
+    }
+  }
+
+  const { data: assistantMessage, error: replyError } = await admin
+    .from("messages")
+    .insert({ conversation_id: conversationId, user_id: userId, role: "assistant", modality: "text", content: replyText })
+    .select(MESSAGE_COLUMNS)
+    .single();
+  if (replyError || !assistantMessage) {
+    console.error("sendChatMessage (assistant insert) failed:", replyError);
+    // A crisis message stays even if the reply couldn't be saved.
+    if (!isCrisis) await takeBack();
+    return { status: "error", reason: "db-error" };
+  }
+
+  waitUntil(runMemoryExtraction(userId, conversationId));
+
+  return {
+    status: "ok",
+    userMessage: userMessage as ChatMessage,
+    assistantMessage: assistantMessage as ChatMessage,
+  };
+}
+
+async function recentMessages(supabase: SupabaseClient, conversationId: string): Promise<ChatMessage[]> {
+  const { data, error } = await supabase
+    .from("messages")
+    .select(MESSAGE_COLUMNS)
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: false })
+    .limit(AI_CONTEXT_MESSAGE_LIMIT);
+  if (error) throw error;
+  return ((data as ChatMessage[]) ?? []).reverse();
+}
+
+async function memoryEntries(
+  supabase: SupabaseClient,
+  userId: string,
+  personalizationEnabled: boolean,
+): Promise<{ category: string; content: string }[]> {
+  if (!personalizationEnabled) return [];
+  const { data } = await supabase
+    .from("memory_entries")
+    .select("category, content")
+    .eq("user_id", userId)
+    .order("last_confirmed_at", { ascending: false })
+    .limit(20);
+  return data ?? [];
+}

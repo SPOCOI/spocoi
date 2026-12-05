@@ -63,10 +63,29 @@ export async function countMessagesToday(userId: string): Promise<number> {
   return (await countSendsSince(userId, dailyWindowStart())) ?? 0;
 }
 
-/** Call once per message accepted for a reply, before generating it. */
-export async function recordMessageSend(userId: string): Promise<void> {
-  const { error } = await supabaseAdmin().from("message_send_events").insert({ user_id: userId });
-  if (error) console.error("recordMessageSend failed:", error);
+/**
+ * Call once per message accepted for a reply, before generating it.
+ * Returns the log entry's id so it can be taken back if no reply comes.
+ */
+export async function recordMessageSend(userId: string): Promise<number | null> {
+  const { data, error } = await supabaseAdmin()
+    .from("message_send_events")
+    .insert({ user_id: userId })
+    .select("id")
+    .single();
+  if (error || !data) {
+    console.error("recordMessageSend failed:", error);
+    return null;
+  }
+  return data.id as number;
+}
+
+/** Takes a send back out of the log: the message got no reply, so it
+ * shouldn't count against the day's limit. */
+export async function forgetMessageSend(eventId: number | null): Promise<void> {
+  if (eventId === null) return;
+  const { error } = await supabaseAdmin().from("message_send_events").delete().eq("id", eventId);
+  if (error) console.error("forgetMessageSend failed:", error);
 }
 
 export async function checkRateLimit(userId: string, tier: string): Promise<RateLimitResult> {
