@@ -3,6 +3,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ChatConversation } from "@/components/ChatConversation";
+import { ChatHistory } from "@/components/ChatHistory";
+import { AdultConfirmationForm } from "@/components/AdultConfirmationForm";
+import { Logo } from "@/components/Logo";
+import { isAdultConfirmed } from "@/lib/adult-confirmation";
 import { MoodProvider } from "@/components/MoodProvider";
 import { MoodIndicator, MoodStatusLabel } from "@/components/MoodIndicator";
 import { MoodCheckin } from "@/components/MoodCheckin";
@@ -11,7 +15,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/actions/auth";
-import { getActiveConversation, listMessages } from "@/app/actions/conversations";
+import { getActiveConversation, listConversations, listMessages } from "@/app/actions/conversations";
 import { getMoodState, type MoodState } from "@/app/actions/mood";
 import { getOrCreateDailyRecap } from "@/app/actions/recap";
 
@@ -47,8 +51,27 @@ export default async function ChatPage({
   }
 
   const signOutWithLocale = signOut.bind(null, locale);
+
+  // Accounts that never went through the age check confirm once, here,
+  // before anything of the chat is loaded. sendMessage enforces the same.
+  if (!(await isAdultConfirmed(supabase, user.id))) {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-6 px-5 py-10">
+        <div className="flex justify-center">
+          <Logo />
+        </div>
+        <AdultConfirmationForm locale={locale} />
+        <form action={signOutWithLocale} className="text-center">
+          <button type="submit" className="text-sm text-ink-faint underline">
+            {tAuth.signOutButton}
+          </button>
+        </form>
+      </main>
+    );
+  }
   const conversationId = await getActiveConversation();
   const messages = await listMessages(conversationId);
+  const conversations = await listConversations();
   const moodState: MoodState = (await getMoodState()) ?? {
     phase: 0,
     checkedInToday: true,
@@ -94,6 +117,24 @@ export default async function ChatPage({
             </Link>
             <div className="flex items-center gap-3">
               <span className="hidden text-xs text-ink-faint sm:inline">{user.email}</span>
+              <ChatHistory
+                initialConversations={conversations}
+                locale={locale}
+                labels={{
+                  title: t.historyLabel,
+                  newConversation: t.historyNew,
+                  empty: t.historyEmpty,
+                  openNow: t.historyOpenNow,
+                  retention: t.historyRetention,
+                  close: t.historyClose,
+                  error: t.historyError,
+                  deleteLabel: t.historyDelete,
+                  deleteTitle: t.historyDeleteTitle,
+                  deleteBody: t.historyDeleteBody,
+                  deleteConfirm: t.historyDeleteConfirm,
+                  deleteCancel: t.historyDeleteCancel,
+                }}
+              />
               <Link
                 href={localizedHref("/account", locale)}
                 aria-label={tAccount.title}
@@ -156,6 +197,8 @@ export default async function ChatPage({
         </div>
 
         <ChatConversation
+          // A different conversation is a different chat: start its state clean.
+          key={conversationId}
           conversationId={conversationId}
           initialMessages={messages}
           locale={locale}

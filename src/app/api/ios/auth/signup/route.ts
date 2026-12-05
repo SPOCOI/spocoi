@@ -2,27 +2,10 @@ import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { geolocation } from "@vercel/functions";
-import { supabaseAdmin } from "@/lib/supabase-admin";
 import { resolveRegion } from "@/lib/region";
+import { checkAgeAndConsent } from "@/lib/age";
+import { recordAdultConfirmation } from "@/lib/adult-confirmation";
 import { getClientIp, getOrCreateDeviceId, isRateLimited, recordRateLimitEvent } from "@/lib/abuse-rate-limit";
-
-// Same consent-policy version as the web signup (src/app/actions/auth.ts) —
-// keep these in sync; bump both together when the wording changes.
-const CONSENT_POLICY_VERSION = "2026-09-18";
-
-// Terms page (src/app/[locale]/(marketing)/legal/terms) states 16 as the
-// minimum age — kept in sync with that copy, not the old 13/18 contradiction
-// from the lost prototype (see CLAUDE.md).
-const MINIMUM_AGE = 16;
-
-function computeAge(birthDate: Date, now: Date): number {
-  let age = now.getFullYear() - birthDate.getFullYear();
-  const monthDiff = now.getMonth() - birthDate.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birthDate.getDate())) {
-    age -= 1;
-  }
-  return age;
-}
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -32,28 +15,23 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "invalid-json" }, { status: 400 });
   }
 
-  const { email, password, birthDate, specialCategoryConsent } = (body ?? {}) as {
+  const { email, password, birthDate, birthDateConfirmed, specialCategoryConsent } = (body ?? {}) as {
     email?: unknown;
     password?: unknown;
     birthDate?: unknown;
+    birthDateConfirmed?: unknown;
     specialCategoryConsent?: unknown;
   };
 
-  if (typeof email !== "string" || typeof password !== "string" || typeof birthDate !== "string") {
+  if (typeof email !== "string" || typeof password !== "string") {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
 
-  const parsedBirthDate = new Date(birthDate);
-  if (Number.isNaN(parsedBirthDate.getTime())) {
-    return NextResponse.json({ error: "invalid-body" }, { status: 400 });
-  }
-
-  // A real birth date replaces a bare self-attestation checkbox — but the
-  // user still types it in, so it's still self-reported, not verified
-  // against an ID. The Terms page carries the liability clause for that.
-  if (computeAge(parsedBirthDate, new Date()) < MINIMUM_AGE || specialCategoryConsent !== true) {
-    return NextResponse.json({ status: "consent-required" });
-  }
+  // Adults only, plus explicit consent. Self-reported, not verified
+  // against an ID; the app remembers an under-18 answer so the date
+  // can't simply be re-picked.
+  const check = checkAgeAndConsent({ birthDate, birthDateConfirmed, specialCategoryConsent });
+  if (check.status !== "ok") return NextResponse.json({ status: check.status });
 
   const ip = await getClientIp();
   const deviceId = await getOrCreateDeviceId();
@@ -77,18 +55,8 @@ export async function POST(request: NextRequest) {
   await recordRateLimitEvent("signup", ip, deviceId);
 
   if (data.user) {
-    const { error: consentError } = await supabaseAdmin().from("consents").insert([
-      { user_id: data.user.id, consent_type: "age_attestation", policy_version: CONSENT_POLICY_VERSION },
-      { user_id: data.user.id, consent_type: "special_category_data", policy_version: CONSENT_POLICY_VERSION },
-    ]);
-    if (consentError) console.error("ios/auth/signup: recording consent failed:", consentError);
-
     const { country } = geolocation(request);
-    const region = resolveRegion(country);
-    await supabaseAdmin()
-      .from("profiles")
-      .update({ region, birth_date: birthDate })
-      .eq("id", data.user.id);
+    await recordAdultConfirmation(data.user.id, check.birthYear, { region: resolveRegion(country) });
   }
 
   if (!data.session) {

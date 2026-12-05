@@ -26,7 +26,7 @@ Consecințe:
 
 - **Fără toggle "Gen Z mode"** — contrazice poziționarea oficială (vârstă medie 38.6, ton matur). A existat în prototipul vechi, dar nu-l reintroducem fără OK explicit de la Daniel.
 - **Fără "Adult mode (18+)" ca feature de plan** — neclar ce înseamnă pentru un produs de suport emoțional, nu-l reintroducem fără clarificare de produs.
-- **Vârsta minimă**: prototipul vechi avea 13 ani în Terms și 18 ani în Privacy Policy — contradicție nerezolvată. Pân-atunci, paginile legale noi tratează asta ca **draft, pending legal review**, cu o mențiune vizibilă în acest sens — nu prezenta text legal ca fiind final/gata de lansare.
+- **Vârsta minimă: 18 ani** (decizie Daniel, 5 decembrie 2026). Prototipul vechi avea 13 ani în Terms și 18 în Privacy Policy; orice text care mai spune 13 e depășit și trebuie aliniat la 18, cu confirmarea lui Daniel pentru textele legale. Verificarea vârstei trebuie să păstreze anonimitatea (fără act de identitate). Paginile legale rămân **draft, pending legal review**, cu mențiune vizibilă — nu prezenta text legal ca fiind final/gata de lansare.
 - **Prețuri**: folosește modelul curent geo-adaptiv (vezi tabelul de mai jos), NU prețurile vechi din prototipul bolt.new (€0/€2.50/€5/€7 flat, fără adaptare geografică) — acelea sunt perimate.
 
 ## Identitate de brand (din brandbook-ul real, 28 pagini)

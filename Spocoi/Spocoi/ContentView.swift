@@ -20,9 +20,17 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .spocoiCanvas()
                     .transition(.opacity)
-            } else if authStore.isAuthenticated {
+            } else if authStore.isAuthenticated, authStore.adultConfirmed == false {
+                AdultConfirmationView()
+                    .transition(.opacity)
+            } else if authStore.isAuthenticated, authStore.adultConfirmed == true {
                 MainTabView()
                     .transition(.opacity)
+            } else if authStore.isAuthenticated {
+                // Signed in, age check not yet known: hold on the canvas
+                // for the moment the request takes.
+                Color.clear
+                    .spocoiCanvas()
             } else {
                 LoginView()
                     .transition(.opacity)
@@ -31,6 +39,7 @@ struct ContentView: View {
         .animation(.easeInOut(duration: 0.45), value: didBootstrap)
         .animation(.easeInOut(duration: 0.45), value: authStore.isAuthenticated)
         .tint(Color.spocoiTint)
+        .task(id: authStore.isAuthenticated) { await authStore.loadAdultConfirmation() }
         .task {
             await authStore.bootstrap()
             didBootstrap = true

@@ -11,6 +11,16 @@ final class AuthStore {
 
     var isAuthenticated: Bool { accessToken != nil }
 
+    /// spocoi is for adults only. Once an under-18 birth date has been
+    /// entered on this device, signup stays closed, so the date can't
+    /// simply be picked again. Self-reported, not ID-verified.
+    /// Whether this account has been through the age check. `nil` while
+    /// not yet known; accounts made with Apple or Google start as `false`
+    /// and see `AdultConfirmationView` before anything else.
+    private(set) var adultConfirmed: Bool?
+
+    private(set) var ageGateClosed = UserDefaults.standard.bool(forKey: "spocoi.ageGateClosed")
+
     /// The Supabase user id (the JWT's `sub` claim) — attached to StoreKit
     /// purchases as `appAccountToken`, so the server can tie an App Store
     /// subscription to this account.
@@ -49,7 +59,7 @@ final class AuthStore {
         return formatter
     }()
 
-    func signUp(email: String, password: String, birthDate: Date, specialCategoryConsent: Bool) async {
+    func signUp(email: String, password: String, birthDate: Date, birthDateConfirmed: Bool, specialCategoryConsent: Bool) async {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
@@ -58,6 +68,7 @@ final class AuthStore {
                 email: email,
                 password: password,
                 birthDate: Self.birthDateFormatter.string(from: birthDate),
+                birthDateConfirmed: birthDateConfirmed,
                 specialCategoryConsent: specialCategoryConsent
             )
             let response: AuthResponse = try await APIClient.shared.post("auth/signup", body: body)
@@ -65,6 +76,49 @@ final class AuthStore {
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
         }
+    }
+
+    /// Asks the server whether this account still owes the age check. If
+    /// the answer can't be fetched the app carries on: the server refuses
+    /// messages from an unconfirmed account anyway.
+    func loadAdultConfirmation() async {
+        guard isAuthenticated else {
+            adultConfirmed = nil
+            return
+        }
+        let response: AdultConfirmedResponse? = try? await authorizedGet("account/confirm-adult")
+        adultConfirmed = response?.confirmed ?? true
+    }
+
+    func confirmAdult(birthDate: Date, birthDateConfirmed: Bool, specialCategoryConsent: Bool) async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+        do {
+            let body = AdultConfirmBody(
+                birthDate: Self.birthDateFormatter.string(from: birthDate),
+                birthDateConfirmed: birthDateConfirmed,
+                specialCategoryConsent: specialCategoryConsent
+            )
+            let response: EmptyResponse = try await authorizedPost("account/confirm-adult", body: body)
+            switch response.status {
+            case "ok":
+                adultConfirmed = true
+            case "adults-only":
+                closeAgeGate()
+            case "consent-required":
+                errorMessage = L("Trebuie să confirmi vârsta și consimțământul.")
+            default:
+                errorMessage = L("A apărut o eroare.")
+            }
+        } catch {
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")
+        }
+    }
+
+    private func closeAgeGate() {
+        ageGateClosed = true
+        UserDefaults.standard.set(true, forKey: "spocoi.ageGateClosed")
     }
 
     func signIn(email: String, password: String) async {
@@ -177,6 +231,7 @@ final class AuthStore {
 
     func signOut() {
         accessToken = nil
+        adultConfirmed = nil
         refreshToken = nil
         KeychainStore.remove(accessTokenKey)
         KeychainStore.remove(refreshTokenKey)
@@ -246,6 +301,8 @@ final class AuthStore {
             KeychainStore.set(refresh, for: refreshTokenKey)
         case "confirm-email":
             errorMessage = L("Verifică-ți emailul pentru a confirma contul.")
+        case "adults-only":
+            closeAgeGate()
         case "consent-required":
             errorMessage = L("Trebuie să confirmi vârsta și consimțământul.")
         case "rate-limited":

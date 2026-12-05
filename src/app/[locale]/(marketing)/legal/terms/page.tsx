@@ -50,10 +50,8 @@ export default async function TermsPage({
 
           <h2>Minimum age</h2>
           <p>
-            The minimum age to use spocoi is <strong>16</strong>. Users aged
-            16 to 18 may use the service only with the consent and
-            supervision of a parent or legal guardian. Access is not
-            permitted for anyone under 16, under any circumstances.
+            The minimum age to use spocoi is <strong>18</strong>. spocoi is
+            intended for adults only. Access is not permitted for anyone under 18, under any circumstances.
           </p>
 
           <h2>Your account</h2>
@@ -190,10 +188,8 @@ export default async function TermsPage({
 
           <h2>Vârsta minimă</h2>
           <p>
-            Vârsta minimă pentru a utiliza spocoi este <strong>16 ani</strong>.
-            Utilizatorii cu vârsta între 16 și 18 ani pot folosi serviciul doar cu
-            acordul și sub supravegherea unui părinte sau tutore legal. Accesul nu
-            este permis persoanelor sub 16 ani, în nicio situație.
+            Vârsta minimă pentru a utiliza spocoi este <strong>18 ani</strong>.
+            spocoi este destinat exclusiv adulților. Accesul nu este permis persoanelor sub 18 ani, în nicio situație.
           </p>
 
           <h2>Contul tău</h2>

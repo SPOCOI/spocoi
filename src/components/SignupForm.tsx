@@ -6,21 +6,35 @@ import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { signUp } from "@/app/actions/auth";
+import {
+  AdultsOnlyNotice,
+  AgeAndConsentFields,
+  birthDateOf,
+  emptyAgeAndConsent,
+  isAgeAndConsentComplete,
+  type AgeAndConsent,
+} from "./AgeAndConsentFields";
 
 export function SignupForm({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).auth;
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
-  const [specialCategoryConsent, setSpecialCategoryConsent] = useState(false);
-  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
+  const [ageAndConsent, setAgeAndConsent] = useState<AgeAndConsent>(emptyAgeAndConsent);
+  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error" | "adults-only">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("submitting");
-    const result = await signUp(email, password, locale, ageConfirmed, specialCategoryConsent);
+    const result = await signUp(
+      email,
+      password,
+      locale,
+      birthDateOf(ageAndConsent),
+      ageAndConsent.birthDateConfirmed,
+      ageAndConsent.specialCategoryConsent,
+    );
 
     if (result.status === "ok") {
       router.push(localizedHref("/chat", locale));
@@ -30,6 +44,8 @@ export function SignupForm({ locale }: { locale: Locale }) {
     } else if (result.status === "rate-limited") {
       setErrorMessage(t.errorRateLimited);
       setStatus("error");
+    } else if (result.status === "adults-only") {
+      setStatus("adults-only");
     } else if (result.status === "consent-required") {
       setErrorMessage(t.errorConsentRequired);
       setStatus("error");
@@ -48,6 +64,8 @@ export function SignupForm({ locale }: { locale: Locale }) {
       </div>
     );
   }
+
+  if (status === "adults-only") return <AdultsOnlyNotice locale={locale} />;
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-7">
@@ -83,34 +101,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-4">
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input
-              type="checkbox"
-              required
-              checked={ageConfirmed}
-              onChange={(e) => setAgeConfirmed(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand"
-            />
-            <span>{t.consentAgeLabel}</span>
-          </label>
-          <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <input
-              type="checkbox"
-              required
-              checked={specialCategoryConsent}
-              onChange={(e) => setSpecialCategoryConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand"
-            />
-            <span>
-              {t.consentDataLabelPrefix}{" "}
-              <Link href={localizedHref("/legal/privacy", locale)} className="underline">
-                {t.consentPrivacyLinkText}
-              </Link>
-              {t.consentDataLabelSuffix}
-            </span>
-          </label>
-        </div>
+        <AgeAndConsentFields locale={locale} value={ageAndConsent} onChange={setAgeAndConsent} />
 
         {status === "error" && (
           <p className="text-sm text-red-600" role="alert">
@@ -120,7 +111,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
 
         <button
           type="submit"
-          disabled={status === "submitting" || !ageConfirmed || !specialCategoryConsent}
+          disabled={status === "submitting" || !isAgeAndConsentComplete(ageAndConsent)}
           className="mt-1 w-full rounded-full bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
         >
           {status === "submitting" ? t.signingUp : t.signUpButton}

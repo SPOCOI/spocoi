@@ -54,10 +54,8 @@ export default async function PrivacyPage({
 
           <h2>Minimum age</h2>
           <p>
-            The minimum age to use spocoi is <strong>16</strong>. Users aged
-            16 to 18 may use the service only with the consent and
-            supervision of a parent or legal guardian. We do not knowingly
-            collect data from anyone under 16.
+            The minimum age to use spocoi is <strong>18</strong>. spocoi is
+            intended for adults only. We do not knowingly collect data from anyone under 18.
           </p>
 
           <h2>What data we collect</h2>
@@ -271,10 +269,8 @@ export default async function PrivacyPage({
 
           <h2>Vârsta minimă</h2>
           <p>
-            Vârsta minimă pentru a utiliza spocoi este <strong>16 ani</strong>.
-            Utilizatorii cu vârsta între 16 și 18 ani pot folosi serviciul doar cu
-            acordul și sub supravegherea unui părinte sau tutore legal. Nu
-            colectăm cu bună știință date de la persoane sub 16 ani.
+            Vârsta minimă pentru a utiliza spocoi este <strong>18 ani</strong>.
+            spocoi este destinat exclusiv adulților. Nu colectăm cu bună știință date de la persoane sub 18 ani.
           </p>
 
           <h2>Ce date colectăm</h2>

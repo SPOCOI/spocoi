@@ -686,6 +686,23 @@
         }
       }
     },
+    "Confirm că data nașterii introdusă mai sus este cea reală și îmi asum răspunderea pentru corectitudinea ei.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I confirm that the date of birth entered above is my real one, and I take responsibility for its accuracy."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm că data nașterii introdusă mai sus este cea reală și îmi asum răspunderea pentru corectitudinea ei."
+          }
+        }
+      }
+    },
     "Confirmă codul": {
       "extractionState": "manual",
       "localizations": {
@@ -733,6 +750,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cont"
+          }
+        }
+      }
+    },
+    "Continuă": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă"
           }
         }
       }
@@ -801,6 +835,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contul tău"
+          }
+        }
+      }
+    },
+    "Contul tău nu are încă data nașterii și acordul de mai jos. Le cerem o singură dată.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account doesn't yet have a date of birth or the agreement below. We ask for them once."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contul tău nu are încă data nașterii și acordul de mai jos. Le cerem o singură dată."
           }
         }
       }
@@ -1825,6 +1876,23 @@
         }
       }
     },
+    "Nu îți putem oferi un cont. Dacă ai nevoie să vorbești cu cineva acum, Telefonul Copilului răspunde gratuit la 116 111, în România și în Moldova.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can't offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania, Moldova and most of the EU."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu îți putem oferi un cont. Dacă ai nevoie să vorbești cu cineva acum, Telefonul Copilului răspunde gratuit la 116 111, în România și în Moldova."
+          }
+        }
+      }
+    },
     "O clipă pentru tine, când vrei — fără grabă.": {
       "extractionState": "manual",
       "localizations": {
@@ -1838,6 +1906,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "O clipă pentru tine, când vrei — fără grabă."
+          }
+        }
+      }
+    },
+    "O folosim o singură dată, ca să confirmăm vârsta. Păstrăm doar anul.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We use it once, to confirm your age. We keep only the year."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O folosim o singură dată, ca să confirmăm vârsta. Păstrăm doar anul."
           }
         }
       }
@@ -2590,23 +2675,6 @@
         }
       }
     },
-    "Trebuie să ai cel puțin %@ ani pentru a folosi spocoi.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You need to be at least %@ to use spocoi."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trebuie să ai cel puțin %@ ani pentru a folosi spocoi."
-          }
-        }
-      }
-    },
     "Trebuie să confirmi vârsta și consimțământul.": {
       "extractionState": "manual",
       "localizations": {
@@ -2913,6 +2981,23 @@
         }
       }
     },
+    "spocoi este doar pentru adulți": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi is for adults only"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spocoi este doar pentru adulți"
+          }
+        }
+      }
+    },
     "spocoi nu poate interveni într-o urgență și nu ține locul unui om care te poate ajuta pe loc. La numerele de mai jos răspunde cineva care poate.": {
       "extractionState": "manual",
       "localizations": {
@@ -3062,6 +3147,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Încă nu ai nicio conversație. Prima începe când scrii primul mesaj."
+          }
+        }
+      }
+    },
+    "Încă un pas înainte să continui": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more step before you continue"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă un pas înainte să continui"
           }
         }
       }

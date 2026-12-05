@@ -41,7 +41,18 @@ struct SignupBody: Encodable {
     let email: String
     let password: String
     let birthDate: String // "yyyy-MM-dd"
+    let birthDateConfirmed: Bool
     let specialCategoryConsent: Bool
+}
+
+struct AdultConfirmBody: Encodable {
+    let birthDate: String // "yyyy-MM-dd"
+    let birthDateConfirmed: Bool
+    let specialCategoryConsent: Bool
+}
+
+struct AdultConfirmedResponse: Codable {
+    let confirmed: Bool
 }
 
 struct SigninBody: Encodable {

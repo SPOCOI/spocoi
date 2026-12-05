@@ -11,6 +11,8 @@ import { headers } from "next/headers";
 import { resolveRegion, type Region } from "@/lib/region";
 import { GEO_COUNTRY_HEADER, resolveCrisisZone, type CrisisZone } from "@/lib/crisis";
 import type { Locale } from "@/i18n/config";
+import { putAwayOpenConversation } from "@/lib/conversation-switch";
+import { listConversationHistory, type ConversationSummary } from "@/lib/conversation-history";
 
 export type ChatMessage = {
   id: string;
@@ -61,6 +63,93 @@ export async function getActiveConversation(): Promise<string> {
   }
 
   throw error;
+}
+
+/** The conversations the signed-in person can go back to, newest first. */
+export async function listConversations(): Promise<ConversationSummary[]> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+  return (await listConversationHistory(supabase, user.id)) ?? [];
+}
+
+export type ConversationActionResult = { status: "ok" } | { status: "error" };
+
+/** Puts the open conversation away and starts a fresh one. */
+export async function startNewConversation(): Promise<ConversationActionResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "error" };
+
+  const putAway = await putAwayOpenConversation(supabase, user.id);
+  if (!putAway.ok) return { status: "error" };
+
+  const { error } = await supabase.from("conversations").insert({ user_id: user.id });
+  if (error) {
+    console.error("startNewConversation failed:", error);
+    return { status: "error" };
+  }
+  return { status: "ok" };
+}
+
+/** Goes back to an earlier conversation: it becomes the open one again. */
+export async function resumeConversation(id: string): Promise<ConversationActionResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "error" };
+
+  const { data: target } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!target) return { status: "error" };
+
+  const putAway = await putAwayOpenConversation(supabase, user.id, id);
+  if (!putAway.ok) return { status: "error" };
+
+  const { error } = await supabase
+    .from("conversations")
+    .update({ ended_at: null })
+    .eq("id", id)
+    .eq("user_id", user.id);
+  if (error) {
+    console.error("resumeConversation failed:", error);
+    return { status: "error" };
+  }
+  return { status: "ok" };
+}
+
+/**
+ * Deletes one conversation and, through the foreign key, every message in
+ * it. Things spocoi remembered from it stay (memory_entries only loses the
+ * link back) — those are managed separately, in the account.
+ */
+export async function deleteConversation(id: string): Promise<ConversationActionResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "error" };
+
+  const { data, error } = await supabase
+    .from("conversations")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .select("id");
+  if (error || !data || data.length === 0) {
+    if (error) console.error("deleteConversation failed:", error);
+    return { status: "error" };
+  }
+  return { status: "ok" };
 }
 
 export async function listMessages(conversationId: string): Promise<ChatMessage[]> {
@@ -118,9 +207,12 @@ export async function sendMessage(
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("tier, region, personalization_enabled")
+    .select("tier, region, personalization_enabled, adult_confirmed_at")
     .eq("id", user.id)
     .single();
+  // The chat page asks unconfirmed accounts for their age before showing
+  // the composer; this is the lock behind that door.
+  if (!profile?.adult_confirmed_at) return { status: "error" };
   const tier = profile?.tier ?? "free";
   const region = (profile?.region as Region | null) ?? resolveRegion(undefined);
   // Who to call depends on where the person is now, not where they signed

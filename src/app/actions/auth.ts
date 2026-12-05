@@ -3,19 +3,17 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { REGION_HEADER, resolveRegion } from "@/lib/region";
 import { getClientIp, getOrCreateDeviceId, isRateLimited, recordRateLimitEvent } from "@/lib/abuse-rate-limit";
+import { checkAgeAndConsent } from "@/lib/age";
+import { recordAdultConfirmation } from "@/lib/adult-confirmation";
+import { closeAgeGate, isAgeGateClosed } from "@/lib/age-gate";
 
-export type AuthResult =
-  | { status: "ok" | "confirm-email" | "error" | "rate-limited"; message?: string }
-  | { status: "consent-required" };
-
-// Bump this when the Privacy Policy or the wording of the consent
-// checkboxes changes in a way that affects what the user agreed to —
-// existing consent records stay pinned to the version they actually saw.
-const CONSENT_POLICY_VERSION = "2026-09-18";
+export type AuthResult = {
+  status: "ok" | "confirm-email" | "error" | "rate-limited" | "consent-required" | "adults-only";
+  message?: string;
+};
 
 async function siteOrigin() {
   const h = await headers();
@@ -29,18 +27,19 @@ export async function signUp(
   email: string,
   password: string,
   locale: Locale,
-  ageConfirmed: boolean,
+  birthDate: string,
+  birthDateConfirmed: boolean,
   specialCategoryConsent: boolean,
 ): Promise<AuthResult> {
-  // Both checkboxes are required, not just accepted-by-default: age
-  // attestation (we have no other age check) and explicit Art. 9(2)(a)
-  // consent to process health-adjacent data (mood, memory entries,
-  // conversation content) — see NEXT_STEPS.md / the September 2026 GDPR
-  // review. Re-validated server-side; the client disables submit on this
-  // too, but that's only a UX nicety.
-  if (!ageConfirmed || !specialCategoryConsent) {
-    return { status: "consent-required" };
-  }
+  // Adults only, plus explicit Art. 9(2)(a) consent to process
+  // health-adjacent data (mood, memory entries, conversation content).
+  // The form asks for a birth date without naming the threshold, and an
+  // under-18 answer closes the gate for this browser so the date can't
+  // simply be retyped. Self-reported, not ID-verified.
+  if (await isAgeGateClosed()) return { status: "adults-only" };
+  const check = checkAgeAndConsent({ birthDate, birthDateConfirmed, specialCategoryConsent });
+  if (check.status === "adults-only") await closeAgeGate();
+  if (check.status !== "ok") return { status: check.status };
 
   const supabase = await createClient();
   const origin = await siteOrigin();
@@ -67,23 +66,9 @@ export async function signUp(
   await recordRateLimitEvent("signup", ip, deviceId);
 
   if (data.user) {
-    const { error: consentError } = await supabaseAdmin().from("consents").insert([
-      { user_id: data.user.id, consent_type: "age_attestation", policy_version: CONSENT_POLICY_VERSION },
-      { user_id: data.user.id, consent_type: "special_category_data", policy_version: CONSENT_POLICY_VERSION },
-    ]);
-    if (consentError) console.error("recording consent failed:", consentError);
-  }
-
-  // With "Confirm email" off (current dev setting), signUp already returns
-  // an active session — no confirmation step needed. With it on (required
-  // before real launch), data.session is null until the user clicks the
-  // emailed link, which lands on /auth/confirm. In that case the profile
-  // keeps region unset until the user's first session — a gap worth
-  // closing later (e.g. by setting it from /auth/confirm too).
-  if (data.session && data.user) {
     const h = await headers();
     const region = h.get(REGION_HEADER) ?? resolveRegion(undefined);
-    await supabase.from("profiles").update({ region }).eq("id", data.user.id);
+    await recordAdultConfirmation(data.user.id, check.birthYear, { region });
   }
 
   return data.session ? { status: "ok" } : { status: "confirm-email" };
@@ -104,4 +89,25 @@ export async function signOut(locale: Locale) {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect(localizedHref("/", locale));
+}
+
+/** For accounts that never went through the age check — made before the
+ * 18+ rule — the chat page asks once, and this is where the answer lands. */
+export async function confirmAdultAccount(
+  birthDate: string,
+  birthDateConfirmed: boolean,
+  specialCategoryConsent: boolean,
+): Promise<AuthResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "error" };
+
+  if (await isAgeGateClosed()) return { status: "adults-only" };
+  const check = checkAgeAndConsent({ birthDate, birthDateConfirmed, specialCategoryConsent });
+  if (check.status === "adults-only") await closeAgeGate();
+  if (check.status !== "ok") return { status: check.status };
+
+  return { status: (await recordAdultConfirmation(user.id, check.birthYear)) ? "ok" : "error" };
 }

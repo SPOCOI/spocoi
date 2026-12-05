@@ -58,9 +58,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("tier, region, personalization_enabled")
+    .select("tier, region, personalization_enabled, adult_confirmed_at")
     .eq("id", user.id)
     .single();
+  // The app asks unconfirmed accounts for their age before showing the
+  // chat; this is the lock behind that door.
+  if (!profile?.adult_confirmed_at) {
+    return NextResponse.json({ status: "error", reason: "adult-confirmation-required" }, { status: 403 });
+  }
   const tier = profile?.tier ?? "free";
 
   // A message can only go into a conversation of the sender's own.
