@@ -73,6 +73,7 @@ export const config = {
     "/chat",
     "/login",
     "/signup",
+    "/signup/check-email",
     "/account",
     "/admin",
     "/en",
@@ -86,5 +87,6 @@ export const config = {
     "/en/chat",
     "/en/login",
     "/en/signup",
+    "/en/signup/check-email",
   ],
 };

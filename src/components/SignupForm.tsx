@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { signUp } from "@/app/actions/auth";
+import { SIGNUP_EMAIL_KEY } from "./CheckEmail";
 import {
   AdultsOnlyNotice,
   AgeAndConsentFields,
@@ -21,7 +22,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [ageAndConsent, setAgeAndConsent] = useState<AgeAndConsent>(emptyAgeAndConsent);
-  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error" | "adults-only">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "adults-only">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -40,7 +41,9 @@ export function SignupForm({ locale }: { locale: Locale }) {
       router.push(localizedHref("/chat", locale));
       router.refresh();
     } else if (result.status === "confirm-email") {
-      setStatus("done");
+      // The address goes to the next page through the tab, not the URL.
+      window.sessionStorage.setItem(SIGNUP_EMAIL_KEY, email);
+      router.push(localizedHref("/signup/check-email", locale));
     } else if (result.status === "rate-limited") {
       setErrorMessage(t.errorRateLimited);
       setStatus("error");
@@ -54,15 +57,6 @@ export function SignupForm({ locale }: { locale: Locale }) {
       setErrorMessage(isUserExists ? t.errorUserExists : t.errorGeneric);
       setStatus("error");
     }
-  }
-
-  if (status === "done") {
-    return (
-      <div className="rounded-2xl border border-line bg-surface p-7 text-center">
-        <p className="font-semibold">{t.confirmEmailTitle}</p>
-        <p className="mt-1.5 text-sm text-ink-soft">{t.confirmEmailBody}</p>
-      </div>
-    );
   }
 
   if (status === "adults-only") return <AdultsOnlyNotice locale={locale} />;

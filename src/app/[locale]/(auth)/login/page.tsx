@@ -16,11 +16,13 @@ export async function generateMetadata({
 
 export default async function LoginPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 
-  return <LoginForm locale={locale} />;
+  return <LoginForm locale={locale} confirmFailed={(await searchParams).error === "confirm"} />;
 }

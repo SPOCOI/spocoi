@@ -7,7 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { signIn } from "@/app/actions/auth";
 
-export function LoginForm({ locale }: { locale: Locale }) {
+export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; confirmFailed?: boolean }) {
   const t = getDictionary(locale).auth;
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -33,6 +33,12 @@ export function LoginForm({ locale }: { locale: Locale }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-7">
       <h1 className="text-xl font-semibold tracking-tight">{t.signInTitle}</h1>
+
+      {confirmFailed && status !== "error" && (
+        <p role="status" className="mt-4 rounded-xl bg-paper px-4 py-3 text-sm leading-relaxed text-ink-soft">
+          {t.confirmLinkFailed}
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">

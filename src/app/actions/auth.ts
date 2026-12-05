@@ -74,6 +74,18 @@ export async function signUp(
   return data.session ? { status: "ok" } : { status: "confirm-email" };
 }
 
+/** Sends the confirmation email once more. Supabase itself refuses a
+ * second one for the same address within a minute. */
+export async function resendConfirmation(email: string): Promise<{ status: "ok" | "wait" | "error" }> {
+  if (!email || email.length > 320) return { status: "error" };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({ type: "signup", email });
+  if (!error) return { status: "ok" };
+  if (error.status === 429) return { status: "wait" };
+  console.error("resendConfirmation failed:", error);
+  return { status: "error" };
+}
+
 export async function signIn(email: string, password: string): Promise<AuthResult> {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
