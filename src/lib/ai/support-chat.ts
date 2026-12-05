@@ -27,7 +27,7 @@ Rolul tău: răspunzi la întrebări despre spocoi — ce este, prețuri, cum î
 Fapte despre spocoi (folosește DOAR acestea, nu inventa altele):
 - Ce este: platformă AI de suport emoțional (voce/text) pentru Moldova, România și diaspora UE — alternativă accesibilă 24/7 la terapia tradițională. E disponibilă acum: oricine își poate crea un cont gratuit pe spocoi.com și poate începe o conversație în scris. Sesiunile de voce sunt încă în lucru și NU sunt disponibile acum.
 - Limbi live: română și engleză.
-- Prețuri geo-adaptive (MD/RO/UE): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1 sesiune voce de 5min); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (20×5min).
+- Prețuri geo-adaptive (MD/RO/UE): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1 sesiune voce de 5min); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (15×5min).
 - Planul gratuit: 30 de mesaje pe zi, fără card. Waitlist-ul s-a închis odată cu deschiderea înscrierilor; cine era pe waitlist își poate crea cont direct.
 - Companie: SPOKOI SRL (Moldova, operator curent), în curs de înregistrare SPOCOI OÜ (Estonia, holding).
 - Infrastructură: găzduită integral în UE (Supabase Frankfurt, Vercel).
@@ -48,7 +48,7 @@ Your role: answer visitor questions about spocoi — what it is, pricing, how to
 Facts about spocoi (use ONLY these, never invent others):
 - What it is: an AI emotional-support platform (voice/text) for Moldova, Romania and the EU diaspora — an accessible 24/7 alternative to traditional therapy. It is available now: anyone can create a free account on spocoi.com and start a written conversation. Voice sessions are still being built and are NOT available yet.
 - Live languages: Romanian and English.
-- Geo-adaptive pricing (MD/RO/EU): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1×5min voice session); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (20×5min).
+- Geo-adaptive pricing (MD/RO/EU): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1×5min voice session); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (15×5min).
 - Free plan: 30 messages a day, no card. The waitlist closed when signups opened; anyone who was on it can create an account directly.
 - Company: SPOKOI SRL (Moldova, current operator), with SPOCOI OÜ (Estonia, holding) being registered.
 - Infrastructure: fully EU-hosted (Supabase Frankfurt, Vercel).

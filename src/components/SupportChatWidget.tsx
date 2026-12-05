@@ -97,12 +97,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Cât costă?",
           answer:
-            "Prețul e adaptat geografic (MD/RO/UE): FREE $0; SIMPLU 2.99$/4.99$/6.99$ (1 sesiune voce de 5min); PLUS 6.99$/9.99$/14.99$ (5×5min); AVANSAT 17.99$/24.99$/34.99$ (20×5min).",
+            "Prețul e adaptat geografic (MD/RO/UE): FREE $0; SIMPLU 2.99$/4.99$/6.99$ (1 sesiune voce de 5min); PLUS 6.99$/9.99$/14.99$ (5×5min); AVANSAT 17.99$/24.99$/34.99$ (15×5min).",
         },
         {
           question: "Câte sesiuni voce am la fiecare tier?",
           answer:
-            "SIMPLU: 1 sesiune de 5min. PLUS: 5 sesiuni de 5min. AVANSAT: 20 sesiuni de 5min. FREE nu include sesiuni voce.",
+            "SIMPLU: 1 sesiune de 5min. PLUS: 5 sesiuni de 5min. AVANSAT: 15 sesiuni de 5min. FREE nu include sesiuni voce.",
         },
         {
           question: "Ce s-a întâmplat cu waitlist-ul?",
@@ -222,12 +222,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "How much does it cost?",
           answer:
-            "Pricing is geo-adaptive (MD/RO/EU): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1×5min voice session); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (20×5min).",
+            "Pricing is geo-adaptive (MD/RO/EU): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1×5min voice session); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (15×5min).",
         },
         {
           question: "How many voice sessions do I get per tier?",
           answer:
-            "SIMPLU: 1×5min session. PLUS: 5×5min. AVANSAT: 20×5min. FREE doesn't include voice sessions.",
+            "SIMPLU: 1×5min session. PLUS: 5×5min. AVANSAT: 15×5min. FREE doesn't include voice sessions.",
         },
         {
           question: "What happened to the waitlist?",

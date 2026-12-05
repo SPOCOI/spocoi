@@ -45,7 +45,9 @@ Freemium, geo-adaptiv (Moldova / România / UE):
 | FREE | $0 | $0 | $0 | $0.02 | — (nu generează venit) | — |
 | SIMPLU | $2.99 | $4.99 | $6.99 | ~$0.16–0.30* | 90–95% | 1×5min |
 | PLUS | $6.99 | $9.99 | $14.99 | ~$0.88–1.00* | 86–93% | 5×5min |
-| AVANSAT | $17.99 | $24.99 | $34.99 | **$6.48** (nu $3.99 — cifră veche, corectată 14 septembrie 2026) | 64.0% / 74.1% / 81.5% | 20×5min |
+| AVANSAT | $17.99 | $24.99 | $34.99 | **~$6.88** estimat (Clara v4, 75 min — vezi nota de sub tabel) | ~62% / ~72% / ~80% (estimat) | 15×5min |
+
+**AVANSAT redus de la 20×5 la 15×5 minute (decizie Daniel, 5 decembrie 2026)**, ca marja să rămână aproape de cea veche după trecerea vocii pe Clara `eleven_v4` (mai scump decât Flash). Cifrele AVANSAT din tabel sunt estimări: voce ~$0.072/min (preț v4 din surse terțe, neverificat pe pagina oficială) × 75 min + $1.48 text; fără transcriere, comision Apple/Stripe și TVA. Istoric: costul pe Flash la 100 min era $6.48 (nu $3.99 — cifră veche, corectată 14 septembrie 2026), cu marja 64.0% / 74.1% / 81.5%. Cu Clara v4 pe toate tier-urile plătite, estimările pentru celelalte sunt: SIMPLU ~$0.41 (~86/92/94%), PLUS ~$1.95 (~72/80/87%) — rândurile lor din tabel sunt încă pe planul vechi.
 
 *Costurile SIMPLU/PLUS au un interval pentru că includ standardizarea de model de mai jos (14 septembrie 2026) — nu mai sunt calculate pe mixul vechi de providere.
 
@@ -62,11 +64,17 @@ Infrastructură: Supabase (Frankfurt, GDPR), Vercel, Railway — totul găzduit 
 AI — decizie de rutare (14 septembrie 2026): tier-ul **FREE** rămâne pe GPT-4o-mini (text) — cel mai ieftin, relevant la scară mare de utilizatori care nu generează venit. Tier-urile **plătite (SIMPLU/PLUS/AVANSAT) sunt standardizate pe un singur model de text (Claude Haiku)**, ca personalitatea/tonul AI-ului să fie consistent pentru orice utilizator plătitor — planul vechi de rutare pe două providere diferite (OpenAI pe SIMPLU, mix Anthropic pe PLUS/AVANSAT) a fost abandonat după calcul: economisea nesemnificativ, dat fiind că vocea domină costul, nu textul. Voce: GPT-4o-mini Realtime (SIMPLU/PLUS), ElevenLabs (AVANSAT).
 
 **Voce ElevenLabs — decizie Daniel, 5 decembrie 2026** (după teste de ascultare): vocea **„Clara – Reassuring Care Coordinator"** (voice_id `cuTixVvCOWFxeH3oGE9m`), pe modelul **`eleven_v4`**. Flash v2.5 și v4 Turbo au fost ascultate și respinse; la fel vocile gratuite/open-source (macOS, Piper, XTTS) și vocile românești din biblioteca ElevenLabs. Nimic nu e construit încă. Rămâne deschis, de rezolvat înainte de integrare:
-- **Cost**: v4 e listat la ~$0.08/1000 caractere (surse terțe, noiembrie 2026 — de verificat pe pagina oficială), adică estimat ~$0.07/min, nu ~$0.05/min ca Flash. Costul unitar AVANSAT de mai sus ($6.48) e calculat pe Flash și trebuie refăcut; estimare: ~$8.7, marja ~52% / ~65% / ~75% (MD/RO/UE).
+- **Cost**: v4 e listat la ~$0.08/1000 caractere (surse terțe, noiembrie 2026 — de verificat pe pagina oficială), adică estimat ~$0.07/min, nu ~$0.05/min ca Flash. La 100 min costul unitar AVANSAT ar fi fost ~$8.7 (marja ~52% / ~65% / ~75%), de aceea minutele au fost reduse la 75 — vezi nota de sub tabelul de prețuri.
 - **Latență**: v4 nu e pentru timp real (~0.6 s până la primul sunet, măsurătoare terță) → potrivit pentru mesaje vocale, nu apel live.
 - **Găzduire UE**: rezidența datelor în UE la ElevenLabs e doar pe Enterprise — conflict cu regula „totul găzduit UE"; decizie Daniel + avocat.
 - **Licență**: Clara e voce din biblioteca publică (autor terț, „notice period" afișat 2 ani); termenii de folosire comercială neverificați.
-- Dacă aceeași voce se aplică și la SIMPLU/PLUS (acum GPT-4o-mini Realtime) — nedecis.
+
+**Arhitectura vocii — decizii Daniel, 5 decembrie 2026** (înlocuiesc planul vechi „GPT-4o-mini Realtime pe SIMPLU/PLUS"):
+- **Un singur sistem de voce pe toate tier-urile plătite** (SIMPLU/PLUS/AVANSAT): Clara pe `eleven_v4`, diferențiate doar prin minute. Costurile SIMPLU/PLUS din tabel sunt calculate pe planul vechi și trebuie refăcute.
+- **Mesaje vocale, nu apel live**: voce → transcriere → același flux de text (criză, limite, memorie) → sinteză.
+- **Transcrierea tot prin ElevenLabs** — vocea utilizatorului merge la un singur furnizor.
+- **Nu stocăm audio**: se păstrează doar textul (transcrierea și răspunsul); audio-ul se generează și se aruncă.
+- **Construim și testăm local, nu publicăm** până nu e clarificată găzduirea UE. Codul de voce stă în spatele unui comutator oprit în producție.
 
 ## Acest repo
 

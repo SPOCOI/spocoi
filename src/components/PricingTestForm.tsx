@@ -73,7 +73,7 @@ export function PricingTestForm() {
           {CURRENCY_HINT[region]}
           {CURRENT_PRICE[region].toFixed(2)}/lună
         </span>
-        . Răspunde la întrebările de mai jos gândindu-te la acest tier: 20 de sesiuni de voce × 5
+        . Răspunde la întrebările de mai jos gândindu-te la acest tier: 15 sesiuni de voce × 5
         min pe lună, plus conversații text nelimitate.
       </div>
 
