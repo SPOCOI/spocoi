@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { HomeNight } from "@/components/HomeNight";
 import { HomeRecap } from "@/components/HomeRecap";
+import { HomeTalk } from "@/components/HomeTalk";
 import { isAdultConfirmed } from "@/lib/adult-confirmation";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
@@ -32,6 +33,7 @@ export default async function HomePage({
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = getDictionary(locale).appHome;
+  const tChat = getDictionary(locale).chat;
 
   const supabase = await createClient();
   const {
@@ -71,14 +73,23 @@ export default async function HomePage({
           </div>
         </header>
 
-        <HomeNight initialMood={moodState} labels={t} />
+        <HomeNight initialMood={moodState} labels={t} chatHref={localizedHref("/chat", locale)} />
 
-        <Link
-          href={localizedHref("/chat", locale)}
-          className="block rounded-full bg-brand px-6 py-3.5 text-center font-semibold text-on-brand transition-transform hover:scale-[1.01] active:scale-[0.98]"
-        >
-          {conversations.length > 0 ? t.continueChat : t.startChat}
-        </Link>
+        <div>
+          <HomeTalk
+            chatHref={localizedHref("/chat", locale)}
+            placeholder={t.orWrite}
+            sendLabel={tChat.sendLabel}
+          />
+          {conversations.length > 0 && (
+            <Link
+              href={localizedHref("/chat", locale)}
+              className="mt-3 block text-center text-sm font-medium text-ink underline"
+            >
+              {t.continueChat}
+            </Link>
+          )}
+        </div>
 
         {recap && <HomeRecap recap={recap} title={t.recapTitle} dismissLabel={t.recapDismiss} />}
 

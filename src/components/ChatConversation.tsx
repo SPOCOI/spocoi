@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sendMessage, type ChatMessage } from "@/app/actions/conversations";
 import { summarizeCurrentConversation } from "@/app/actions/recap";
 import type { Locale } from "@/i18n/config";
+import { HOME_MESSAGE_KEY } from "./HomeTalk";
 
 /** Below this, a conversation is too short for a summary to be worth
  * anything — the button stays hidden rather than sitting there useless. */
@@ -63,9 +64,13 @@ export function ChatConversation({
     if (result) setSummary(result);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const text = draft.trim();
+    void send(draft);
+  }
+
+  async function send(raw: string) {
+    const text = raw.trim();
     if (!text || sending) return;
 
     // The same text sent again after a failure keeps its id, so if the
@@ -105,6 +110,16 @@ export function ChatConversation({
       setDraft(text);
     }
   }
+
+  // A message written on the home page is sent as soon as the chat opens.
+  // It is taken out of the tab's storage first, so it is sent only once.
+  useEffect(() => {
+    const fromHome = window.sessionStorage.getItem(HOME_MESSAGE_KEY);
+    if (!fromHome) return;
+    window.sessionStorage.removeItem(HOME_MESSAGE_KEY);
+    void send(fromHome);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>

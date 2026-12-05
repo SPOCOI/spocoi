@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { submitMoodCheckin, type MoodState, type MoodValue } from "@/app/actions/mood";
 import { Hill } from "@/components/HeroHorizon";
+import { HOME_MESSAGE_KEY } from "@/components/HomeTalk";
 
 // The night sky of the iOS home screen: dark in both themes.
 const NIGHT_TOP = "#2a3550";
@@ -24,26 +26,21 @@ const STARS: { x: number; y: number; r: number; o: number }[] = [
 // How far the shadow has slid off the disc, per phase (0 = new, 6 = full).
 const SHADOW_X = [50, 62, 74, 86, 98, 112, 150];
 
+type Period = { line: string; answers: string[]; messages: string[] };
+
 export type HomeNightLabels = {
   greetingMorning: string;
   greetingDay: string;
   greetingEvening: string;
-  lineMorning: string;
-  lineDay: string;
-  lineEvening: string;
-  lineNight: string;
-  moodQuestion: string;
-  moodWorse: string;
-  moodSame: string;
-  moodBetter: string;
-  checkedBetter: string;
-  checkedWorse: string;
-  checkedSame: string;
+  periods: { morning: Period; day: Period; evening: Period; night: Period };
   moonPhase: string;
   trendBetter: string;
   trendWorse: string;
   trendSame: string;
 };
+
+// An answer, in the order the labels list them: hard, in between, good.
+const MOOD: MoodValue[] = ["worse", "same", "better"];
 
 const noSubscription = () => () => {};
 
@@ -86,9 +83,18 @@ function Homestead() {
   );
 }
 
-export function HomeNight({ initialMood, labels: t }: { initialMood: MoodState; labels: HomeNightLabels }) {
+export function HomeNight({
+  initialMood,
+  labels: t,
+  chatHref,
+}: {
+  initialMood: MoodState;
+  labels: HomeNightLabels;
+  chatHref: string;
+}) {
+  const router = useRouter();
   const [mood, setMood] = useState(initialMood);
-  const [submitting, setSubmitting] = useState(false);
+  const [picked, setPicked] = useState<number | null>(null);
   // The visitor's own clock; unknown while the server renders.
   const hour = useSyncExternalStore(
     noSubscription,
@@ -98,28 +104,31 @@ export function HomeNight({ initialMood, labels: t }: { initialMood: MoodState; 
 
   const greeting =
     hour === null ? "" : hour >= 5 && hour < 12 ? t.greetingMorning : hour >= 12 && hour < 18 ? t.greetingDay : t.greetingEvening;
-  const line =
+  const period =
     hour === null
-      ? ""
+      ? null
       : hour >= 5 && hour < 12
-        ? t.lineMorning
+        ? t.periods.morning
         : hour >= 12 && hour < 18
-          ? t.lineDay
+          ? t.periods.day
           : hour >= 18 && hour < 23
-            ? t.lineEvening
-            : t.lineNight;
+            ? t.periods.evening
+            : t.periods.night;
 
-  async function pick(value: MoodValue) {
-    if (submitting) return;
-    setSubmitting(true);
-    const next = await submitMoodCheckin(value);
+  /** The answer counts as today's check-in (once a day; later answers
+   * leave the moon where it is), then opens the chat already said. */
+  async function pick(index: number) {
+    if (picked !== null || !period) return;
+    setPicked(index);
+    window.sessionStorage.setItem(HOME_MESSAGE_KEY, period.messages[index]);
+    const next = await submitMoodCheckin(MOOD[index]);
+    const moved = !!next && next.phase !== mood.phase;
     if (next) setMood(next);
-    setSubmitting(false);
+    // Long enough to see the moon move before the page changes.
+    window.setTimeout(() => router.push(chatHref), moved ? 900 : 150);
   }
 
   const trendWord = mood.trend === "better" ? t.trendBetter : mood.trend === "worse" ? t.trendWorse : t.trendSame;
-  const checkedLine =
-    mood.trend === "better" ? t.checkedBetter : mood.trend === "worse" ? t.checkedWorse : t.checkedSame;
 
   return (
     <section className="overflow-hidden rounded-[2rem] text-white" style={{ background: NIGHT_BOTTOM }}>
@@ -163,37 +172,29 @@ export function HomeNight({ initialMood, labels: t }: { initialMood: MoodState; 
 
         <div className="relative px-6 pt-6">
           <h1 className="min-h-[2.4rem] text-3xl font-light tracking-tight">{greeting}</h1>
-          <p className="mt-1 min-h-[1.5rem] text-[15px] text-white/70">{line}</p>
+          <p className="mt-1 min-h-[1.5rem] text-[15px] text-white/70">{period?.line}</p>
         </div>
       </div>
 
       <div className="px-6 pb-6 pt-2">
-        {mood.checkedInToday ? (
-          <p className="text-[15px] leading-relaxed text-white/90">{checkedLine}</p>
-        ) : (
-          <div>
-            <p className="font-medium">{t.moodQuestion}</p>
-            <div className="mt-3.5 grid grid-cols-3 gap-2">
-              {(
-                [
-                  ["worse", t.moodWorse],
-                  ["same", t.moodSame],
-                  ["better", t.moodBetter],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => pick(value)}
-                  className="min-h-[46px] rounded-full bg-white/[0.12] px-2 text-sm font-medium outline-none ring-1 ring-inset ring-white/[0.16] transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-[#ffc700] active:scale-[0.97] disabled:opacity-60"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="grid min-h-[46px] grid-cols-3 gap-2">
+          {period?.answers.map((label, index) => (
+            <button
+              key={label}
+              type="button"
+              disabled={picked !== null}
+              aria-pressed={picked === index}
+              onClick={() => pick(index)}
+              className={`min-h-[46px] rounded-full px-2 text-sm font-medium outline-none ring-1 ring-inset transition-colors focus-visible:ring-2 focus-visible:ring-[#ffc700] active:scale-[0.97] ${
+                picked === index
+                  ? "bg-[#ffc700] text-[#202836] ring-transparent"
+                  : "bg-white/[0.12] ring-white/[0.16] hover:bg-white/20 disabled:opacity-50"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <p className="mt-4 text-xs text-white/50">
           {t.moonPhase.replace("{phase}", String(mood.phase))}
           {mood.trend ? `, ${trendWord}` : ""}
