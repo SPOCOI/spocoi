@@ -1,7 +1,9 @@
 import { Poppins } from "next/font/google";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteVisitTracker } from "@/components/SiteVisitTracker";
+import { LOCALE_HEADER, defaultLocale, isLocale } from "@/i18n/config";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -11,9 +13,12 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const requested = (await headers()).get(LOCALE_HEADER) ?? "";
+  const lang = isLocale(requested) ? requested : defaultLocale;
+
   return (
-    <html lang="ro" className={poppins.variable} suppressHydrationWarning>
+    <html lang={lang} className={poppins.variable} suppressHydrationWarning>
       <head>
         {/* Blocking, runs before first paint — applies the stored theme
             before React hydrates, so there's no flash of the wrong theme

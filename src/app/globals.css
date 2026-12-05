@@ -5,10 +5,21 @@
   --color-surface: #ffffff;
   --color-ink: #202836;
   --color-ink-soft: #5b6478;
-  --color-ink-faint: #8891a3;
+  --color-ink-faint: #656d81;
   --color-line: #e7e4d8;
+  --color-sky-low: #fdf5d3;
+  --color-moon-glow: rgb(255 199 0 / 0.3);
+  --color-star: #a87f00;
+  --color-hill-far: #f6ecc4;
+  --color-hill-mid: #efe3b4;
+  --color-hill-near: #e8daa4;
+  --color-hill-house: #5d5330;
 
   --color-brand: #ffc700;
+  /* Text on a yellow fill: navy in both themes, never the theme ink. */
+  --color-on-brand: #202836;
+  /* What you wrote, in a conversation: a pale moonlit yellow, as in the app. */
+  --color-user-bubble: #fff1b0;
   --color-brand-soft: #fde882;
   --color-brand-pale: #fffabf;
   --color-brand-deep: #8a6900;
@@ -27,13 +38,21 @@
     --color-surface: #1b1e28;
     --color-ink: #edeff5;
     --color-ink-soft: #a6aec2;
-    --color-ink-faint: #727b90;
+    --color-ink-faint: #8a93a8;
     --color-line: #2b2f3d;
+    --color-sky-low: #1c2437;
+    --color-moon-glow: rgb(255 199 0 / 0.16);
+    --color-star: #ffffff;
+    --color-hill-far: #222b42;
+    --color-hill-mid: #1a2134;
+    --color-hill-near: #141925;
+    --color-hill-house: #0b0e16;
 
     --color-brand: #ffc700;
     --color-brand-soft: #efce6a;
     --color-brand-pale: #4a4322;
     --color-brand-deep: #ffe38a;
+    --color-user-bubble: #443f29;
 
     --color-tier-simplu-bg: #042c53;
     --color-tier-simplu-text: #b5d4f4;
@@ -49,13 +68,21 @@
   --color-surface: #1b1e28;
   --color-ink: #edeff5;
   --color-ink-soft: #a6aec2;
-  --color-ink-faint: #727b90;
+  --color-ink-faint: #8a93a8;
   --color-line: #2b2f3d;
+  --color-sky-low: #1c2437;
+  --color-moon-glow: rgb(255 199 0 / 0.16);
+  --color-star: #ffffff;
+  --color-hill-far: #222b42;
+  --color-hill-mid: #1a2134;
+  --color-hill-near: #141925;
+  --color-hill-house: #0b0e16;
 
   --color-brand: #ffc700;
   --color-brand-soft: #efce6a;
   --color-brand-pale: #4a4322;
   --color-brand-deep: #ffe38a;
+  --color-user-bubble: #443f29;
 
   --color-tier-simplu-bg: #042c53;
   --color-tier-simplu-text: #b5d4f4;
@@ -73,6 +100,8 @@
   --color-ink-faint: var(--color-ink-faint);
   --color-line: var(--color-line);
   --color-brand: var(--color-brand);
+  --color-on-brand: var(--color-on-brand);
+  --color-user-bubble: var(--color-user-bubble);
   --color-brand-soft: var(--color-brand-soft);
   --color-brand-pale: var(--color-brand-pale);
   --color-brand-deep: var(--color-brand-deep);
@@ -122,4 +151,31 @@ body {
 :root[data-theme="dark"] .chat-shell {
   --chat-bg: #0d0f15;
   --chat-surface: #14171f;
+}
+
+/* Home hero backdrop: each star keeps its own slow rhythm and the moon's
+   glow breathes. Both hold still for people who ask for less motion. */
+@keyframes hero-twinkle {
+  0%, 100% { filter: opacity(1); }
+  50% { filter: opacity(0.3); }
+}
+
+@keyframes hero-breathe {
+  0%, 100% { scale: 0.9; }
+  50% { scale: 1.12; }
+}
+
+.hero-star {
+  animation: hero-twinkle 6s ease-in-out infinite;
+}
+
+.hero-glow {
+  animation: hero-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-star,
+  .hero-glow {
+    animation: none;
+  }
 }

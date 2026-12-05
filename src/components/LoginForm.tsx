@@ -72,7 +72,7 @@ export function LoginForm({ locale }: { locale: Locale }) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-1 w-full rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
+          className="mt-1 w-full rounded-full bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
         >
           {status === "submitting" ? t.signingIn : t.signInButton}
         </button>

@@ -1,9 +1,22 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { HeroHorizon } from "@/components/HeroHorizon";
 import { LogoMark } from "@/components/Logo";
 import { CRISIS_ZONE_HEADER, getCrisisResources, resolveCrisisZoneHeader } from "@/lib/crisis";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
+import { SITE_URL, pageAlternates } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  return { alternates: pageAlternates("/", locale) };
+}
 
 export default async function Home({
   params,
@@ -19,9 +32,48 @@ export default async function Home({
   const crisis = getCrisisResources(crisisZone, locale);
   const crisisLine = crisis.lines[0];
 
+  // Tells search engines who runs the site, so the brand name resolves to
+  // one entity instead of a guess.
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "spocoi",
+        legalName: "SPOKOI SRL",
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.svg`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "spocoi",
+        url: SITE_URL,
+        inLanguage: ["ro", "en"],
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: t.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
-      <section className="mx-auto max-w-4xl px-5 pb-20 pt-20 text-center md:pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <section className="relative overflow-hidden">
+        <HeroHorizon />
+        <div className="relative mx-auto max-w-4xl px-5 pb-[clamp(11rem,24vw,18rem)] pt-20 text-center md:pt-28">
         <div className="mb-8 flex justify-center">
           <LogoMark className="h-14 w-14" />
         </div>
@@ -36,7 +88,7 @@ export default async function Home({
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href={localizedHref("/signup", locale)}
-            className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] sm:w-auto"
+            className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03] sm:w-auto"
           >
             {t.ctaStart}
           </Link>
@@ -48,28 +100,71 @@ export default async function Home({
           </Link>
         </div>
         <p className="mt-6 text-xs text-ink-faint">{t.heroNote}</p>
+        </div>
       </section>
 
       <section id="features" className="border-y border-line bg-surface/60">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <div className="mb-12 text-center">
-            <span className="text-xs font-medium uppercase tracking-wide text-brand-deep">
-              {t.featuresEyebrow}
-            </span>
-            <h2 className="mt-3 text-balance text-[clamp(1.5rem,0.6rem+2.2vw,2.25rem)] font-semibold tracking-tight">
-              {t.featuresTitle}
-            </h2>
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-            {t.topics.map((topic) => (
-              <div key={topic.title} className="bg-paper p-7">
-                <h3 className="text-base font-semibold">{topic.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  {topic.body}
-                </p>
-              </div>
+        <div className="mx-auto max-w-5xl px-5 py-20">
+          <h2 className="mx-auto max-w-2xl text-balance text-center text-[clamp(1.5rem,0.6rem+2.2vw,2.25rem)] font-semibold tracking-tight">
+            {t.featuresTitle}
+          </h2>
+
+          {/* Each idea is shown, not just claimed: a moment in someone's
+              week, what they wrote, and how spocoi answers. */}
+          <div className="mt-14 flex flex-col gap-14 md:gap-20">
+            {t.moments.map((moment, index) => (
+              <article key={moment.title} className="grid items-center gap-7 md:grid-cols-2 md:gap-14">
+                <div className={index % 2 === 1 ? "md:order-2" : undefined}>
+                  <h3 className="text-balance text-xl font-semibold tracking-tight md:text-2xl">
+                    {moment.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-ink-soft">{moment.body}</p>
+                </div>
+                <figure className="rounded-3xl border border-line bg-paper p-5 sm:p-6">
+                  <figcaption className="text-center text-xs text-ink-faint">{moment.when}</figcaption>
+                  <div className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed">
+                    <p className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-user-bubble px-4 py-3">
+                      <span className="sr-only">{t.momentsYou}: </span>
+                      {moment.user}
+                    </p>
+                    <p className="mr-auto max-w-[88%] rounded-2xl rounded-bl-md border border-line bg-surface px-4 py-3">
+                      <span className="sr-only">spocoi: </span>
+                      {moment.reply}
+                    </p>
+                  </div>
+                </figure>
+              </article>
             ))}
           </div>
+          <p className="mt-8 text-center text-xs text-ink-faint">{t.momentsNote}</p>
+
+          <div className="mx-auto mt-14 max-w-2xl border-t border-line pt-10 text-center">
+            <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{t.privacyTitle}</h3>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">{t.privacyBody}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pt-20">
+        <h2 className="text-balance text-[clamp(1.5rem,0.6rem+2.2vw,2.25rem)] font-semibold tracking-tight">
+          {t.faqTitle}
+        </h2>
+        <div className="mt-6 divide-y divide-line border-y border-line">
+          {t.faq.map((item) => (
+            <details key={item.q} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <svg
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-open:rotate-180"
+                >
+                  <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <p className="pb-5 pr-8 text-base leading-relaxed text-ink-soft">{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -100,7 +195,7 @@ export default async function Home({
         <p className="mx-auto mt-3 max-w-md text-ink-soft">{t.closingSub}</p>
         <Link
           href={localizedHref("/signup", locale)}
-          className="mt-8 inline-block rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+          className="mt-8 inline-block rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03]"
         >
           {t.ctaCreate}
         </Link>

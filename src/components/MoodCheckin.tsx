@@ -58,7 +58,7 @@ export function MoodCheckin({
           type="button"
           disabled={status === "submitting"}
           onClick={() => handlePick("better")}
-          className="flex-1 rounded-full bg-brand px-3 py-2 text-xs font-medium text-ink disabled:opacity-60"
+          className="flex-1 rounded-full bg-brand px-3 py-2 text-xs font-medium text-on-brand disabled:opacity-60"
         >
           {betterLabel}
         </button>

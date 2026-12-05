@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SignupForm } from "@/components/SignupForm";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, defaultLocale, type Locale } from "@/i18n/config";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -10,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  return { title: getDictionary(locale).auth.signUpMetaTitle };
+  return { alternates: pageAlternates("/signup", locale), title: getDictionary(locale).auth.signUpMetaTitle, description: getDictionary(locale).auth.signUpMetaDescription };
 }
 
 export default async function SignupPage({

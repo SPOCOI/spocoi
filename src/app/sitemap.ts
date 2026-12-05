@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales, localizedHref } from "@/i18n/config";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://spocoi.com";
 
 // Only public, indexable marketing pages — /chat, /account, /admin are
 // behind auth (or internal), and /pret-test, /dezabonare are already
@@ -23,7 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of locales) {
       entries.push({
         url: `${SITE_URL}${localizedHref(path, locale)}`,
-        lastModified: new Date(),
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((l) => [l, `${SITE_URL}${localizedHref(path, l)}`]),
+          ),
+        },
       });
     }
   }

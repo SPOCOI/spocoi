@@ -110,7 +110,7 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
         <button
           type="submit"
           disabled={isPending}
-          className="mt-4 w-full rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
+          className="mt-4 w-full rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
         >
           {isPending ? "Se procesează..." : "Acordă tier"}
         </button>

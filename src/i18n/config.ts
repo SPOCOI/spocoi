@@ -2,6 +2,10 @@ export const locales = ["ro", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "ro";
 
+/** Request header the proxy sets so the root layout can put the right
+ *  `lang` on <html> in the server-rendered page, not only after hydration. */
+export const LOCALE_HEADER = "x-spocoi-locale";
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }

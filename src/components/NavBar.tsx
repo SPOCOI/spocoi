@@ -47,7 +47,7 @@ export function NavBar({ locale }: { locale: Locale }) {
           </Link>
           <Link
             href={signupHref}
-            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03]"
           >
             {t.start}
           </Link>
@@ -95,7 +95,7 @@ export function NavBar({ locale }: { locale: Locale }) {
           <Link
             href={signupHref}
             onClick={() => setOpen(false)}
-            className="mt-1 rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-ink"
+            className="mt-1 rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-on-brand"
           >
             {t.start}
           </Link>

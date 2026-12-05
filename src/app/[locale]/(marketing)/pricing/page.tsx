@@ -4,12 +4,13 @@ import { PricingTiers } from "@/components/PricingTiers";
 import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = getDictionary(locale).pricing;
-  return { title: t.metaTitle, description: t.metaDescription };
+  return { alternates: pageAlternates("/pricing", locale), title: t.metaTitle, description: t.metaDescription };
 }
 
 export default async function PricingPage({

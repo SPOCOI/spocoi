@@ -4,7 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 import { geolocation } from "@vercel/functions";
 import { REGION_HEADER, resolveRegion } from "@/lib/region";
 import { CRISIS_ZONE_HEADER, resolveCrisisZone } from "@/lib/crisis";
-import { defaultLocale } from "@/i18n/config";
+import { defaultLocale, LOCALE_HEADER } from "@/i18n/config";
 
 export async function proxy(request: NextRequest) {
   const { country } = geolocation(request);
@@ -16,6 +16,9 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const hasLocalePrefix = pathname === "/en" || pathname.startsWith("/en/");
+  // The root layout owns <html> but sits above the [locale] segment, so it
+  // learns the language from here.
+  headers.set(LOCALE_HEADER, hasLocalePrefix ? "en" : defaultLocale);
 
   let rewrittenUrl: URL | null = null;
   if (!hasLocalePrefix) {

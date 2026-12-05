@@ -1,6 +1,6 @@
 import "server-only";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://spocoi.com";
 
 export const CAMPAIGN_SUBJECT = "Un psiholog bun e scump. spocoi ascultă oricând.";
 

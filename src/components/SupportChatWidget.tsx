@@ -514,7 +514,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                     type="button"
                     onClick={sendContactMessage}
                     disabled={contactStatus === "sending"}
-                    className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-ink disabled:opacity-50"
+                    className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand disabled:opacity-50"
                   >
                     {contactStatus === "sending" ? t.contactSending : t.contactSend}
                   </button>
@@ -570,7 +570,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                 key={i}
                 className={`max-w-[85%] rounded-xl px-3 py-2 text-sm ${
                   m.role === "user"
-                    ? "ml-auto bg-brand text-ink"
+                    ? "ml-auto bg-brand text-on-brand"
                     : "bg-paper text-ink"
                 }`}
               >
@@ -603,7 +603,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
             <button
               type="submit"
               disabled={isSending || !input.trim()}
-              className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-ink disabled:opacity-50"
+              className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand disabled:opacity-50"
             >
               {t.send}
             </button>

@@ -4,12 +4,12 @@ import { locales, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SetHtmlLang } from "@/components/SetHtmlLang";
 import { SupportChatWidget } from "@/components/SupportChatWidget";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://spocoi.com";
 
 export async function generateMetadata({
   params,
@@ -30,7 +30,6 @@ export async function generateMetadata({
     openGraph: {
       title: t.metaTitle,
       description: t.metaDescription,
-      url: SITE_URL,
       siteName: "spocoi",
       locale: locale === "en" ? "en_US" : "ro_RO",
       type: "website",

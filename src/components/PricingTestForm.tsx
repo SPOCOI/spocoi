@@ -57,7 +57,7 @@ export function PricingTestForm() {
               onClick={() => setRegion(r)}
               className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 region === r
-                  ? "border-brand bg-brand text-ink"
+                  ? "border-brand bg-brand text-on-brand"
                   : "border-line text-ink-soft hover:border-ink-faint"
               }`}
             >
@@ -135,7 +135,7 @@ export function PricingTestForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-full bg-brand px-5 py-3 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
       >
         {status === "submitting" ? "Se trimite..." : "Trimite răspunsul"}
       </button>

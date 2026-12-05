@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,7 @@ export async function generateMetadata({
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = getDictionary(locale).legal;
-  return { title: `${t.aiDisclaimerTitle} — spocoi`, description: t.aiDisclaimerMetaDescription };
+  return { alternates: pageAlternates("/legal/ai-disclaimer", locale), title: `${t.aiDisclaimerTitle} — spocoi`, description: t.aiDisclaimerMetaDescription };
 }
 
 export default async function AiDisclaimerPage({

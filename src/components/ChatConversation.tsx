@@ -188,7 +188,7 @@ export function ChatConversation({
             type="submit"
             aria-label={draft.trim() ? sendLabel : micLabel}
             disabled={sending}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-ink transition-transform hover:scale-105 disabled:opacity-60 disabled:hover:scale-100"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand transition-transform hover:scale-105 disabled:opacity-60 disabled:hover:scale-100"
           >
             {draft.trim() ? (
               <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">

@@ -2,7 +2,7 @@ import type { Locale } from "./config";
 
 export const dictionaries = {
   ro: {
-    nav: { features: "Ce facem", pricing: "Prețuri", start: "Începe gratuit", login: "Intră în cont", menu: "Deschide meniul" },
+    nav: { features: "Ce facem", pricing: "Prețuri", start: "Începe gratuit", login: "Intră în cont", menu: "Deschide meniul", skip: "Sari la conținut" },
     footer: {
       blurb:
         "Fără costuri mari, fără liste de așteptare, fără să fii repezit — doar o conversație cu un AI empatic, oricând ai nevoie.",
@@ -16,7 +16,7 @@ export const dictionaries = {
     home: {
       metaTitle: "spocoi — vorbește despre ce te apasă, oricând",
       metaDescription:
-        "Un psiholog bun e scump și greu de găsit în Moldova și România. spocoi e un AI de suport emoțional disponibil 24/7, fără liste de așteptare și fără costuri pe care nu ți le permiți.",
+        "spocoi e un AI de suport emoțional în română, disponibil 24/7. Vorbești despre ce te apasă, fără liste de așteptare. Gratuit, 30 de mesaje pe zi.",
       heroTitle1: "Vorbește despre ce te apasă,",
       heroTitle2: "oricând ai nevoie",
       heroSub:
@@ -24,24 +24,55 @@ export const dictionaries = {
       ctaStart: "Începe gratuit",
       ctaPricing: "Vezi prețurile",
       heroNote: "Gratuit, 30 de mesaje pe zi. Nu îți cerem cardul.",
-      featuresEyebrow: "Ce faci pe spocoi",
       featuresTitle: "Nu e un chatbot generic. E gândit pentru momentele grele.",
-      topics: [
+      moments: [
         {
+          when: "Duminică, 23:40",
           title: "Nimeni nu te repede să „treci peste”",
           body: "Poți vorbi despre o zi grea, o relație toxică, anxietate sau doar despre singurătate — fără să ți se spună să te descurci sau să nu te mai gândești la asta.",
+          user: "Nu pot să dorm. Mâine am discuția cu șeful și îmi tot repet în cap ce o să-i spun.",
+          reply: "E greu să adormi cu discuția asta în față. Ce te apasă mai tare: ce ai de spus tu sau cum ar putea reacționa el?",
         },
         {
-          title: "Vorbești sau scrii — cum ai chef azi",
-          body: "Unele zile vrei să vorbești cu voce tare, altele doar să scrii în liniște. Alegi tu, iar conversația continuă exact de unde ai lăsat-o.",
-        },
-        {
+          when: "Marți, 13:15",
           title: "În limba ta, nu tradus stângaci",
           body: "Multe aplicații sunt gândite pentru alte piețe și traduse ulterior. spocoi vorbește românește de la bază, nu ca o adaptare de ultim moment.",
+          user: "Iar m-am certat cu mama la telefon. Am 41 de ani și tot mă simt ca un copil luat la rost.",
+          reply: "Pare obositor să duci asta de atâta vreme. Ce ți-a spus de te-a atins așa?",
         },
         {
-          title: "Ce spui rămâne între noi",
-          body: "Conversațiile sunt criptate, iar datele stau pe servere din Uniunea Europeană — nu pleacă în afara ei.",
+          when: "Sâmbătă, 8:30",
+          title: "Vorbești sau scrii — cum ai chef azi",
+          body: "Unele zile vrei să vorbești cu voce tare, altele doar să scrii în liniște. Alegi tu, iar conversația continuă exact de unde ai lăsat-o.",
+          user: "Nu s-a întâmplat nimic anume. Doar că e prea liniște în casă de când au plecat copiii.",
+          reply: "Nu trebuie să se fi întâmplat ceva ca să conteze. Ce îți lipsește cel mai mult din zilele în care casa era plină?",
+        },
+      ],
+      momentsYou: "Tu",
+      momentsNote: "Conversațiile de mai sus sunt exemple scrise de noi, nu discuții reale ale utilizatorilor.",
+      privacyTitle: "Ce spui rămâne între noi",
+      privacyBody: "Conversațiile sunt criptate, iar datele stau pe servere din Uniunea Europeană — nu pleacă în afara ei.",
+      faqTitle: "Întrebări pe care le primim des",
+      faq: [
+        {
+          q: "Este spocoi gratuit?",
+          a: "Da. Planul gratuit îți dă 30 de mesaje pe zi și nu îți cerem cardul. Planurile plătite ridică limita zilnică; le găsești pe pagina de prețuri.",
+        },
+        {
+          q: "Înlocuiește spocoi un psiholog?",
+          a: "Nu. spocoi e un AI de suport emoțional: te ascultă și te ajută să-ți pui gândurile în ordine. Nu pune diagnostice, nu prescrie tratamente și nu e un serviciu de urgență.",
+        },
+        {
+          q: "Cine îmi vede conversațiile?",
+          a: "Conversațiile sunt criptate și stau pe servere din Uniunea Europeană. Mesajele se șterg automat după 30 de zile, iar contul ți-l poți șterge oricând.",
+        },
+        {
+          q: "În ce limbi pot vorbi cu spocoi?",
+          a: "În română și în engleză. Alegi limba din cont și o poți schimba oricând.",
+        },
+        {
+          q: "Ce fac dacă sunt într-o criză?",
+          a: "Sună la 112 sau la o linie de sprijin. spocoi îți arată numerele potrivite pentru țara ta, dar nu poate chema ajutor în locul tău.",
         },
       ],
       disclaimerStrong: "Important:",
@@ -164,7 +195,9 @@ export const dictionaries = {
     },
     auth: {
       signInMetaTitle: "Autentificare — spocoi",
+      signInMetaDescription: "Intră în contul tău spocoi și continuă conversația de unde ai lăsat-o.",
       signUpMetaTitle: "Creează cont — spocoi",
+      signUpMetaDescription: "Creează un cont spocoi în mai puțin de un minut. Gratuit, 30 de mesaje pe zi, fără card.",
       signInTitle: "Bine ai revenit",
       signUpTitle: "Creează-ți contul",
       emailLabel: "Email",
@@ -193,7 +226,7 @@ export const dictionaries = {
     },
   },
   en: {
-    nav: { features: "What we do", pricing: "Pricing", start: "Start free", login: "Sign in", menu: "Open menu" },
+    nav: { features: "What we do", pricing: "Pricing", start: "Start free", login: "Sign in", menu: "Open menu", skip: "Skip to content" },
     footer: {
       blurb: "No high fees, no waiting lists, no being rushed — just a conversation with an empathetic AI, whenever you need it.",
       social: "Social",
@@ -206,7 +239,7 @@ export const dictionaries = {
     home: {
       metaTitle: "spocoi — talk about what's weighing on you, anytime",
       metaDescription:
-        "A good therapist is expensive and hard to find in Moldova and Romania. spocoi is an emotional-support AI available 24/7, with no waiting lists and no costs you can't afford.",
+        "spocoi is an emotional-support AI available 24/7 in Romanian and English. Talk about what's weighing on you, with no waiting list. Free, 30 messages a day.",
       heroTitle1: "Talk about what's weighing on you,",
       heroTitle2: "whenever you need to",
       heroSub:
@@ -214,24 +247,55 @@ export const dictionaries = {
       ctaStart: "Start free",
       ctaPricing: "See pricing",
       heroNote: "Free, 30 messages a day. No card needed.",
-      featuresEyebrow: "What you do on spocoi",
       featuresTitle: "Not a generic chatbot. Built for the hard moments.",
-      topics: [
+      moments: [
         {
+          when: "Sunday, 11:40 pm",
           title: "No one rushes you to “get over it”",
           body: "You can talk about a rough day, a toxic relationship, anxiety, or just loneliness — without being told to push through or stop thinking about it.",
+          user: "I can't sleep. I have the talk with my boss tomorrow and I keep rehearsing what I'll say.",
+          reply: "It's hard to fall asleep with that conversation ahead of you. What weighs on you more: what you have to say, or how he might react?",
         },
         {
-          title: "Talk or type — whatever fits today",
-          body: "Some days you want to talk out loud, others you'd rather write in silence. You choose, and the conversation picks up right where you left it.",
-        },
-        {
+          when: "Tuesday, 1:15 pm",
           title: "In your language, not awkwardly translated",
           body: "Many apps are built for other markets and translated afterward. spocoi speaks Romanian from the ground up — this English version is a direct, careful translation, not a last-minute add-on.",
+          user: "I argued with my mother on the phone again. I'm 41 and I still feel like a child being told off.",
+          reply: "That sounds tiring to have carried for so long. What did she say that got to you like this?",
         },
         {
-          title: "What you say stays between us",
-          body: "Conversations are encrypted, and data lives on servers inside the European Union — it never leaves.",
+          when: "Saturday, 8:30 am",
+          title: "Talk or type — whatever fits today",
+          body: "Some days you want to talk out loud, others you'd rather write in silence. You choose, and the conversation picks up right where you left it.",
+          user: "Nothing in particular happened. The house is just too quiet since the kids moved out.",
+          reply: "Nothing has to have happened for it to matter. What do you miss most from the days when the house was full?",
+        },
+      ],
+      momentsYou: "You",
+      momentsNote: "The conversations above are examples we wrote, not real users' conversations.",
+      privacyTitle: "What you say stays between us",
+      privacyBody: "Conversations are encrypted, and data lives on servers inside the European Union — it never leaves.",
+      faqTitle: "Questions we hear often",
+      faq: [
+        {
+          q: "Is spocoi free?",
+          a: "Yes. The free plan gives you 30 messages a day, and we don't ask for a card. Paid plans raise the daily limit; you'll find them on the pricing page.",
+        },
+        {
+          q: "Does spocoi replace a therapist?",
+          a: "No. spocoi is an emotional-support AI: it listens and helps you put your thoughts in order. It doesn't diagnose, doesn't prescribe treatment, and isn't an emergency service.",
+        },
+        {
+          q: "Who can see my conversations?",
+          a: "Conversations are encrypted and stored on servers inside the European Union. Messages are deleted automatically after 30 days, and you can delete your account at any time.",
+        },
+        {
+          q: "Which languages can I use with spocoi?",
+          a: "Romanian and English. You choose the language in your account and can change it at any time.",
+        },
+        {
+          q: "What should I do if I'm in a crisis?",
+          a: "Call 112 or a support line. spocoi shows you the right numbers for your country, but it can't call for help on your behalf.",
         },
       ],
       disclaimerStrong: "Important:",
@@ -354,7 +418,9 @@ export const dictionaries = {
     },
     auth: {
       signInMetaTitle: "Sign in — spocoi",
+      signInMetaDescription: "Sign in to your spocoi account and pick the conversation up where you left it.",
       signUpMetaTitle: "Create account — spocoi",
+      signUpMetaDescription: "Create a spocoi account in under a minute. Free, 30 messages a day, no card needed.",
       signInTitle: "Welcome back",
       signUpTitle: "Create your account",
       emailLabel: "Email",

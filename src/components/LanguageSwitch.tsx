@@ -18,7 +18,7 @@ export function LanguageSwitch({ locale, className = "" }: { locale: Locale; cla
           href={localizedHref(basePath, l)}
           aria-current={l === locale ? "true" : undefined}
           className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
-            l === locale ? "bg-brand text-ink" : "text-ink-soft hover:text-ink"
+            l === locale ? "bg-brand text-on-brand" : "text-ink-soft hover:text-ink"
           }`}
         >
           {labels[l]}

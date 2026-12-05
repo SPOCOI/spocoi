@@ -68,7 +68,7 @@ export function PricingTiers({ region, locale }: { region: Region; locale: Local
                     redirectingLabel={t.redirecting}
                     errorLabel={t.checkoutError}
                     className={`w-full rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100 ${
-                      isPopular ? "bg-brand text-ink" : "border border-line text-ink hover:bg-paper"
+                      isPopular ? "bg-brand text-on-brand" : "border border-line text-ink hover:bg-paper"
                     }`}
                   />
                 )}
