@@ -9,6 +9,7 @@ import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { resolveRegion, type Region } from "@/lib/region";
+import { GEO_COUNTRY_HEADER, resolveCrisisZone } from "@/lib/crisis";
 import { isLocale, defaultLocale, type Locale } from "@/i18n/config";
 
 // Same message-history window sent to the model as the web app
@@ -62,6 +63,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     .single();
   const tier = profile?.tier ?? "free";
   const region = (profile?.region as Region | null) ?? resolveRegion(undefined);
+  // Who to call depends on where the person is now, not where they signed up.
+  const crisisZone = resolveCrisisZone(request.headers.get(GEO_COUNTRY_HEADER), region);
 
   let memoryEntries: { category: string; content: string }[] = [];
   if (profile?.personalization_enabled) {
@@ -95,7 +98,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
   let replyText: string;
   if (containsCrisisSignal(trimmed)) {
-    replyText = buildCrisisReply(region, locale);
+    replyText = buildCrisisReply(crisisZone, locale);
   } else {
     const { data: recent } = await supabase
       .from("messages")

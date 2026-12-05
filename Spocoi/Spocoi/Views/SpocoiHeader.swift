@@ -14,8 +14,7 @@ struct SpocoiHeader: View {
                 .foregroundStyle(Color.spocoiInk)
             Spacer()
         }
-        .padding(.horizontal)
-        .padding(.top, 8)
+        .padding(.top, 12)
         .padding(.bottom, 4)
     }
 }

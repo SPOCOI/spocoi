@@ -7,7 +7,9 @@ import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
 import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
+import { headers } from "next/headers";
 import { resolveRegion, type Region } from "@/lib/region";
+import { GEO_COUNTRY_HEADER, resolveCrisisZone, type CrisisZone } from "@/lib/crisis";
 import type { Locale } from "@/i18n/config";
 
 export type ChatMessage = {
@@ -121,6 +123,9 @@ export async function sendMessage(
     .single();
   const tier = profile?.tier ?? "free";
   const region = (profile?.region as Region | null) ?? resolveRegion(undefined);
+  // Who to call depends on where the person is now, not where they signed
+  // up; the profile's region is only the fallback when there's no geo signal.
+  const crisisZone = resolveCrisisZone((await headers()).get(GEO_COUNTRY_HEADER), region);
 
   let memoryEntries: { category: string; content: string }[] = [];
   if (profile?.personalization_enabled) {
@@ -159,7 +164,7 @@ export async function sendMessage(
     return { status: "error" };
   }
 
-  const replyText = await getReplyText(conversationId, trimmed, region, locale, tier, memoryEntries);
+  const replyText = await getReplyText(conversationId, trimmed, crisisZone, locale, tier, memoryEntries);
 
   const { data: assistantMessage, error: replyError } = await supabase
     .from("messages")
@@ -190,13 +195,13 @@ export async function sendMessage(
 async function getReplyText(
   conversationId: string,
   latestUserText: string,
-  region: Region,
+  crisisZone: CrisisZone,
   locale: Locale,
   tier: string,
   memoryEntries: { category: string; content: string }[],
 ): Promise<string> {
   if (containsCrisisSignal(latestUserText)) {
-    return buildCrisisReply(region, locale);
+    return buildCrisisReply(crisisZone, locale);
   }
 
   const history = await listRecentMessages(conversationId, AI_CONTEXT_MESSAGE_LIMIT);

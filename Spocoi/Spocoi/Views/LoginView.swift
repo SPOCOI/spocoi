@@ -8,104 +8,118 @@ struct LoginView: View {
     @State private var showSignup = false
     @State private var showEmailCode = false
     @State private var currentNonce = ""
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Spacer()
+            ScrollView {
+                VStack(spacing: 14) {
+                    NightScene(phase: 2)
+                        .frame(height: 250)
+                        .overlay(alignment: .topLeading) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 8) {
+                                    Image("BrandMark")
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 21, height: 24)
+                                    Text("spocoi")
+                                        .font(.poppins(.bold, size: 22))
+                                        .foregroundStyle(.white)
+                                }
+                                Text("Un loc liniștit\nîn care să vorbești.")
+                                    .font(.poppins(.light, size: 22))
+                                    .lineSpacing(2)
+                                    .foregroundStyle(.white.opacity(0.92))
+                            }
+                            .padding(24)
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+                        .accessibilityElement(children: .combine)
+                        .padding(.top, 12)
+                        .padding(.bottom, 14)
 
-                VStack(spacing: 4) {
-                    Image("BrandMark")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 35, height: 40)
-                    Text("spocoi")
-                        .font(.poppins(.bold, size: 22))
-                        .foregroundStyle(Color.spocoiInk)
-                }
-                .padding(.bottom, 16)
-
-                VStack(spacing: 12) {
                     TextField("Email", text: $email)
                         .textContentType(.emailAddress)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                        .padding()
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                        .spocoiField()
 
                     SecureField("Parolă", text: $password)
                         .textContentType(.password)
-                        .padding()
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
-                }
+                        .spocoiField()
 
-                if let error = authStore.errorMessage {
-                    Text(error)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .multilineTextAlignment(.center)
-                }
-
-                Button {
-                    Task { await authStore.signIn(email: email, password: password) }
-                } label: {
-                    if authStore.isLoading {
-                        ProgressView().tint(Color.spocoiInk)
-                    } else {
-                        Text("Intră în cont").fontWeight(.semibold)
+                    if let error = authStore.errorMessage {
+                        Text(error)
+                            .font(.poppins(size: 13))
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
                     }
-                }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.spocoiBrand, in: RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(Color.spocoiInk)
-                .disabled(email.isEmpty || password.isEmpty || authStore.isLoading)
 
-                SignInWithAppleButton(.signIn) { request in
-                    currentNonce = AppleSignInHelper.randomNonce()
-                    request.requestedScopes = [.email]
-                    request.nonce = AppleSignInHelper.sha256(currentNonce)
-                } onCompletion: { result in
-                    guard case .success(let authorization) = result,
-                          let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
-                          let tokenData = credential.identityToken,
-                          let identityToken = String(data: tokenData, encoding: .utf8)
-                    else { return }
-                    Task { await authStore.signInWithApple(identityToken: identityToken, nonce: currentNonce) }
-                }
-                .signInWithAppleButtonStyle(.black)
-                .frame(height: 50)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-
-                Button {
-                    Task { await authStore.signInWithGoogle() }
-                } label: {
-                    HStack {
-                        Image(systemName: "globe")
-                        Text("Continuă cu Google").fontWeight(.medium)
+                    Button {
+                        Task { await authStore.signIn(email: email, password: password) }
+                    } label: {
+                        if authStore.isLoading {
+                            ProgressView().tint(Color.spocoiOnBrand)
+                        } else {
+                            Text("Intră în cont")
+                        }
                     }
-                    .frame(maxWidth: .infinity)
-                }
-                .frame(height: 50)
-                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(Color.spocoiInk)
-                .disabled(authStore.isLoading)
+                    .buttonStyle(.spocoiPrimary)
+                    .disabled(email.isEmpty || password.isEmpty || authStore.isLoading)
+                    .padding(.top, 4)
 
-                Button("Intră cu cod pe email, fără parolă") {
-                    showEmailCode = true
-                }
-                .font(.footnote)
+                    HStack(spacing: 12) {
+                        Rectangle().fill(Color.spocoiHairline).frame(height: 1)
+                        Text("sau")
+                            .font(.poppins(size: 13))
+                            .foregroundStyle(Color.spocoiMuted)
+                        Rectangle().fill(Color.spocoiHairline).frame(height: 1)
+                    }
+                    .padding(.vertical, 6)
 
-                Button("Nu ai cont? Creează unul") {
-                    showSignup = true
-                }
-                .font(.footnote)
+                    SignInWithAppleButton(.signIn) { request in
+                        currentNonce = AppleSignInHelper.randomNonce()
+                        request.requestedScopes = [.email]
+                        request.nonce = AppleSignInHelper.sha256(currentNonce)
+                    } onCompletion: { result in
+                        guard case .success(let authorization) = result,
+                              let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+                              let tokenData = credential.identityToken,
+                              let identityToken = String(data: tokenData, encoding: .utf8)
+                        else { return }
+                        Task { await authStore.signInWithApple(identityToken: identityToken, nonce: currentNonce) }
+                    }
+                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                    // The system button only reads its style when created.
+                    .id(colorScheme)
+                    .frame(height: 54)
+                    .clipShape(Capsule())
 
-                Spacer()
-                Spacer()
+                    Button("Continuă cu Google") {
+                        Task { await authStore.signInWithGoogle() }
+                    }
+                    .buttonStyle(.spocoiQuiet)
+                    .disabled(authStore.isLoading)
+
+                    VStack(spacing: 16) {
+                        Button("Intră cu un cod primit pe email") {
+                            showEmailCode = true
+                        }
+                        Button("Nu ai cont? Creează unul") {
+                            showSignup = true
+                        }
+                    }
+                    .font(.poppins(.medium, size: 14))
+                    .foregroundStyle(Color.spocoiInk)
+                    .padding(.top, 18)
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 32)
             }
-            .padding(24)
+            .scrollDismissesKeyboard(.interactively)
+            .spocoiCanvas()
             .navigationDestination(isPresented: $showSignup) {
                 SignupView()
             }

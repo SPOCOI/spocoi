@@ -9,11 +9,31 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var legalScreen: LegalDocument?
 
-    private static let tierByProduct: [String: (tier: String, name: String, messages: Int)] = [
-        "com.spocoi.app.simplu.monthly": ("simplu", "Simplu", 150),
-        "com.spocoi.app.plus.monthly": ("plus", "Plus", 400),
-        "com.spocoi.app.avansat.monthly": ("avansat", "Avansat", 1000),
+    @State private var selectedId: String?
+
+    /// `moon` is the phase drawn beside each plan: the moon fills as the
+    /// plans grow.
+    private static let tierByProduct: [String: (tier: String, name: String, messages: Int, moon: Int)] = [
+        "com.spocoi.app.simplu.monthly": ("simplu", "Simplu", 150, 0),
+        "com.spocoi.app.plus.monthly": ("plus", "Plus", 400, 3),
+        "com.spocoi.app.avansat.monthly": ("avansat", "Avansat", 1000, 6),
     ]
+
+    private var currentAppleTier: String? {
+        guard let status = subscriptionStore.status, status.isActive, status.source == "apple" else { return nil }
+        return status.tier
+    }
+
+    private var selectedProduct: Product? {
+        let products = subscriptionStore.products
+        if let selectedId, let match = products.first(where: { $0.id == selectedId }) { return match }
+        return products.first { Self.tierByProduct[$0.id]?.tier == "plus" } ?? products.first
+    }
+
+    private var selectedIsCurrent: Bool {
+        guard let selectedProduct, let currentAppleTier else { return false }
+        return Self.tierByProduct[selectedProduct.id]?.tier == currentAppleTier
+    }
 
     private var hasWebSubscription: Bool {
         guard let status = subscriptionStore.status else { return false }
@@ -24,24 +44,28 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Alege un plan")
-                            .font(.poppins(.semibold, size: 26))
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Mai mult spațiu să vorbești")
+                            .font(.poppins(.light, size: 30))
                             .foregroundStyle(Color.spocoiInk)
-                        Text("Gratuit ai 30 de mesaje pe zi. Planurile plătite îți dau mai mult spațiu să vorbești.")
+                        Text("Gratuit ai 30 de mesaje pe zi. Un plan plătit îți ridică limita.")
                             .font(.poppins(size: 14))
-                            .foregroundStyle(.secondary)
+                            .lineSpacing(3)
+                            .foregroundStyle(Color.spocoiMuted)
                     }
+                    .padding(.bottom, 4)
 
                     if hasWebSubscription {
                         notice("Ai deja un abonament activ, gestionat pe spocoi.com.")
                     } else if subscriptionStore.isLoadingProducts {
-                        ProgressView().frame(maxWidth: .infinity).padding(.vertical, 40)
+                        ProgressView().tint(Color.spocoiMuted).frame(maxWidth: .infinity).padding(.vertical, 40)
                     } else if subscriptionStore.products.isEmpty {
                         notice("Planurile nu sunt disponibile momentan. Încearcă mai târziu.")
                     } else {
-                        ForEach(subscriptionStore.products, id: \.id) { product in
-                            planCard(product)
+                        VStack(spacing: 12) {
+                            ForEach(subscriptionStore.products, id: \.id) { product in
+                                planCard(product)
+                            }
                         }
                     }
 
@@ -53,24 +77,43 @@ struct PaywallView: View {
 
                     disclosure
 
-                    Button("Restaurează achizițiile") {
-                        Task { await subscriptionStore.restore() }
-                    }
-                    .font(.poppins(.medium, size: 14))
-                    .foregroundStyle(Color.spocoiInk)
-                    .frame(maxWidth: .infinity)
-
-                    HStack(spacing: 16) {
+                    HStack(spacing: 20) {
+                        Button("Restaurează achizițiile") {
+                            Task { await subscriptionStore.restore() }
+                        }
                         Button("Termeni") { legalScreen = .terms }
                         Button("Confidențialitate") { legalScreen = .privacy }
                     }
-                    .font(.poppins(size: 13))
-                    .foregroundStyle(.secondary)
+                    .font(.poppins(.medium, size: 13))
+                    .foregroundStyle(Color.spocoiMuted)
                     .frame(maxWidth: .infinity)
                 }
-                .padding()
+                .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
+            .spocoiCanvas()
+            .safeAreaInset(edge: .bottom) {
+                if !hasWebSubscription, let selectedProduct {
+                    Button {
+                        Task { await subscriptionStore.purchase(selectedProduct) }
+                    } label: {
+                        if subscriptionStore.isPurchasing {
+                            ProgressView().tint(Color.spocoiOnBrand)
+                        } else if selectedIsCurrent {
+                            Text("Acesta e planul tău")
+                        } else {
+                            Text("Alege \(Self.tierByProduct[selectedProduct.id]?.name ?? selectedProduct.displayName), \(selectedProduct.displayPrice) pe lună")
+                        }
+                    }
+                    .buttonStyle(.spocoiPrimary)
+                    .disabled(selectedIsCurrent || subscriptionStore.isPurchasing)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 8)
+                    .background(Color.spocoiCanvas)
+                }
+            }
+            .sensoryFeedback(.selection, trigger: selectedProduct?.id)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Închide") { dismiss() }
@@ -88,39 +131,44 @@ struct PaywallView: View {
 
     private func planCard(_ product: Product) -> some View {
         let info = Self.tierByProduct[product.id]
-        let isCurrent = subscriptionStore.status?.isActive == true
-            && subscriptionStore.status?.source == "apple"
-            && subscriptionStore.status?.tier == info?.tier
+        let isSelected = selectedProduct?.id == product.id
+        let isCurrent = info?.tier != nil && info?.tier == currentAppleTier
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(info?.name ?? product.displayName)
-                    .font(.poppins(.semibold, size: 18))
-                    .foregroundStyle(Color.spocoiInk)
+        return Button {
+            withAnimation(.spring(duration: 0.35)) { selectedId = product.id }
+        } label: {
+            HStack(spacing: 16) {
+                MoonPhaseView(phase: info?.moon ?? 0, size: 40)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(info?.name ?? product.displayName)
+                        .font(.poppins(.semibold, size: 17))
+                        .foregroundStyle(Color.spocoiInk)
+                    if let messages = info?.messages {
+                        Text(isCurrent ? "Planul tău acum" : "\(messages) de mesaje pe zi")
+                            .font(.poppins(size: 13))
+                            .foregroundStyle(Color.spocoiMuted)
+                    }
+                }
                 Spacer()
-                Text("\(product.displayPrice) / lună")
-                    .font(.poppins(.medium, size: 15))
-                    .foregroundStyle(Color.spocoiInk)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(product.displayPrice)
+                        .font(.poppins(.semibold, size: 16))
+                        .foregroundStyle(Color.spocoiInk)
+                    Text("pe lună")
+                        .font(.poppins(size: 12))
+                        .foregroundStyle(Color.spocoiMuted)
+                }
             }
-            if let messages = info?.messages {
-                Text("\(messages) de mesaje pe zi")
-                    .font(.poppins(size: 14))
-                    .foregroundStyle(.secondary)
-            }
-            Button {
-                Task { await subscriptionStore.purchase(product) }
-            } label: {
-                Text(isCurrent ? "Planul tău" : "Alege \(info?.name ?? "")")
-                    .font(.poppins(.semibold, size: 15))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-            }
-            .background(isCurrent ? Color.spocoiBrandSecondary : Color.spocoiBrand, in: RoundedRectangle(cornerRadius: 12))
-            .foregroundStyle(Color.spocoiInk)
-            .disabled(isCurrent || subscriptionStore.isPurchasing)
+            .padding(18)
+            .background(Color.spocoiSurface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(isSelected ? Color.spocoiBrand : Color.spocoiHairline, lineWidth: isSelected ? 2 : 1)
+            )
         }
-        .padding(16)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .buttonStyle(.spocoiPress)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func notice(_ text: String) -> some View {
@@ -128,15 +176,16 @@ struct PaywallView: View {
             .font(.poppins(size: 14))
             .foregroundStyle(Color.spocoiInk)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .padding(18)
+            .spocoiSurface()
     }
 
     /// Required by App Review for auto-renewable subscriptions.
     private var disclosure: some View {
         Text("Abonamentul se reînnoiește automat în fiecare lună, la prețul afișat, până îl anulezi. Plata se face prin contul tău Apple. Îl poți anula oricând din Setări → numele tău → Abonamente, cu cel puțin 24 de ore înainte de reînnoire.")
             .font(.poppins(size: 12))
-            .foregroundStyle(.secondary)
+            .lineSpacing(3)
+            .foregroundStyle(Color.spocoiMuted)
     }
 }
 

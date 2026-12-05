@@ -9,7 +9,6 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://spocoi.com";
 const PUBLIC_PATHS = [
   "/",
   "/pricing",
-  "/waitlist",
   "/legal/privacy",
   "/legal/terms",
   "/legal/ai-disclaimer",

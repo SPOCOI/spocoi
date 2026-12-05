@@ -18,6 +18,14 @@ enum APIError: Error, LocalizedError {
 
 private struct EmptyBody: Encodable {}
 
+/// The language the app's own screens are written in. Sent with every
+/// request so server-written text (crisis lines, chat replies) matches the
+/// screen it lands on, whatever language the phone is set to. Becomes
+/// dynamic the day the app ships a second language.
+enum AppLanguage {
+    static let code = "ro"
+}
+
 /// Talks to src/app/api/ios/** — see that folder for the exact route
 /// contracts. No cookie session (native app), so every authenticated call
 /// carries `Authorization: Bearer <supabase-access-token>` instead.
@@ -62,6 +70,7 @@ final class APIClient {
         var request = URLRequest(url: url)
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue(AppLanguage.code, forHTTPHeaderField: "Accept-Language")
         if let token {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }

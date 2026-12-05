@@ -53,7 +53,7 @@ export default async function PricingPage({
       <section className="mx-auto max-w-3xl px-5 pb-24">
         <div className="rounded-2xl border border-line bg-surface p-7 text-sm leading-relaxed text-ink-soft">
           <strong className="text-ink">{t.noteStrong}</strong> {t.noteBody}{" "}
-          <Link href={localizedHref("/waitlist", locale)} className="underline hover:text-ink">
+          <Link href={localizedHref("/signup", locale)} className="underline hover:text-ink">
             {t.noteLink}
           </Link>{" "}
           {t.noteAfterLink}
@@ -61,8 +61,8 @@ export default async function PricingPage({
 
         <div className="mt-4 rounded-2xl border border-line bg-surface p-7 text-sm leading-relaxed text-ink-soft">
           <strong className="text-ink">{t.geoStrong}</strong> {t.geoBody}{" "}
-          <a href="mailto:support@spocoi.co" className="underline hover:text-ink">
-            support@spocoi.co
+          <a href="mailto:contact@spocoi.com" className="underline hover:text-ink">
+            contact@spocoi.com
           </a>{" "}
           {t.geoAfterEmail}{" "}
           <Link href={localizedHref("/legal/privacy", locale)} className="underline hover:text-ink">

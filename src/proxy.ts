@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { geolocation } from "@vercel/functions";
 import { REGION_HEADER, resolveRegion } from "@/lib/region";
+import { CRISIS_ZONE_HEADER, resolveCrisisZone } from "@/lib/crisis";
 import { defaultLocale } from "@/i18n/config";
 
 export async function proxy(request: NextRequest) {
@@ -11,6 +12,7 @@ export async function proxy(request: NextRequest) {
 
   const headers = new Headers(request.headers);
   headers.set(REGION_HEADER, region);
+  headers.set(CRISIS_ZONE_HEADER, resolveCrisisZone(country, region));
 
   const { pathname } = request.nextUrl;
   const hasLocalePrefix = pathname === "/en" || pathname.startsWith("/en/");

@@ -11,8 +11,8 @@ struct EmailCodeLoginView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Login cu cod pe email")
-                .font(.title2.bold())
+            Text("Intră cu un cod")
+                .font(.poppins(.light, size: 30))
                 .foregroundStyle(Color.spocoiInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -21,25 +21,23 @@ struct EmailCodeLoginView: View {
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .padding()
-                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                .spocoiField()
                 .disabled(codeSent)
 
             if codeSent {
                 TextField("Codul din email", text: $code)
                     .textContentType(.oneTimeCode)
                     .keyboardType(.numberPad)
-                    .padding()
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    .spocoiField()
 
                 Text("Am trimis un cod pe \(email). Verifică și emailurile nedorite.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(.poppins(size: 13))
+                    .foregroundStyle(Color.spocoiMuted)
             }
 
             if let error = authStore.errorMessage {
                 Text(error)
-                    .font(.footnote)
+                    .font(.poppins(size: 13))
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
             }
@@ -54,16 +52,12 @@ struct EmailCodeLoginView: View {
                 }
             } label: {
                 if authStore.isLoading {
-                    ProgressView().tint(Color.spocoiInk)
+                    ProgressView().tint(Color.spocoiOnBrand)
                 } else {
                     Text(codeSent ? "Confirmă codul" : "Trimite codul")
-                        .fontWeight(.semibold)
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(Color.spocoiBrand, in: RoundedRectangle(cornerRadius: 12))
-            .foregroundStyle(Color.spocoiInk)
+            .buttonStyle(.spocoiPrimary)
             .disabled(
                 authStore.isLoading || email.isEmpty || (codeSent && code.isEmpty)
             )
@@ -71,6 +65,7 @@ struct EmailCodeLoginView: View {
             Spacer()
         }
         .padding(24)
+        .spocoiCanvas()
         .onChange(of: authStore.isAuthenticated) { _, isAuthenticated in
             if isAuthenticated { dismiss() }
         }

@@ -1,8 +1,8 @@
+import { CRISIS_ZONE_HEADER, resolveCrisisZoneHeader } from "@/lib/crisis";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 
@@ -27,11 +27,11 @@ export default async function TermsPage({
   const t = getDictionary(locale).legal;
 
   const headersList = await headers();
-  const region = (headersList.get(REGION_HEADER) as Region | null) ?? resolveRegion(undefined);
+  const crisisZone = resolveCrisisZoneHeader(headersList.get(CRISIS_ZONE_HEADER));
 
   return (
     <LegalPage
-      region={region}
+      crisisZone={crisisZone}
       locale={locale}
       title={t.termsTitle}
       updated={locale === "en" ? "September 27, 2026" : "27 septembrie 2026"}
@@ -40,7 +40,7 @@ export default async function TermsPage({
         <>
           <p>
             These terms govern the use of the spocoi service, operated by{" "}
-            <strong>Delgra SRL</strong>, a company registered in the
+            <strong>SPOKOI SRL</strong>, a company registered in the
             Republic of Moldova, part of the SPOCOI group alongside{" "}
             <strong>SPOCOI OÜ</strong> (Estonia, holding company, in the
             process of registration). By creating an account or using the
@@ -60,7 +60,7 @@ export default async function TermsPage({
             You are responsible for keeping your login credentials
             confidential and for any activity carried out from your
             account. Notify us immediately at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a> if you
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a> if you
             suspect unauthorized access to your account.
           </p>
           <p>
@@ -138,7 +138,7 @@ export default async function TermsPage({
           <h2>Intellectual property</h2>
           <p>
             The spocoi platform, its technology, design, and associated
-            trademarks belong to Delgra SRL / the SPOCOI group. You retain
+            trademarks belong to SPOKOI SRL / the SPOCOI group. You retain
             the rights to the content you submit in conversations.
           </p>
           <p>
@@ -173,14 +173,14 @@ export default async function TermsPage({
           <h2>Contact</h2>
           <p>
             Questions about these terms? Write to us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>.
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>.
           </p>
         </>
       ) : (
         <>
           <p>
             Acești termeni guvernează utilizarea serviciului spocoi, operat de{" "}
-            <strong>Delgra SRL</strong>, societate înregistrată în Republica
+            <strong>SPOKOI SRL</strong>, societate înregistrată în Republica
             Moldova, parte din grupul SPOCOI alături de{" "}
             <strong>SPOCOI OÜ</strong> (Estonia, societate holding, în curs de
             înregistrare). Prin crearea unui cont sau utilizarea serviciului, ești
@@ -200,7 +200,7 @@ export default async function TermsPage({
             Ești responsabil pentru păstrarea confidențialității datelor de
             autentificare și pentru orice activitate desfășurată din contul tău.
             Anunță-ne imediat la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a> dacă
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a> dacă
             suspectezi acces neautorizat la contul tău.
           </p>
           <p>
@@ -281,7 +281,7 @@ export default async function TermsPage({
           <h2>Proprietate intelectuală</h2>
           <p>
             Platforma spocoi, tehnologia, designul și mărcile asociate aparțin
-            Delgra SRL / grupului SPOCOI. Tu păstrezi drepturile asupra
+            SPOKOI SRL / grupului SPOCOI. Tu păstrezi drepturile asupra
             conținutului pe care îl trimiți în conversații.
           </p>
           <p>
@@ -316,7 +316,7 @@ export default async function TermsPage({
           <h2>Contact</h2>
           <p>
             Întrebări despre acești termeni? Scrie-ne la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>.
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>.
           </p>
         </>
       )}

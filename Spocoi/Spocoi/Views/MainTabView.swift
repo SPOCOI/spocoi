@@ -21,7 +21,7 @@ struct MainTabView: View {
                 .tabItem { Label("Cont", systemImage: "person.fill") }
                 .tag(2)
         }
-        .tint(Color.spocoiBrand)
+        .tint(Color.spocoiTint)
     }
 }
 

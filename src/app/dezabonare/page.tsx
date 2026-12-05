@@ -38,7 +38,7 @@ export default async function UnsubscribePage({
             <h1 className="text-2xl font-semibold tracking-tight text-ink">Link invalid.</h1>
             <p className="mt-1.5 text-sm text-ink-soft">
               Acest link de dezabonare nu (mai) e valabil. Dacă tot primești email-uri nedorite,
-              scrie-ne la support@spocoi.com.
+              scrie-ne la contact@spocoi.com.
             </p>
           </>
         )}
@@ -48,7 +48,7 @@ export default async function UnsubscribePage({
             <h1 className="text-2xl font-semibold tracking-tight text-ink">A apărut o eroare.</h1>
             <p className="mt-1.5 text-sm text-ink-soft">
               Nu am putut procesa cererea acum. Încearcă din nou în câteva minute sau scrie-ne la
-              support@spocoi.com.
+              contact@spocoi.com.
             </p>
           </>
         )}

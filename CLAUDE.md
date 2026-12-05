@@ -12,11 +12,15 @@ Fondator & CEO: Daniel Graur. Lead developer/CTO: Nicolae.
 
 ## Entitate legală — folosește ASTA, nu alta
 
-Structură **planificată**: **SPOCOI OÜ** (Estonia, holding) + **Delgra SRL** (Moldova, operator). Site-ul vechi (pierdut) avea pagini legale care spuneau greșit "Spocoi Inc., a Delaware C Corporation" — **nu folosi asta niciodată**.
+Operator actual: **SPOKOI SRL** (Moldova) — firmă **înregistrată și activă**, IDNO 1026023029962, înregistrată 29 aprilie 2026, administrator și fondator unic Daniel Graur (verificat în registru, 5 decembrie 2026). În textele publice se scrie „SPOKOI SRL" (cu K — e numele din registru, diferit de brandul „spocoi").
 
-**Corectat 5 decembrie 2026 (Daniel): niciuna dintre firme nu e încă înregistrată** — nici Delgra SRL, nici OÜ-ul. Consecințe:
-- Contul Apple Developer se face pe **persoană fizică (Daniel Graur, Individual)**, cu conversie la Organization când există o firmă cu D-U-N-S. Publicarea publică în App Store așteaptă firma (ghidul Apple 5.1.1(ix) cere entitate legală pentru aplicații cu date sensibile / domenii reglementate).
-- Footer-ul, Termenii și Politica de confidențialitate încă numesc Delgra SRL operator — **de corectat**, decizie juridică a lui Daniel; nu modifica textul juridic fără confirmarea lui.
+Planificat, **încă neînregistrat**: **SPOCOI OÜ** (Estonia, holding). Când se deschide, operatorul din textele legale și din footer se schimbă pe OÜ.
+
+**Nu folosi niciodată**: „Delgra SRL" (nume vechi din plan, firma nu există — a apărut greșit în site până la 5 decembrie 2026) și „Spocoi Inc., a Delaware C Corporation" (din site-ul vechi, pierdut).
+
+Consecințe:
+- Apple Developer: Daniel începuse înscrierea ca Individual când credeam că nu există firmă. Cu SPOKOI SRL existentă, contul poate fi **Organization** (cere număr D-U-N-S pentru SRL) — asta deblochează și publicarea publică în App Store (ghidul Apple 5.1.1(ix) cere entitate legală pentru aplicații cu date sensibile). De decis cu Daniel.
+- Textul juridic rămâne draft, pending legal review; nu-l modifica fără confirmarea lui Daniel.
 
 ## Reguli de conținut / ce NU includem fără confirmare explicită
 

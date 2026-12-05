@@ -23,18 +23,50 @@ struct MoonPhaseView: View {
         return start + (1 - start) * progress
     }
 
+    // Lunar seas, in unit coordinates of the disc (x, y, width, height, opacity).
+    private static let seas: [(CGFloat, CGFloat, CGFloat, CGFloat, Double)] = [
+        (0.16, 0.20, 0.26, 0.20, 0.16), (0.10, 0.48, 0.18, 0.24, 0.12),
+        (0.36, 0.56, 0.24, 0.17, 0.11), (0.46, 0.22, 0.17, 0.14, 0.09),
+        (0.30, 0.78, 0.16, 0.10, 0.10), (0.62, 0.44, 0.20, 0.22, 0.10),
+    ]
+
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color.spocoiBrand)
+                .fill(
+                    RadialGradient(
+                        colors: [Color.spocoiMoonLight, Color.spocoiBrand, Color.spocoiMoonDeep],
+                        center: UnitPoint(x: 0.32, y: 0.32),
+                        startRadius: 0,
+                        endRadius: size * 0.78
+                    )
+                )
+            Canvas { context, canvasSize in
+                for sea in Self.seas {
+                    let rect = CGRect(
+                        x: sea.0 * canvasSize.width,
+                        y: sea.1 * canvasSize.height,
+                        width: sea.2 * canvasSize.width,
+                        height: sea.3 * canvasSize.height
+                    )
+                    context.fill(Path(ellipseIn: rect), with: .color(Color.spocoiMoonSea.opacity(sea.4)))
+                }
+            }
+            .blur(radius: size * 0.035)
             MoonShadowShape(illuminatedFraction: illuminatedFraction)
-                .fill(Color.spocoiInk)
+                .fill(Color.spocoiMoonShade)
                 // Mirrored so the lit crescent sits on the left at low
                 // phases, matching the brand mark's own orientation.
-                .scaleEffect(x: -1, y: 1)
+                // Slightly oversized so the soft edge falls outside the disc
+                // at the limb and only the terminator stays blurred.
+                .scaleEffect(x: -1.05, y: 1.05)
+                // A real terminator is soft, not a cut line.
+                .blur(radius: size * 0.014)
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
+        // The terminator sweeps across the disc when the phase changes.
+        .animation(.spring(duration: 1.4, bounce: 0.12), value: phase)
     }
 }
 
@@ -65,6 +97,11 @@ struct BrandCrescent: View {
 /// full circle at a new moon.
 struct MoonShadowShape: Shape {
     var illuminatedFraction: CGFloat
+
+    var animatableData: CGFloat {
+        get { illuminatedFraction }
+        set { illuminatedFraction = newValue }
+    }
 
     func path(in rect: CGRect) -> Path {
         let r = min(rect.width, rect.height) / 2

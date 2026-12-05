@@ -1,8 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
-import { getCrisisResources } from "@/lib/crisis";
-import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
+import { CRISIS_ZONE_HEADER, getCrisisResources, resolveCrisisZoneHeader } from "@/lib/crisis";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 
@@ -16,8 +15,8 @@ export default async function Home({
   const t = getDictionary(locale).home;
 
   const headersList = await headers();
-  const region = (headersList.get(REGION_HEADER) as Region | null) ?? resolveRegion(undefined);
-  const crisis = getCrisisResources(region, locale);
+  const crisisZone = resolveCrisisZoneHeader(headersList.get(CRISIS_ZONE_HEADER));
+  const crisis = getCrisisResources(crisisZone, locale);
   const crisisLine = crisis.lines[0];
 
   return (
@@ -36,10 +35,10 @@ export default async function Home({
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href={localizedHref("/waitlist", locale)}
+            href={localizedHref("/signup", locale)}
             className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] sm:w-auto"
           >
-            {t.ctaWaitlist}
+            {t.ctaStart}
           </Link>
           <Link
             href={localizedHref("/pricing", locale)}
@@ -48,7 +47,7 @@ export default async function Home({
             {t.ctaPricing}
           </Link>
         </div>
-        <p className="mt-6 text-xs text-ink-faint">{t.preLaunch}</p>
+        <p className="mt-6 text-xs text-ink-faint">{t.heroNote}</p>
       </section>
 
       <section id="features" className="border-y border-line bg-surface/60">
@@ -81,7 +80,9 @@ export default async function Home({
           {crisisLine ? (
             <>
               {" "}
-              {t.disclaimerOr} {crisisLine.label.toLowerCase()} ({crisisLine.number})
+              {t.disclaimerOr} {/^[A-ZĂÂÎȘȚ][a-zăâîșț]/.test(crisisLine.label)
+                ? crisisLine.label.charAt(0).toLowerCase() + crisisLine.label.slice(1)
+                : crisisLine.label} ({crisisLine.number})
             </>
           ) : null}
           {t.disclaimerElse}{" "}
@@ -94,28 +95,14 @@ export default async function Home({
 
       <section className="mx-auto max-w-4xl px-5 pb-24 text-center">
         <h2 className="text-balance text-[clamp(1.5rem,0.9rem+2.5vw,2.25rem)] font-semibold tracking-tight">
-          {t.waitlistTitle}
+          {t.closingTitle}
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-ink-soft">{t.waitlistSub}</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {t.waitlistTiers.map((tier, i) => (
-            <div
-              key={tier.name}
-              className="rounded-2xl border border-line bg-surface p-6"
-            >
-              <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand-pale text-sm font-semibold text-brand-deep">
-                {i + 1}
-              </div>
-              <div className="font-semibold">{tier.name}</div>
-              <div className="mt-1 text-xs text-ink-faint">{tier.range}</div>
-            </div>
-          ))}
-        </div>
+        <p className="mx-auto mt-3 max-w-md text-ink-soft">{t.closingSub}</p>
         <Link
-          href={localizedHref("/waitlist", locale)}
-          className="mt-10 inline-block rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+          href={localizedHref("/signup", locale)}
+          className="mt-8 inline-block rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
         >
-          {t.ctaReserve}
+          {t.ctaCreate}
         </Link>
       </section>
     </>

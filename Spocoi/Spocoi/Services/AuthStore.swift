@@ -182,6 +182,25 @@ final class AuthStore {
         KeychainStore.remove(refreshTokenKey)
     }
 
+    enum DeleteAccountResult {
+        case deleted, subscriptionBlocked, failed
+    }
+
+    /// Permanently deletes the account on the server, then drops the
+    /// local session. Nothing is removed locally unless the server agrees.
+    func deleteAccount() async -> DeleteAccountResult {
+        do {
+            let response: DeleteAccountResponse = try await authorizedPost("account/delete", body: EmptyEncodable())
+            guard response.status == "ok" else {
+                return response.reason == "subscription" ? .subscriptionBlocked : .failed
+            }
+            signOut()
+            return .deleted
+        } catch {
+            return .failed
+        }
+    }
+
     /// True if a fresh access token was obtained. False (and signed out)
     /// means the refresh token is also no longer valid — the user has to
     /// log in again.
@@ -202,8 +221,12 @@ final class AuthStore {
             KeychainStore.set(access, for: accessTokenKey)
             KeychainStore.set(refresh, for: refreshTokenKey)
             return true
-        } catch {
+        } catch APIError.unauthorized {
             signOut()
+            return false
+        } catch {
+            // Offline or a server hiccup says nothing about the session —
+            // keep the tokens so the next attempt can still succeed.
             return false
         }
     }

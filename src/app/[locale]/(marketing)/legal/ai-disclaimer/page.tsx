@@ -1,8 +1,8 @@
+import { CRISIS_ZONE_HEADER, resolveCrisisZoneHeader } from "@/lib/crisis";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 
@@ -27,11 +27,11 @@ export default async function AiDisclaimerPage({
   const t = getDictionary(locale).legal;
 
   const headersList = await headers();
-  const region = (headersList.get(REGION_HEADER) as Region | null) ?? resolveRegion(undefined);
+  const crisisZone = resolveCrisisZoneHeader(headersList.get(CRISIS_ZONE_HEADER));
 
   return (
     <LegalPage
-      region={region}
+      crisisZone={crisisZone}
       locale={locale}
       title={t.aiDisclaimerTitle}
       updated={locale === "en" ? "September 12, 2026" : "12 septembrie 2026"}
@@ -44,7 +44,7 @@ export default async function AiDisclaimerPage({
             intelligence, available by voice or text. Conversations are
             held with an AI model, not with a real person and not with a
             licensed specialist. spocoi is operated by{" "}
-            <strong>Delgra SRL</strong> (Moldova), part of the SPOCOI group
+            <strong>SPOKOI SRL</strong> (Moldova), part of the SPOCOI group
             alongside <strong>SPOCOI OÜ</strong> (Estonia, holding company,
             in the process of registration).
           </p>
@@ -118,7 +118,7 @@ export default async function AiDisclaimerPage({
           <p>
             If you receive a response that seems dangerous, wrong, or
             inappropriate, please write to us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>. Every
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>. Every
             report helps us improve the service.
           </p>
         </>
@@ -129,7 +129,7 @@ export default async function AiDisclaimerPage({
             spocoi este un serviciu de suport emoțional bazat pe inteligență
             artificială, disponibil prin voce sau text. Conversațiile sunt purtate
             cu un model AI, nu cu o persoană reală și nu cu un specialist licențiat.
-            spocoi este operat de <strong>Delgra SRL</strong> (Moldova), parte din
+            spocoi este operat de <strong>SPOKOI SRL</strong> (Moldova), parte din
             grupul SPOCOI alături de <strong>SPOCOI OÜ</strong> (Estonia, societate
             holding, în curs de înregistrare).
           </p>
@@ -213,7 +213,7 @@ export default async function AiDisclaimerPage({
           <p>
             Dacă primești un răspuns care ți se pare periculos, greșit sau
             nepotrivit, te rugăm să ne scrii la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>. Fiecare
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>. Fiecare
             raportare ne ajută să îmbunătățim serviciul.
           </p>
         </>

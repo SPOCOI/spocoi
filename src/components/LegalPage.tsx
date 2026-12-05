@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { getCrisisResources } from "@/lib/crisis";
-import type { Region } from "@/lib/region";
+import { getCrisisResources, type CrisisZone } from "@/lib/crisis";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 
@@ -19,13 +18,13 @@ const containerClass = "mx-auto max-w-[65ch] px-5";
 export function LegalPage({
   title,
   updated,
-  region,
+  crisisZone,
   locale,
   children,
 }: {
   title: string;
   updated: string;
-  region: Region;
+  crisisZone: CrisisZone;
   locale: Locale;
   children: ReactNode;
 }) {
@@ -50,7 +49,7 @@ export function LegalPage({
       </div>
 
       <div className={`${containerClass} mt-5`}>
-        <CrisisNotice region={region} locale={locale} />
+        <CrisisNotice crisisZone={crisisZone} locale={locale} />
       </div>
 
       <div
@@ -77,9 +76,9 @@ function DraftNotice({ locale }: { locale: Locale }) {
   );
 }
 
-function CrisisNotice({ region, locale }: { region: Region; locale: Locale }) {
+function CrisisNotice({ crisisZone, locale }: { crisisZone: CrisisZone; locale: Locale }) {
   const t = getDictionary(locale).legal;
-  const resources = getCrisisResources(region, locale);
+  const resources = getCrisisResources(crisisZone, locale);
 
   return (
     <div className="rounded-2xl border-2 border-ink/70 bg-surface p-6 text-sm leading-relaxed text-ink-soft">

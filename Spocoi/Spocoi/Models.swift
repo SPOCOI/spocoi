@@ -119,3 +119,39 @@ struct SubscriptionStatus: Codable, Equatable {
 struct AppleTransactionBody: Encodable {
     let signedTransaction: String
 }
+
+struct CrisisLine: Codable, Equatable, Identifiable {
+    let label: String
+    let number: String
+
+    var id: String { number }
+}
+
+struct CrisisResources: Codable, Equatable {
+    let emergency: String
+    let lines: [CrisisLine]
+    /// Shown where there is no verified support line, or the emergency
+    /// number may differ (outside Europe).
+    let note: String?
+}
+
+/// GET /api/ios/account — everything the Account tab shows.
+struct AccountOverview: Codable, Equatable {
+    let email: String?
+    let memberSince: String?
+    let moonPhase: Int
+    let tier: String
+    let source: String?
+    let status: String?
+    let expiresAt: String?
+    let messagesToday: Int
+    let dailyCap: Int
+    let crisis: CrisisResources
+
+    var hasActiveSubscription: Bool { status != nil && status != "canceled" }
+}
+
+struct DeleteAccountResponse: Codable {
+    let status: String
+    let reason: String?
+}

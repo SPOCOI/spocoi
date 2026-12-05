@@ -19,6 +19,17 @@ const DAILY_MESSAGE_CAP: Record<Tier, number> = {
   avansat: 1000,
 };
 
+export function dailyMessageCap(tier: string): number {
+  return DAILY_MESSAGE_CAP[tier as Tier] ?? DAILY_MESSAGE_CAP.free;
+}
+
+/** Start of the day the daily cap counts from (UTC midnight). */
+export function dailyWindowStart(): string {
+  const start = new Date();
+  start.setUTCHours(0, 0, 0, 0);
+  return start.toISOString();
+}
+
 /** Pure abuse prevention — applies to every tier, not a cost/business lever. */
 const BURST_WINDOW_SECONDS = 60;
 const BURST_MAX_MESSAGES = 10;
@@ -44,16 +55,14 @@ export async function checkRateLimit(
     return { limited: true, reason: "burst" };
   }
 
-  const todayStart = new Date();
-  todayStart.setUTCHours(0, 0, 0, 0);
   const { count: dailyCount } = await supabase
     .from("messages")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .eq("role", "user")
-    .gte("created_at", todayStart.toISOString());
+    .gte("created_at", dailyWindowStart());
 
-  const cap = DAILY_MESSAGE_CAP[tier as Tier] ?? DAILY_MESSAGE_CAP.free;
+  const cap = dailyMessageCap(tier);
   if ((dailyCount ?? 0) >= cap) {
     return { limited: true, reason: "daily" };
   }

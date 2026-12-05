@@ -10,10 +10,10 @@ const COPY = {
   ro: {
     bubbleLabel: "Deschide chat suport",
     title: "Suport spocoi",
-    subtitle: "Întreabă despre preț, waitlist sau produs",
+    subtitle: "Întreabă despre preț, cont sau produs",
     placeholder: "Scrie un mesaj...",
     send: "Trimite",
-    greeting: "Salut! Sunt aici să răspund la întrebări despre spocoi — preț, waitlist, ce facem. Alege o categorie sau scrie direct întrebarea ta.",
+    greeting: "Salut! Sunt aici să răspund la întrebări despre spocoi — preț, cont, ce facem. Alege o categorie sau scrie direct întrebarea ta.",
     error: "A apărut o eroare. Încearcă din nou sau scrie-ne la hello@spocoi.com.",
     capExceeded: "Chat-ul e temporar indisponibil — scrie-ne direct la hello@spocoi.com.",
     back: "înapoi",
@@ -32,10 +32,10 @@ const COPY = {
   en: {
     bubbleLabel: "Open support chat",
     title: "spocoi support",
-    subtitle: "Ask about pricing, waitlist or the product",
+    subtitle: "Ask about pricing, your account or the product",
     placeholder: "Type a message...",
     send: "Send",
-    greeting: "Hi! I'm here to answer questions about spocoi — pricing, waitlist, what we're building. Pick a category or just type your question.",
+    greeting: "Hi! I'm here to answer questions about spocoi — pricing, accounts, what we do. Pick a category or just type your question.",
     error: "Something went wrong. Try again or email hello@spocoi.com.",
     capExceeded: "Chat is temporarily unavailable — email us directly at hello@spocoi.com.",
     back: "back",
@@ -67,7 +67,7 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Ce este spocoi?",
           answer:
-            "spocoi e o platformă AI de suport emoțional (voce/text) pentru Moldova, România și diaspora UE — o alternativă accesibilă, disponibilă 24/7, la terapia tradițională. Nu e încă lansată; momentan poți doar să te înscrii pe waitlist.",
+            "spocoi e o platformă AI de suport emoțional (voce/text) pentru Moldova, România și diaspora UE — o alternativă accesibilă, disponibilă 24/7, la terapia tradițională. Conversațiile în scris sunt disponibile acum; sesiunile de voce sunt încă în lucru.",
         },
         {
           question: "spocoi înlocuiește un psiholog licențiat?",
@@ -82,17 +82,17 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Cum funcționează o sesiune voce?",
           answer:
-            "E o conversație vocală live cu AI-ul, de 5 minute, disponibilă pe tier-urile plătite (SIMPLU/PLUS/AVANSAT).",
+            "Va fi o conversație vocală live cu AI-ul, de 5 minute, pe planurile plătite. E încă în lucru și nu e disponibilă acum.",
         },
         {
           question: "Este disponibil acum?",
           answer:
-            "Nu încă — momentan poți doar să te înscrii pe waitlist. Vei fi anunțat când produsul e gata.",
+            "Da. Îți creezi un cont gratuit pe spocoi.com și poți începe imediat o conversație în scris, cu 30 de mesaje pe zi.",
         },
       ],
     },
     {
-      category: "Preț & waitlist",
+      category: "Preț & cont",
       items: [
         {
           question: "Cât costă?",
@@ -105,14 +105,14 @@ const QUICK_REPLY_CATEGORIES = {
             "SIMPLU: 1 sesiune de 5min. PLUS: 5 sesiuni de 5min. AVANSAT: 20 sesiuni de 5min. FREE nu include sesiuni voce.",
         },
         {
-          question: "Cum funcționează waitlist-ul?",
+          question: "Ce s-a întâmplat cu waitlist-ul?",
           answer:
-            "Are 3 niveluri: Fondator (primii 100 înscriși), Pioneer (101–500), Early Adopter (501–1000). După poziția 1000, înscrierile rămân deschise, doar fără etichetă de tier.",
+            "S-a închis odată cu deschiderea înscrierilor. Dacă erai pe waitlist, îți poți crea cont direct, cu aceeași adresă de email.",
         },
         {
-          question: "Când se lansează spocoi?",
+          question: "Cum încep?",
           answer:
-            "Nu avem încă o dată fixă de lansare — cel mai sigur mod să afli primul e să te înscrii pe waitlist.",
+            "Apeși „Începe gratuit”, îți creezi contul și scrii primul mesaj. Nu îți cerem cardul pentru planul gratuit.",
         },
       ],
     },
@@ -147,12 +147,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Cine este în spatele spocoi?",
           answer:
-            "Operatorul curent e Delgra SRL (Moldova); în paralel înregistrăm SPOCOI OÜ (Estonia) ca holding.",
+            "Operatorul curent e SPOKOI SRL (Moldova); în paralel înregistrăm SPOCOI OÜ (Estonia) ca holding.",
         },
         {
           question: "Este spocoi o companie înregistrată legal?",
           answer:
-            "Da, prin Delgra SRL în Moldova. Structura completă (inclusiv holding-ul din Estonia) e încă în curs de finalizare.",
+            "Da, prin SPOKOI SRL în Moldova. Structura completă (inclusiv holding-ul din Estonia) e încă în curs de finalizare.",
         },
         {
           question: "Ce vârstă minimă am nevoie?",
@@ -192,7 +192,7 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "What is spocoi?",
           answer:
-            "spocoi is an AI emotional-support platform (voice/text) for Moldova, Romania and the EU diaspora — an accessible, 24/7 alternative to traditional therapy. Not yet launched; currently waitlist only.",
+            "spocoi is an AI emotional-support platform (voice/text) for Moldova, Romania and the EU diaspora — an accessible, 24/7 alternative to traditional therapy. Written conversations are available now; voice sessions are still being built.",
         },
         {
           question: "Does spocoi replace a licensed psychologist?",
@@ -207,17 +207,17 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "How does a voice session work?",
           answer:
-            "It's a live 5-minute voice conversation with the AI, available on paid tiers (SIMPLU/PLUS/AVANSAT).",
+            "It will be a live 5-minute voice conversation with the AI, on paid plans. It is still being built and isn't available yet.",
         },
         {
           question: "Is it available now?",
           answer:
-            "Not yet — currently you can only join the waitlist. You'll be notified when it's ready.",
+            "Yes. Create a free account on spocoi.com and start a written conversation right away, with 30 messages a day.",
         },
       ],
     },
     {
-      category: "Pricing & waitlist",
+      category: "Pricing & account",
       items: [
         {
           question: "How much does it cost?",
@@ -230,14 +230,14 @@ const QUICK_REPLY_CATEGORIES = {
             "SIMPLU: 1×5min session. PLUS: 5×5min. AVANSAT: 20×5min. FREE doesn't include voice sessions.",
         },
         {
-          question: "How does the waitlist work?",
+          question: "What happened to the waitlist?",
           answer:
-            "3 tiers: Founder (first 100 signups), Pioneer (101–500), Early Adopter (501–1000). After position 1000, signups stay open with no tier label.",
+            "It closed when signups opened. If you were on it, you can create an account directly with the same email address.",
         },
         {
-          question: "When does spocoi launch?",
+          question: "How do I start?",
           answer:
-            "We don't have a fixed launch date yet — join the waitlist to be the first to know.",
+            "Tap “Start free”, create your account and write your first message. The free plan needs no card.",
         },
       ],
     },
@@ -272,12 +272,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Who's behind spocoi?",
           answer:
-            "The current operator is Delgra SRL (Moldova); we're also registering SPOCOI OÜ (Estonia) as a holding company.",
+            "The current operator is SPOKOI SRL (Moldova); we're also registering SPOCOI OÜ (Estonia) as a holding company.",
         },
         {
           question: "Is spocoi a legally registered company?",
           answer:
-            "Yes, through Delgra SRL in Moldova. The full structure (including the Estonian holding) is still being finalized.",
+            "Yes, through SPOKOI SRL in Moldova. The full structure (including the Estonian holding) is still being finalized.",
         },
         {
           question: "What's the minimum age to use spocoi?",

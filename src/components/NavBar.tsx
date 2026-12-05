@@ -16,7 +16,8 @@ export function NavBar({ locale }: { locale: Locale }) {
     { href: localizedHref("/#features", locale), label: t.features },
     { href: localizedHref("/pricing", locale), label: t.pricing },
   ];
-  const waitlistHref = localizedHref("/waitlist", locale);
+  const signupHref = localizedHref("/signup", locale);
+  const loginHref = localizedHref("/login", locale);
   const homeHref = localizedHref("/", locale);
 
   return (
@@ -41,11 +42,14 @@ export function NavBar({ locale }: { locale: Locale }) {
         <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitch locale={locale} />
           <ThemeToggle />
+          <Link href={loginHref} className="text-sm text-ink-soft transition-colors hover:text-ink">
+            {t.login}
+          </Link>
           <Link
-            href={waitlistHref}
+            href={signupHref}
             className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
           >
-            {t.waitlist}
+            {t.start}
           </Link>
         </div>
 
@@ -82,11 +86,18 @@ export function NavBar({ locale }: { locale: Locale }) {
             <ThemeToggle />
           </div>
           <Link
-            href={waitlistHref}
+            href={loginHref}
+            onClick={() => setOpen(false)}
+            className="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-surface hover:text-ink"
+          >
+            {t.login}
+          </Link>
+          <Link
+            href={signupHref}
             onClick={() => setOpen(false)}
             className="mt-1 rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-ink"
           >
-            {t.waitlist}
+            {t.start}
           </Link>
         </nav>
       )}

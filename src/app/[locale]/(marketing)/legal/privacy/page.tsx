@@ -1,8 +1,8 @@
+import { CRISIS_ZONE_HEADER, resolveCrisisZoneHeader } from "@/lib/crisis";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
-import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 
@@ -27,11 +27,11 @@ export default async function PrivacyPage({
   const t = getDictionary(locale).legal;
 
   const headersList = await headers();
-  const region = (headersList.get(REGION_HEADER) as Region | null) ?? resolveRegion(undefined);
+  const crisisZone = resolveCrisisZoneHeader(headersList.get(CRISIS_ZONE_HEADER));
 
   return (
     <LegalPage
-      region={region}
+      crisisZone={crisisZone}
       locale={locale}
       title={t.privacyTitle}
       updated={locale === "en" ? "September 12, 2026" : "12 septembrie 2026"}
@@ -39,7 +39,7 @@ export default async function PrivacyPage({
       {locale === "en" ? (
         <>
           <p>
-            This policy describes how <strong>Delgra SRL</strong> (Moldova),
+            This policy describes how <strong>SPOKOI SRL</strong> (Moldova),
             spocoi&apos;s current operator and part of the SPOCOI group alongside{" "}
             <strong>SPOCOI OÜ</strong> (Estonia, holding company, in the process
             of registration), collects, uses, and protects your data.
@@ -109,7 +109,7 @@ export default async function PrivacyPage({
             Automatic detection can occasionally be wrong (for example, if
             you use a VPN or are roaming). If the price shown doesn&apos;t
             match your country, write to us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a> and
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a> and
             we&apos;ll sort it out manually.
           </p>
 
@@ -200,7 +200,7 @@ export default async function PrivacyPage({
           <p>
             You can request deletion of your data earlier at any time by
             contacting us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>, or by
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>, or by
             deleting your account directly from account settings. Some data
             (for example, billing-related data) may be kept for longer when
             required by law.
@@ -225,7 +225,7 @@ export default async function PrivacyPage({
           </ul>
           <p>
             To exercise any of these rights, write to us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>. We
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>. We
             will respond within <strong>30 days</strong>.
           </p>
 
@@ -250,13 +250,13 @@ export default async function PrivacyPage({
           <h2>Contact</h2>
           <p>
             For any question about privacy, write to us at{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>.
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>.
           </p>
         </>
       ) : (
         <>
           <p>
-            Această politică descrie cum <strong>Delgra SRL</strong> (Moldova),
+            Această politică descrie cum <strong>SPOKOI SRL</strong> (Moldova),
             operatorul curent al spocoi și parte din grupul SPOCOI alături de{" "}
             <strong>SPOCOI OÜ</strong> (Estonia, societate holding, în curs de
             înregistrare), colectează, folosește și protejează datele tale.
@@ -326,7 +326,7 @@ export default async function PrivacyPage({
             Detecția automată se poate înșela ocazional (de exemplu, dacă
             folosești un VPN sau ești în roaming). Dacă prețul afișat nu
             corespunde țării tale, scrie-ne la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a> și
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a> și
             clarificăm situația manual.
           </p>
 
@@ -417,7 +417,7 @@ export default async function PrivacyPage({
           <p>
             Poți solicita oricând ștergerea datelor tale mai devreme,
             contactându-ne la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>, sau
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>, sau
             ștergându-ți direct contul din setări. Unele date (de exemplu,
             cele legate de facturare) pot fi păstrate o perioadă mai lungă,
             atunci când legea o cere.
@@ -442,7 +442,7 @@ export default async function PrivacyPage({
           </ul>
           <p>
             Pentru a-ți exercita oricare dintre aceste drepturi, scrie-ne la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>. Vom
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>. Vom
             răspunde în <strong>30 de zile</strong>.
           </p>
 
@@ -467,7 +467,7 @@ export default async function PrivacyPage({
           <h2>Contact</h2>
           <p>
             Pentru orice întrebare despre confidențialitate, scrie-ne la{" "}
-            <a href="mailto:support@spocoi.co">support@spocoi.co</a>.
+            <a href="mailto:contact@spocoi.com">contact@spocoi.com</a>.
           </p>
         </>
       )}

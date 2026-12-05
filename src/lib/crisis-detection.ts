@@ -1,6 +1,5 @@
 import "server-only";
-import { getCrisisResources } from "@/lib/crisis";
-import type { Region } from "@/lib/region";
+import { getCrisisResources, type CrisisZone } from "@/lib/crisis";
 import type { Locale } from "@/i18n/config";
 
 /**
@@ -131,8 +130,8 @@ export function containsCrisisSignal(text: string): boolean {
   );
 }
 
-export function buildCrisisReply(region: Region, locale: Locale): string {
-  const resources = getCrisisResources(region, locale);
+export function buildCrisisReply(zone: CrisisZone, locale: Locale): string {
+  const resources = getCrisisResources(zone, locale);
   const lines = resources.lines.map((l) => `${l.label}: ${l.number}`).join("\n");
 
   if (locale === "en") {

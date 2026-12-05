@@ -24,7 +24,7 @@ struct SignupView: View {
         ScrollView {
             VStack(spacing: 16) {
                 Text("Creează cont")
-                    .font(.title2.bold())
+                    .font(.poppins(.light, size: 30))
                     .foregroundStyle(Color.spocoiInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -33,30 +33,27 @@ struct SignupView: View {
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .padding()
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    .spocoiField()
 
                 SecureField("Parolă (minim 8 caractere)", text: $password)
                     .textContentType(.newPassword)
-                    .padding()
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    .spocoiField()
 
                 SecureField("Confirmă parola", text: $confirmPassword)
                     .textContentType(.newPassword)
-                    .padding()
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    .spocoiField()
 
                 if !confirmPassword.isEmpty && !passwordsMatch {
                     Text("Parolele nu coincid.")
-                        .font(.footnote)
+                        .font(.poppins(size: 13))
                         .foregroundStyle(.red)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Data nașterii")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .font(.poppins(size: 13))
+                        .foregroundStyle(Color.spocoiMuted)
                     DatePicker(
                         "Data nașterii",
                         selection: $birthDate,
@@ -70,31 +67,32 @@ struct SignupView: View {
 
                     if birthDateSelected && !isOldEnough {
                         Text("Trebuie să ai cel puțin \(Self.minimumAge) ani pentru a folosi spocoi.")
-                            .font(.footnote)
+                            .font(.poppins(size: 13))
                             .foregroundStyle(.red)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                .spocoiField()
 
                 // Required — explicit Art. 9(2)(a) consent for
                 // health-adjacent data. See CONSENT_POLICY_VERSION in
                 // src/app/api/ios/auth/signup/route.ts.
                 Toggle(isOn: $specialCategoryConsent) {
                     Text("Sunt de acord ca spocoi să proceseze date despre starea mea emoțională, conform Politicii de Confidențialitate.")
-                        .font(.footnote)
+                        .font(.poppins(size: 13))
+                        .foregroundStyle(Color.spocoiInk)
                 }
+                .tint(Color.spocoiBrand)
 
                 Button("Vezi Termenii și Politica de Confidențialitate") {
                     legalScreen = .terms
                 }
-                .font(.footnote)
+                .font(.poppins(size: 13))
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 if let error = authStore.errorMessage {
                     Text(error)
-                        .font(.footnote)
+                        .font(.poppins(size: 13))
                         .foregroundStyle(.red)
                 }
 
@@ -109,15 +107,12 @@ struct SignupView: View {
                     }
                 } label: {
                     if authStore.isLoading {
-                        ProgressView().tint(Color.spocoiInk)
+                        ProgressView().tint(Color.spocoiOnBrand)
                     } else {
-                        Text("Creează cont").fontWeight(.semibold)
+                        Text("Creează cont")
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.spocoiBrand, in: RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(Color.spocoiInk)
+                .buttonStyle(.spocoiPrimary)
                 .disabled(
                     email.isEmpty || password.count < 8 || !passwordsMatch
                         || !birthDateSelected || !isOldEnough || !specialCategoryConsent
@@ -126,6 +121,8 @@ struct SignupView: View {
             }
             .padding(24)
         }
+        .scrollDismissesKeyboard(.interactively)
+        .spocoiCanvas()
         .onChange(of: authStore.isAuthenticated) { _, isAuthenticated in
             if isAuthenticated { dismiss() }
         }

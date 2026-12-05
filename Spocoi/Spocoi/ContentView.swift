@@ -12,13 +12,25 @@ struct ContentView: View {
     var body: some View {
         Group {
             if !didBootstrap {
-                ProgressView()
+                Image("BrandMark")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 49, height: 56)
+                    .shadow(color: Color.spocoiBrand.opacity(0.45), radius: 20)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .spocoiCanvas()
+                    .transition(.opacity)
             } else if authStore.isAuthenticated {
                 MainTabView()
+                    .transition(.opacity)
             } else {
                 LoginView()
+                    .transition(.opacity)
             }
         }
+        .animation(.easeInOut(duration: 0.45), value: didBootstrap)
+        .animation(.easeInOut(duration: 0.45), value: authStore.isAuthenticated)
+        .tint(Color.spocoiTint)
         .task {
             await authStore.bootstrap()
             didBootstrap = true
