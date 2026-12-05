@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { submitPricingTest } from "@/app/actions/pricing-test";
 import type { Region } from "@/lib/region";
+import { priceTable } from "@/lib/pricing";
 
-const CURRENT_PRICE: Record<Region, number> = { MD: 14.99, RO: 19.99, UE: 29.99 };
+const CURRENT_PRICE: Record<Region, number> = priceTable.avansat;
 const CURRENCY_HINT: Record<Region, string> = { MD: "$", RO: "$", UE: "$" };
 
 export function PricingTestForm() {
@@ -73,8 +74,8 @@ export function PricingTestForm() {
           {CURRENCY_HINT[region]}
           {CURRENT_PRICE[region].toFixed(2)}/lună
         </span>
-        . Răspunde la întrebările de mai jos gândindu-te la acest tier: 15 sesiuni de voce × 5
-        min pe lună, plus conversații text nelimitate.
+        . Răspunde la întrebările de mai jos gândindu-te la acest plan: până la 1.000 de mesaje
+        pe zi și 75 de minute de voce pe lună (vocea e încă în lucru).
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

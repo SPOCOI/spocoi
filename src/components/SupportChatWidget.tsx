@@ -80,9 +80,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Terapia tradițională poate fi scumpă și greu accesibilă (liste de așteptare, program fix). spocoi e disponibil 24/7, la un preț mult mai mic, ca prim pas sau completare.",
         },
         {
-          question: "Cum funcționează o sesiune voce?",
+          question: "Cum va funcționa vocea?",
           answer:
-            "Va fi o conversație vocală live cu AI-ul, de 5 minute, pe planurile plătite. E încă în lucru și nu e disponibilă acum.",
+            "Vei putea trimite mesaje vocale și primi răspunsul rostit, pe planurile plătite, în limita minutelor de voce din plan. E încă în lucru și nu e disponibilă acum.",
         },
         {
           question: "Este disponibil acum?",
@@ -97,12 +97,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "Cât costă?",
           answer:
-            "Prețul e adaptat geografic (MD/RO/UE): FREE $0; SIMPLU 2.99$/4.99$/6.99$ (1 sesiune voce de 5min); PLUS 6.99$/9.99$/14.99$ (5×5min); AVANSAT 17.99$/24.99$/34.99$ (15×5min).",
+            "Prețul pe lună e adaptat geografic (Moldova / România / restul UE): FREE $0; SIMPLU $2.99 / $4.99 / $6.99; PLUS $6.99 / $9.99 / $14.99; AVANSAT $17.99 / $24.99 / $34.99.",
         },
         {
-          question: "Câte sesiuni voce am la fiecare tier?",
+          question: "Ce include fiecare plan?",
           answer:
-            "SIMPLU: 1 sesiune de 5min. PLUS: 5 sesiuni de 5min. AVANSAT: 15 sesiuni de 5min. FREE nu include sesiuni voce.",
+            "Mesaje pe zi: FREE 30, SIMPLU 150, PLUS 400, AVANSAT 1.000. Minute de voce pe lună, când vocea va fi disponibilă: SIMPLU 5, PLUS 25, AVANSAT 75; FREE nu include voce.",
         },
         {
           question: "Ce s-a întâmplat cu waitlist-ul?",
@@ -205,9 +205,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Traditional therapy can be expensive and hard to access (waitlists, fixed schedules). spocoi is available 24/7 at a much lower price, as a first step or complement.",
         },
         {
-          question: "How does a voice session work?",
+          question: "How will voice work?",
           answer:
-            "It will be a live 5-minute voice conversation with the AI, on paid plans. It is still being built and isn't available yet.",
+            "You'll be able to send voice messages and hear the reply spoken, on paid plans, within the plan's voice minutes. It is still being built and isn't available yet.",
         },
         {
           question: "Is it available now?",
@@ -222,12 +222,12 @@ const QUICK_REPLY_CATEGORIES = {
         {
           question: "How much does it cost?",
           answer:
-            "Pricing is geo-adaptive (MD/RO/EU): FREE $0; SIMPLU $2.99/$4.99/$6.99 (1×5min voice session); PLUS $6.99/$9.99/$14.99 (5×5min); AVANSAT $17.99/$24.99/$34.99 (15×5min).",
+            "The monthly price adapts to where you live (Moldova / Romania / rest of the EU): FREE $0; SIMPLE $2.99 / $4.99 / $6.99; PLUS $6.99 / $9.99 / $14.99; ADVANCED $17.99 / $24.99 / $34.99.",
         },
         {
-          question: "How many voice sessions do I get per tier?",
+          question: "What does each plan include?",
           answer:
-            "SIMPLU: 1×5min session. PLUS: 5×5min. AVANSAT: 15×5min. FREE doesn't include voice sessions.",
+            "Messages a day: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1,000. Voice minutes a month, once voice is available: SIMPLE 5, PLUS 25, ADVANCED 75; FREE has no voice.",
         },
         {
           question: "What happened to the waitlist?",

@@ -40,12 +40,14 @@ Consecințe:
 
 Freemium, geo-adaptiv (Moldova / România / UE):
 
-| Tier | MD | RO | UE | Cost unitar | Marja (MD/RO/UE) | Sesiuni voce |
-|---|---|---|---|---|---|---|
-| FREE | $0 | $0 | $0 | $0.02 | — (nu generează venit) | — |
-| SIMPLU | $2.99 | $4.99 | $6.99 | ~$0.16–0.30* | 90–95% | 1×5min |
-| PLUS | $6.99 | $9.99 | $14.99 | ~$0.88–1.00* | 86–93% | 5×5min |
-| AVANSAT | $17.99 | $24.99 | $34.99 | **~$6.88** estimat (Clara v4, 75 min — vezi nota de sub tabel) | ~62% / ~72% / ~80% (estimat) | 15×5min |
+| Tier | MD | RO | UE | Cost unitar (estimat) | Marja (MD/RO/UE, estimat) | Voce pe lună | Mesaje pe zi |
+|---|---|---|---|---|---|---|---|
+| FREE | $0 | $0 | $0 | $0.02 | — (nu generează venit) | — | 30 |
+| SIMPLU | $2.99 | $4.99 | $6.99 | ~$0.46 | ~85% / ~91% / ~93% | 5 min | 150 |
+| PLUS | $6.99 | $9.99 | $14.99 | ~$2.10 | ~70% / ~79% / ~86% | 25 min | 400 |
+| AVANSAT | $17.99 | $24.99 | $34.99 | ~$8.36 | ~54% / ~67% / ~76% | 75 min | 1000 |
+
+**Tabel recalculat 5 decembrie 2026** pentru cele două decizii din aceeași zi: vocea Clara `eleven_v4` pe toate tier-urile plătite și chatul pe Sonnet 5. Calcul: voce ~$0.072/min (preț terț, neverificat) × minutele tier-ului, plus costul de text vechi dublat (Sonnet 5 e listat în cod la preț dublu față de Haiku): SIMPLU $0.36 + $0.10, PLUS $1.80 + $0.30, AVANSAT $5.40 + $2.96. Toate sunt estimări; nu includ transcrierea, comisionul Apple/Stripe și TVA. Marja AVANSAT în Moldova a coborât la ~54% — de urmărit. În textele publice vocea se descrie ca „minute de voce pe lună" (5 / 25 / 75), nu ca „sesiuni × 5 min", fiindcă se construiește ca mesaje vocale, nu ca apel; e marcată „în curând" până e disponibilă. Notele de mai jos sunt istoricul calculelor anterioare.
 
 **AVANSAT redus de la 20×5 la 15×5 minute (decizie Daniel, 5 decembrie 2026)**, ca marja să rămână aproape de cea veche după trecerea vocii pe Clara `eleven_v4` (mai scump decât Flash). Cifrele AVANSAT din tabel sunt estimări: voce ~$0.072/min (preț v4 din surse terțe, neverificat pe pagina oficială) × 75 min + $1.48 text; fără transcriere, comision Apple/Stripe și TVA. Istoric: costul pe Flash la 100 min era $6.48 (nu $3.99 — cifră veche, corectată 14 septembrie 2026), cu marja 64.0% / 74.1% / 81.5%. Cu Clara v4 pe toate tier-urile plătite, estimările pentru celelalte sunt: SIMPLU ~$0.41 (~86/92/94%), PLUS ~$1.95 (~72/80/87%) — rândurile lor din tabel sunt încă pe planul vechi.
 

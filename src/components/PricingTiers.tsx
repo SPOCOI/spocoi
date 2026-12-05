@@ -48,11 +48,21 @@ export function PricingTiers({ region, locale }: { region: Region; locale: Local
 
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{tier.blurb}</p>
 
-              <div className="mt-5 border-t border-line pt-4 text-sm text-ink-soft">
-                {"sessionsLabel" in tier ? tier.sessionsLabel : t.noVoice}
-              </div>
+              {/* What the plan gives today first; voice is listed but marked
+                  as not here yet, so nobody pays expecting it now. */}
+              <ul className="mt-5 flex flex-col gap-2 border-t border-line pt-4 text-sm">
+                <li className="font-medium text-ink">{tier.messagesLabel}</li>
+                {"voiceLabel" in tier ? (
+                  <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-faint">
+                    <span>{tier.voiceLabel}</span>
+                    <span className="rounded-full border border-line px-2 py-0.5 text-xs">{t.voiceSoon}</span>
+                  </li>
+                ) : (
+                  <li className="text-ink-faint">{t.noVoice}</li>
+                )}
+              </ul>
 
-              <div className="mt-5">
+              <div className="mt-auto pt-5">
                 {tier.id === "free" ? (
                   <Link
                     href={localizedHref("/signup", locale)}
