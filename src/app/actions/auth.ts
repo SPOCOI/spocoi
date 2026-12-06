@@ -1,5 +1,7 @@
 "use server";
 
+import { parseAddressForm, writeAddressForm } from "@/lib/address-form";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -30,6 +32,7 @@ export async function signUp(
   birthDate: string,
   birthDateConfirmed: boolean,
   specialCategoryConsent: boolean,
+  addressForm: string | null = null,
 ): Promise<AuthResult> {
   // Adults only, plus explicit Art. 9(2)(a) consent to process
   // health-adjacent data (mood, memory entries, conversation content).
@@ -69,6 +72,9 @@ export async function signUp(
     const h = await headers();
     const region = h.get(REGION_HEADER) ?? resolveRegion(undefined);
     await recordAdultConfirmation(data.user.id, check.birthYear, { region });
+    // Optional: how the person wants to be addressed.
+    const form = parseAddressForm(addressForm);
+    if (form) await writeAddressForm(supabaseAdmin(), data.user.id, form);
   }
 
   return data.session ? { status: "ok" } : { status: "confirm-email" };

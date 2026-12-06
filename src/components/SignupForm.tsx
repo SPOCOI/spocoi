@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { signUp } from "@/app/actions/auth";
+import { AddressFormRadios, type AddressChoice } from "./AddressFormChoice";
 import { SIGNUP_EMAIL_KEY } from "./CheckEmail";
 import {
   AdultsOnlyNotice,
@@ -18,6 +19,8 @@ import {
 
 export function SignupForm({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).auth;
+  const account = getDictionary(locale).account;
+  const [address, setAddress] = useState<AddressChoice>("neutral");
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +38,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
       birthDateOf(ageAndConsent),
       ageAndConsent.birthDateConfirmed,
       ageAndConsent.specialCategoryConsent,
+      address === "neutral" ? null : address,
     );
 
     if (result.status === "ok") {
@@ -102,6 +106,20 @@ export function SignupForm({ locale }: { locale: Locale }) {
         </div>
 
         <AgeAndConsentFields locale={locale} value={ageAndConsent} onChange={setAgeAndConsent} />
+
+        <fieldset>
+          <legend className="text-sm font-medium text-ink-soft">{account.addressLabel}</legend>
+          <AddressFormRadios
+            value={address}
+            onChange={setAddress}
+            options={{
+              feminine: account.addressFeminine,
+              masculine: account.addressMasculine,
+              neutral: account.addressNeutral,
+            }}
+          />
+          <p className="mt-3 text-xs leading-relaxed text-ink-faint">{account.addressNoteSignup}</p>
+        </fieldset>
 
         {status === "error" && (
           <p className="text-sm text-red-600" role="alert">
