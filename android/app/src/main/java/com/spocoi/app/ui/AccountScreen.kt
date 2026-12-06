@@ -1,5 +1,6 @@
 package com.spocoi.app.ui
 
+import org.json.JSONObject
 import android.Manifest
 import android.app.Activity
 import android.os.Build
@@ -198,6 +199,9 @@ fun AccountScreen(session: Session, chat: ChatModel) {
 
         BackdropCard()
         LanguageCard()
+        account?.let { info ->
+            AddressCard(session, info.addressForm) { account = info.copy(addressForm = it) }
+        }
         ReminderCard()
 
         Card(spacing = 0) {
@@ -312,6 +316,67 @@ private fun LanguageCard() {
                 )
             }
         }
+    }
+}
+
+/** Feminine, masculine or no preference: only for the chat's grammar. */
+@Composable
+fun AddressFormPicker(selected: String?, enabled: Boolean = true, onChoose: (String?) -> Unit) {
+    val palette = LocalPalette.current
+    val options = listOf(
+        "feminine" to R.string.address_feminine,
+        "masculine" to R.string.address_masculine,
+        null to R.string.address_neutral,
+    )
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEach { (value, label) ->
+            val isSelected = selected == value
+            Text(
+                stringResource(label),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal),
+                color = if (isSelected) palette.ink else palette.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (isSelected) palette.surface else Color.Transparent)
+                    .clickable(enabled = enabled, role = Role.RadioButton) { if (!isSelected) onChoose(value) }
+                    .padding(vertical = 10.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AddressCard(session: Session, current: String?, onSaved: (String?) -> Unit) {
+    val palette = LocalPalette.current
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    Card(spacing = 12) {
+        Text(stringResource(R.string.address_label), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+        AddressFormPicker(current, enabled = !saving) { choice ->
+            saving = true
+            failed = false
+            scope.launch {
+                val ok = try {
+                    val body = JSONObject().put("addressForm", choice ?: JSONObject.NULL)
+                    session.post("account/address-form", body).optString("status") == "ok"
+                } catch (e: Exception) {
+                    false
+                }
+                if (ok) onSaved(choice) else failed = true
+                saving = false
+            }
+        }
+        Text(
+            stringResource(if (failed) R.string.address_failed else R.string.address_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.muted,
+        )
     }
 }
 

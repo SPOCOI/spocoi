@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { parseAddressForm, writeAddressForm } from "@/lib/address-form";
 import { getStripe } from "@/lib/stripe";
 import { localizedHref, type Locale } from "@/i18n/config";
 
@@ -20,6 +21,17 @@ export async function updateDisplayName(displayName: string) {
     .eq("id", user.id);
 
   return { status: error ? ("error" as const) : ("ok" as const) };
+}
+
+export async function setAddressForm(value: string | null) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "error" as const };
+
+  const ok = await writeAddressForm(supabase, user.id, parseAddressForm(value));
+  return { status: ok ? ("ok" as const) : ("error" as const) };
 }
 
 export async function setPersonalizationEnabled(enabled: boolean) {

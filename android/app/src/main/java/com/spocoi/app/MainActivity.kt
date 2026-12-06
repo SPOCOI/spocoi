@@ -16,6 +16,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.spocoi.app.ui.AdultConfirmationScreen
 import com.spocoi.app.ui.AuthFlow
@@ -23,6 +26,7 @@ import com.spocoi.app.ui.BackdropPhoto
 import com.spocoi.app.ui.LocalPalette
 import com.spocoi.app.ui.MainTabs
 import com.spocoi.app.ui.SpocoiTheme
+import kotlinx.coroutines.launch
 
 /** Lives across screen rotations, so the session and the open conversation do too. */
 class AppModel(application: Application) : AndroidViewModel(application) {
@@ -57,6 +61,10 @@ class MainActivity : ComponentActivity() {
                         session.bootstrap()
                         model.didBootstrap = true
                     }
+                }
+                // Back from the confirmation email: sign in without asking again.
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                    lifecycleScope.launch { session.signInAfterConfirmation() }
                 }
                 LaunchedEffect(session.isAuthenticated, model.didBootstrap) {
                     if (model.didBootstrap) session.loadAdultConfirmation()

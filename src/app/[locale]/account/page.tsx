@@ -1,3 +1,5 @@
+import { AddressFormChoice } from "@/components/AddressFormChoice";
+import { readAddressForm } from "@/lib/address-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -48,6 +50,7 @@ export default async function AccountPage({
     .eq("id", user.id)
     .single();
 
+  const addressForm = await readAddressForm(supabase, user.id);
   const memoryEntries = profile?.personalization_enabled ? await listMemoryEntries() : [];
 
   const { data: subscription } = await supabase
@@ -97,6 +100,13 @@ export default async function AccountPage({
             <span className="text-sm text-ink">{t.themeLabel}</span>
             <ThemeToggle />
           </div>
+          <AddressFormChoice
+            initial={addressForm}
+            label={t.addressLabel}
+            note={t.addressNote}
+            failed={t.addressFailed}
+            options={{ feminine: t.addressFeminine, masculine: t.addressMasculine, neutral: t.addressNeutral }}
+          />
         </div>
 
         <div className="mt-4 rounded-2xl border border-line bg-surface p-5">

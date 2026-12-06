@@ -3,6 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { geolocation } from "@vercel/functions";
 import { resolveRegion } from "@/lib/region";
+import { localizedHref, type Locale } from "@/i18n/config";
+import { parseAddressForm, writeAddressForm } from "@/lib/address-form";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 import { checkAgeAndConsent } from "@/lib/age";
 import { recordAdultConfirmation } from "@/lib/adult-confirmation";
 import { getClientIp, getOrCreateDeviceId, isRateLimited, recordRateLimitEvent } from "@/lib/abuse-rate-limit";
@@ -15,7 +18,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "invalid-json" }, { status: 400 });
   }
 
-  const { email, password, birthDate, birthDateConfirmed, specialCategoryConsent } = (body ?? {}) as {
+  const { email, password, birthDate, birthDateConfirmed, specialCategoryConsent, addressForm } = (body ?? {}) as {
+    addressForm?: unknown;
     email?: unknown;
     password?: unknown;
     birthDate?: unknown;
@@ -45,7 +49,12 @@ export async function POST(request: NextRequest) {
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 
-  const { data, error } = await supabase.auth.signUp({ email, password });
+  // The link in the confirmation email ends on a page that sends the person
+  // back to the app, written in the language the app is in.
+  const locale: Locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
+  const emailRedirectTo = `${new URL(request.url).origin}${localizedHref("/app-confirmed", locale)}`;
+
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo } });
 
   if (error) {
     console.error("ios/auth/signup: signUp failed:", error);
@@ -57,6 +66,9 @@ export async function POST(request: NextRequest) {
   if (data.user) {
     const { country } = geolocation(request);
     await recordAdultConfirmation(data.user.id, check.birthYear, { region: resolveRegion(country) });
+    // Optional: how the person wants to be addressed. Skipped means not asked again here.
+    const form = parseAddressForm(addressForm);
+    if (form) await writeAddressForm(supabaseAdmin(), data.user.id, form);
   }
 
   if (!data.session) {

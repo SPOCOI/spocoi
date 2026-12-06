@@ -3,6 +3,7 @@ import { waitUntil } from "@vercel/functions";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ChatMessage } from "@/app/actions/conversations";
 import { generateAssistantReply } from "@/lib/ai/reply";
+import { readAddressForm } from "@/lib/address-form";
 import { REPLY_ABANDONED_AFTER_MS } from "@/lib/ai/request-limits";
 import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
@@ -151,6 +152,7 @@ export async function sendChatMessage(input: {
       await memoryEntries(supabase, userId, profile.personalization_enabled === true),
       crisisZone,
       isCrisis,
+      await readAddressForm(supabase, userId),
     );
   } catch (err) {
     console.error("sendChatMessage: reply generation failed:", err);

@@ -55,7 +55,40 @@ class Session(context: Context) {
         Api.post("auth/signin", JSONObject().put("email", email).put("password", password))
     }
 
-    suspend fun signUp(email: String, password: String, birthDate: String, confirmed: Boolean, consent: Boolean) =
+    /**
+     * Someone who just signed up and still has to confirm their address.
+     * Kept in memory only, so that coming back from the email signs them in
+     * without typing everything again.
+     */
+    private var awaitingConfirmation: Pair<String, String>? = null
+
+    /** Called when the app comes back to the front. Quiet: a refusal just means the link was not opened yet. */
+    suspend fun signInAfterConfirmation() {
+        val (email, password) = awaitingConfirmation ?: return
+        if (isAuthenticated || isLoading) return
+        try {
+            val response = Api.post("auth/signin", JSONObject().put("email", email).put("password", password))
+            val access = response.text("accessToken", "access_token")
+            val refresh = response.text("refreshToken", "refresh_token")
+            if (response.optString("status") == "ok" && access != null && refresh != null) {
+                awaitingConfirmation = null
+                clearError()
+                store(access, refresh)
+            }
+        } catch (e: Exception) {
+            // Still unconfirmed, or no connection: the sign-in screen is still there.
+        }
+    }
+
+    suspend fun signUp(
+        email: String,
+        password: String,
+        birthDate: String,
+        confirmed: Boolean,
+        consent: Boolean,
+        addressForm: String? = null,
+    ) {
+        awaitingConfirmation = email to password
         authCall {
             Api.post(
                 "auth/signup",
@@ -64,9 +97,12 @@ class Session(context: Context) {
                     .put("password", password)
                     .put("birthDate", birthDate)
                     .put("birthDateConfirmed", confirmed)
-                    .put("specialCategoryConsent", consent),
+                    .put("specialCategoryConsent", consent)
+                    .apply { if (addressForm != null) put("addressForm", addressForm) },
             )
         }
+        if (error != R.string.err_confirm_email) awaitingConfirmation = null
+    }
 
     /** Step 1 of the passwordless sign-in. True if the request went through. */
     suspend fun requestEmailCode(email: String): Boolean {

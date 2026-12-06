@@ -29,6 +29,8 @@ data class Account(
     val emergency: String,
     val lines: List<CrisisLine>,
     val crisisNote: String?,
+    /** "feminine", "masculine" or null when the person has not chosen. */
+    val addressForm: String? = null,
 ) {
     companion object {
         fun from(json: JSONObject): Account {
@@ -46,6 +48,7 @@ data class Account(
                     CrisisLine(it.getString("label"), it.getString("number"))
                 },
                 crisisNote = crisis.text("note"),
+                addressForm = json.text("addressForm"),
             )
         }
     }

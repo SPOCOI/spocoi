@@ -1,3 +1,4 @@
+import type { AddressForm } from "@/lib/address-form";
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { ANTHROPIC_REQUEST_LIMITS } from "@/lib/ai/request-limits";
@@ -100,6 +101,20 @@ function buildCrisisNumbersBlock(zone: CrisisZone | undefined, locale: Locale): 
   return `${heading}\n${lines.map((l) => `- ${l}`).join("\n")}`;
 }
 
+/** What the person chose in their account, or the neutral default. */
+function buildAddressBlock(form: AddressForm | null, locale: Locale): string {
+  if (locale === "en") {
+    if (form === "feminine") return "\n\nThe person chose to be addressed in the feminine: where the language marks gender, use feminine forms.";
+    if (form === "masculine") return "\n\nThe person chose to be addressed in the masculine: where the language marks gender, use masculine forms.";
+    return "\n\nYou do not know this person's gender. Until their own words show it, choose wording that does not mark it.";
+  }
+  if (form === "feminine")
+    return "\n\nPersoana a ales să i te adresezi la feminin: folosește formele de feminin acolo unde limba le marchează (de exemplu „obosită”, „singură”).";
+  if (form === "masculine")
+    return "\n\nPersoana a ales să i te adresezi la masculin: folosește formele de masculin acolo unde limba le marchează (de exemplu „obosit”, „singur”).";
+  return "\n\nNu știi genul persoanei. Până reiese din ce scrie ea, alege formulări care nu îl marchează (de exemplu „pare că ți-e greu”, nu „pari obosit”).";
+}
+
 /** Added when the phrase detector flagged the message. The detector can't
  * tell "I want to hurt myself" from "I don't want to hurt myself", so the
  * model reads the message; the emergency number is guaranteed in code. */
@@ -119,6 +134,7 @@ export async function generateAssistantReply(
   memoryEntries: { category: string; content: string }[] = [],
   crisisZone?: CrisisZone,
   flaggedAsCrisis = false,
+  addressForm: AddressForm | null = null,
 ): Promise<string> {
   const anthropic = getClient();
   const basePrompt = locale === "en" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
@@ -126,6 +142,7 @@ export async function generateAssistantReply(
   const system =
     `${basePrompt}${buildCrisisNumbersBlock(crisisZone, locale)}\n\n${techniqueLibrary}` +
     buildMemoryBlock(memoryEntries, locale) +
+    buildAddressBlock(addressForm, locale) +
     (flaggedAsCrisis ? (locale === "en" ? FLAGGED_EN : FLAGGED_RO) : "");
 
   // Voice messages are stored as their transcript, so they read the same.

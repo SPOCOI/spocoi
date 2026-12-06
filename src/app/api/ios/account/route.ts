@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
 import { countMessagesToday, dailyMessageCap } from "@/lib/rate-limit";
 import { GEO_COUNTRY_HEADER, getCrisisResources, resolveCrisisZone } from "@/lib/crisis";
+import { readAddressForm } from "@/lib/address-form";
 import type { Locale } from "@/i18n/config";
 import { resolveRegion, type Region } from "@/lib/region";
 
@@ -12,10 +13,11 @@ export async function GET(request: NextRequest) {
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { user, supabase } = auth;
 
-  const [{ data: profile }, { data: subscription }, messagesToday] = await Promise.all([
+  const [{ data: profile }, { data: subscription }, messagesToday, addressForm] = await Promise.all([
     supabase.from("profiles").select("tier, region, mood_phase").eq("id", user.id).single(),
     supabase.from("subscriptions").select("source, status, expires_at").eq("user_id", user.id).maybeSingle(),
     countMessagesToday(user.id),
+    readAddressForm(supabase, user.id),
   ]);
 
   const tier = profile?.tier ?? "free";
@@ -30,6 +32,7 @@ export async function GET(request: NextRequest) {
     email: user.email ?? null,
     memberSince: user.created_at,
     moonPhase: profile?.mood_phase ?? 0,
+    addressForm,
     tier,
     source: subscription?.source ?? null,
     status: subscription?.status ?? null,

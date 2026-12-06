@@ -186,6 +186,7 @@ private fun SignupScreen(session: Session, onBack: () -> Unit) {
     var password by rememberSaveable { mutableStateOf("") }
     var repeat by rememberSaveable { mutableStateOf("") }
     val answers = remember { AgeAnswers() }
+    var addressForm by rememberSaveable { mutableStateOf<String?>(null) }
     val mismatch = repeat.isNotEmpty() && repeat != password
 
     AuthPage(onBack = onBack) {
@@ -199,6 +200,12 @@ private fun SignupScreen(session: Session, onBack: () -> Unit) {
         Field(repeat, { repeat = it }, stringResource(R.string.confirm_password), KeyboardType.Password, secret = true)
         Gap(18.dp)
         AgeAndConsentFields(answers)
+        Gap(20.dp)
+        Text(stringResource(R.string.address_label), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+        Gap(8.dp)
+        AddressFormPicker(addressForm) { addressForm = it }
+        Gap(8.dp)
+        Text(stringResource(R.string.address_note_signup), style = MaterialTheme.typography.bodySmall, color = palette.muted)
         Gap(14.dp)
         ErrorNote(if (mismatch) stringResource(R.string.passwords_differ) else sessionError(session))
         Gap(14.dp)
@@ -208,7 +215,7 @@ private fun SignupScreen(session: Session, onBack: () -> Unit) {
             busy = session.isLoading,
         ) {
             scope.launch {
-                session.signUp(email.trim(), password, answers.isoDate!!, answers.confirmed, answers.consent)
+                session.signUp(email.trim(), password, answers.isoDate!!, answers.confirmed, answers.consent, addressForm)
             }
         }
         Gap(6.dp)

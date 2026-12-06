@@ -156,4 +156,11 @@
         <item>A few minutes with yourself, if you feel like it today.</item>
         <item>I\'m here, expecting nothing, if you want to say something.</item>
     </string-array>
+    <string name="address_label">How spocoi addresses you</string>
+    <string name="address_feminine">Feminine</string>
+    <string name="address_masculine">Masculine</string>
+    <string name="address_neutral">No preference</string>
+    <string name="address_note">Optional. It only helps with grammar in languages that mark gender.</string>
+    <string name="address_note_signup">Optional. It only helps with grammar, and you can change it any time in Account.</string>
+    <string name="address_failed">Could not save. Try again.</string>
 </resources>
