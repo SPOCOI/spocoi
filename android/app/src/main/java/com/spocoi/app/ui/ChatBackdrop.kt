@@ -73,10 +73,10 @@ import kotlin.math.sin
  * staying quiet, the photo by sitting under a veil of the canvas colour.
  */
 object ChatBackdrops {
-    /** The drawn ones, in the order the picker shows them. */
+    /** The drawn ones, each named after a month, in the order of the year. */
     val gallery = listOf(
-        "plain", "stars", "moon", "hills", "forest", "sea",
-        "dawn", "dusk", "mist", "rain", "fireflies", "paper",
+        "paper", "mist", "dawn", "rain", "hills", "fireflies",
+        "sea", "stars", "dusk", "forest", "moon", "plain",
     )
 
     fun label(name: String): Int = when (name) {

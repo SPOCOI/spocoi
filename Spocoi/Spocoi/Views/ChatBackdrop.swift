@@ -10,25 +10,28 @@ enum ChatBackdrop: String, CaseIterable, Identifiable {
     case photo
 
     static let storageKey = "spocoi.chatBackdrop"
-    /// The drawn ones, in the order the picker shows them.
-    static let gallery: [ChatBackdrop] = allCases.filter { $0 != .photo }
+    /// The drawn ones, each named after a month, in the order of the year.
+    static let gallery: [ChatBackdrop] = [
+        .paper, .mist, .dawn, .rain, .hills, .fireflies,
+        .sea, .stars, .dusk, .forest, .moon, .plain,
+    ]
 
     var id: String { rawValue }
 
     var label: String {
         switch self {
-        case .plain: L("Curat")
-        case .stars: L("Cer înstelat")
-        case .moon: L("Lună")
-        case .hills: L("Dealuri")
-        case .forest: L("Pădure")
-        case .sea: L("Mare")
-        case .dawn: L("Zori")
-        case .dusk: L("Amurg")
-        case .mist: L("Ceață")
-        case .rain: L("Ploaie")
-        case .fireflies: L("Licurici")
-        case .paper: L("Hârtie")
+        case .plain: L("Decembrie")
+        case .stars: L("August")
+        case .moon: L("Noiembrie")
+        case .hills: L("Mai")
+        case .forest: L("Octombrie")
+        case .sea: L("Iulie")
+        case .dawn: L("Martie")
+        case .dusk: L("Septembrie")
+        case .mist: L("Februarie")
+        case .rain: L("Aprilie")
+        case .fireflies: L("Iunie")
+        case .paper: L("Ianuarie")
         case .photo: L("Poza ta")
         }
     }
