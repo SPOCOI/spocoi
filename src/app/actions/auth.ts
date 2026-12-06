@@ -76,10 +76,21 @@ export async function signUp(
 
 /** Sends the confirmation email once more. Supabase itself refuses a
  * second one for the same address within a minute. */
-export async function resendConfirmation(email: string): Promise<{ status: "ok" | "wait" | "error" }> {
+export async function resendConfirmation(
+  email: string,
+  locale: Locale,
+): Promise<{ status: "ok" | "wait" | "error" }> {
   if (!email || email.length > 320) return { status: "error" };
   const supabase = await createClient();
-  const { error } = await supabase.auth.resend({ type: "signup", email });
+  const origin = await siteOrigin();
+  // The same link as the first email, so the person lands in their language.
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: {
+      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(localizedHref("/home", locale))}`,
+    },
+  });
   if (!error) return { status: "ok" };
   if (error.status === 429) return { status: "wait" };
   console.error("resendConfirmation failed:", error);

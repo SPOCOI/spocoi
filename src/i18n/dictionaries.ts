@@ -247,6 +247,7 @@ export const dictionaries = {
       deleteAccountLabel: "Șterge contul definitiv",
       deleteAccountButton: "Șterge cont",
       deleteAccountConfirm: "Sigur vrei să ștergi definitiv contul? Toate datele tale vor fi șterse ireversibil.",
+      resetHistoryError: "Istoricul nu a fost șters. Mai încearcă o dată.",
       deleteAccountError: "Contul nu a fost șters. Mai încearcă o dată sau scrie-ne la contact@spocoi.com.",
     },
     auth: {
@@ -570,6 +571,7 @@ export const dictionaries = {
       deleteAccountLabel: "Delete account permanently",
       deleteAccountButton: "Delete account",
       deleteAccountConfirm: "Are you sure you want to permanently delete your account? All your data will be irreversibly deleted.",
+      resetHistoryError: "Your history was not deleted. Please try again.",
       deleteAccountError: "Your account was not deleted. Please try again or write to us at contact@spocoi.com.",
     },
     auth: {

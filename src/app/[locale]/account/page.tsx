@@ -145,6 +145,7 @@ export default async function AccountPage({
             deleteLabel={t.deleteAccountLabel}
             deleteButton={t.deleteAccountButton}
             deleteConfirm={t.deleteAccountConfirm}
+            resetError={t.resetHistoryError}
             deleteError={t.deleteAccountError}
           />
         </div>

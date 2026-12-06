@@ -11,6 +11,7 @@ export function DangerZone({
   resetButton,
   resetConfirm,
   resetDone,
+  resetError,
   deleteLabel,
   deleteButton,
   deleteConfirm,
@@ -22,19 +23,26 @@ export function DangerZone({
   resetButton: string;
   resetConfirm: string;
   resetDone: string;
+  resetError: string;
   deleteLabel: string;
   deleteButton: string;
   deleteConfirm: string;
   deleteError: string;
 }) {
-  const [resetStatus, setResetStatus] = useState<"idle" | "done">("idle");
+  const [resetStatus, setResetStatus] = useState<"idle" | "done" | "failed">("idle");
   const [deleting, setDeleting] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
 
   async function handleReset() {
     if (!window.confirm(resetConfirm)) return;
-    await resetConversationHistory();
-    setResetStatus("done");
+    // "Deleted" is only said when it is true.
+    let ok = false;
+    try {
+      ok = (await resetConversationHistory()).status === "ok";
+    } catch {
+      ok = false;
+    }
+    setResetStatus(ok ? "done" : "failed");
   }
 
   async function handleDelete() {
@@ -85,9 +93,9 @@ export function DangerZone({
           {deleteButton}
         </button>
       </div>
-      {deleteFailed && (
+      {(deleteFailed || resetStatus === "failed") && (
         <p role="alert" className="pt-3 text-xs text-red-600">
-          {deleteError}
+          {deleteFailed ? deleteError : resetError}
         </p>
       )}
     </div>

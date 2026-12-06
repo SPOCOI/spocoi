@@ -72,7 +72,7 @@ export function CheckEmail({ locale }: { locale: Locale }) {
     if (!email) return;
     setNote(null);
     startSending(async () => {
-      const result = await resendConfirmation(email);
+      const result = await resendConfirmation(email, locale);
       setNote(
         result.status === "ok"
           ? t.checkEmailResent
