@@ -41,6 +41,10 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
         setMessage(`Nu există niciun cont cu adresa ${email}.`);
       } else if (result.status === "not-authorized") {
         setMessage("Nu mai ești autentificat ca admin.");
+      } else if (result.status === "has-subscription") {
+        setMessage(`${email} are deja un abonament plătit. Un plan dăruit l-ar suprascrie, așa că nu a fost schimbat nimic.`);
+      } else if (result.status === "invalid-expiry") {
+        setMessage("Data de expirare trebuie să fie în viitor.");
       } else {
         setMessage("Planul nu a putut fi dăruit. Mai încearcă o dată.");
       }
@@ -54,6 +58,9 @@ export function AdminGrantForm({ initialGrants }: { initialGrants: AdminGrant[] 
       const result = await revokeGrant(targetEmail);
       if (result.status === "ok") {
         setMessage(`Plan retras pentru ${targetEmail}.`);
+        refresh();
+      } else if (result.status === "no-grant") {
+        setMessage(`${targetEmail} nu are un plan dăruit de retras.`);
         refresh();
       } else {
         setMessage("Planul nu a putut fi retras. Mai încearcă o dată.");

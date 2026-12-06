@@ -975,6 +975,40 @@
         }
       }
     },
+    "Plata a fost făcută, dar abonamentul nu s-a activat încă. Apasă „Restaurează achizițiile” peste câteva clipe. Nu vei fi taxat a doua oară.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your payment went through, but the subscription is not active yet. Tap “Restore purchases” in a moment. You will not be charged twice."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plata a fost făcută, dar abonamentul nu s-a activat încă. Apasă „Restaurează achizițiile” peste câteva clipe. Nu vei fi taxat a doua oară."
+          }
+        }
+      }
+    },
+    "Abonamentul nu a putut fi activat acum. Verifică conexiunea și încearcă din nou.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription could not be activated right now. Check your connection and try again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonamentul nu a putut fi activat acum. Verifică conexiunea și încearcă din nou."
+          }
+        }
+      }
+    },
     "Cumpărarea nu a reușit. Încearcă din nou.": {
       "extractionState": "manual",
       "localizations": {

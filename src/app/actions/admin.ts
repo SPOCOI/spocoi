@@ -6,6 +6,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getStripe } from "@/lib/stripe";
 import { priceTable } from "@/lib/pricing";
 import type { Region } from "@/lib/region";
+import { blocksGrant } from "@/lib/grant-guard";
 
 export type AdminTier = "simplu" | "plus" | "avansat";
 
@@ -13,6 +14,11 @@ export type AdminGrantResult =
   | { status: "ok" }
   | { status: "not-authorized" }
   | { status: "user-not-found" }
+  /** The account pays through Stripe or the App Store; a grant would overwrite that row. */
+  | { status: "has-subscription" }
+  /** Nothing to revoke: the account's plan is not an admin grant. */
+  | { status: "no-grant" }
+  | { status: "invalid-expiry" }
   | { status: "error"; message?: string };
 
 export type AdminGrant = {
@@ -60,6 +66,19 @@ export async function grantTier(
   );
   if (lookupError || !userId) return { status: "user-not-found" };
 
+  if (expiresAt !== null) {
+    const expiry = new Date(expiresAt).getTime();
+    if (Number.isNaN(expiry) || expiry <= Date.now()) return { status: "invalid-expiry" };
+  }
+
+  const { data: existing, error: existingError } = await supabaseAdmin()
+    .from("subscriptions")
+    .select("source, status")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (existingError) return { status: "error", message: existingError.message };
+  if (blocksGrant(existing)) return { status: "has-subscription" };
+
   const { error: subError } = await supabaseAdmin()
     .from("subscriptions")
     .upsert(
@@ -98,11 +117,16 @@ export async function revokeGrant(targetEmail: string): Promise<AdminGrantResult
   );
   if (lookupError || !userId) return { status: "user-not-found" };
 
-  const { error: subError } = await supabaseAdmin()
+  // Only a grant can be revoked here. A Stripe or App Store subscription
+  // keeps charging whatever this row says, so it is never touched.
+  const { data: revoked, error: subError } = await supabaseAdmin()
     .from("subscriptions")
     .update({ status: "canceled" })
-    .eq("user_id", userId);
+    .eq("user_id", userId)
+    .eq("source", "admin")
+    .select("user_id");
   if (subError) return { status: "error", message: subError.message };
+  if (!revoked || revoked.length === 0) return { status: "no-grant" };
 
   const { error: profileError } = await supabaseAdmin()
     .from("profiles")

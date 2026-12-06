@@ -515,15 +515,21 @@ struct ChatView: View {
                 lastAttempt = nil
                 withAnimation(.spring(duration: 0.6)) {
                     pendingText = nil
-                    previousConversationId = nil
                     // A reload while the reply was on its way (a tab change)
                     // may already have brought the message without its
                     // reply, so each of the two is added on its own.
-                    if !messages.contains(where: { $0.id == userMessage.id }) {
-                        messages.append(userMessage)
-                    }
-                    if !messages.contains(where: { $0.id == assistantMessage.id }) {
-                        messages.append(assistantMessage)
+                    //
+                    // If another conversation was opened meanwhile, the two
+                    // belong to the one left behind: they are saved there
+                    // and show up when it is opened again, not here.
+                    if self.conversationId == conversationId {
+                        previousConversationId = nil
+                        if !messages.contains(where: { $0.id == userMessage.id }) {
+                            messages.append(userMessage)
+                        }
+                        if !messages.contains(where: { $0.id == assistantMessage.id }) {
+                            messages.append(assistantMessage)
+                        }
                     }
                 }
             } else if response.status == "rate-limited" {

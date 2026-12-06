@@ -33,12 +33,20 @@ final class SubscriptionStore {
     func start() {
         guard updatesTask == nil else { return }
         updatesTask = Task {
-            for await result in Transaction.unfinished {
-                await self.handle(result)
-            }
+            await self.sendUnfinished()
             for await result in Transaction.updates {
                 await self.handle(result)
             }
+        }
+    }
+
+    /// Sends again every purchase the server has not recorded yet. Runs at
+    /// launch, after sign-in (a purchase cannot be sent while signed out)
+    /// and on restore.
+    func sendUnfinished() async {
+        guard authStore.isAuthenticated else { return }
+        for await result in Transaction.unfinished {
+            await handle(result)
         }
     }
 
@@ -70,7 +78,9 @@ final class SubscriptionStore {
             let result = try await product.purchase(options: [.appAccountToken(userId)])
             switch result {
             case .success(let verification):
-                await handle(verification)
+                if await handle(verification) == .notRecorded {
+                    errorMessage = L("Plata a fost făcută, dar abonamentul nu s-a activat încă. Apasă „Restaurează achizițiile” peste câteva clipe. Nu vei fi taxat a doua oară.")
+                }
             case .pending:
                 errorMessage = L("Plata așteaptă aprobare. Abonamentul se activează imediat ce e confirmată.")
             case .userCancelled:
@@ -92,14 +102,28 @@ final class SubscriptionStore {
             errorMessage = L("Achizițiile nu au putut fi restaurate.")
             return
         }
+        await sendUnfinished()
+        var notRecorded = false
         for await result in Transaction.currentEntitlements {
-            await handle(result)
+            if await handle(result) == .notRecorded { notRecorded = true }
+        }
+        if notRecorded {
+            errorMessage = L("Abonamentul nu a putut fi activat acum. Verifică conexiunea și încearcă din nou.")
         }
         await refreshStatus()
     }
 
-    private func handle(_ result: VerificationResult<Transaction>) async {
-        guard case .verified(let transaction) = result else { return }
+    private enum Outcome {
+        case recorded
+        /// The server answered, but the purchase does not change this account's plan.
+        case notApplied
+        /// The server could not be reached or refused; StoreKit keeps the transaction.
+        case notRecorded
+    }
+
+    @discardableResult
+    private func handle(_ result: VerificationResult<Transaction>) async -> Outcome {
+        guard case .verified(let transaction) = result else { return .notApplied }
         do {
             let response: EmptyResponse = try await authStore.authorizedPost(
                 "subscription/apple",
@@ -110,9 +134,11 @@ final class SubscriptionStore {
             }
             await transaction.finish()
             await refreshStatus()
+            return response.status == "ok" ? .recorded : .notApplied
         } catch {
-            // Left unfinished on purpose: StoreKit redelivers it, so the
-            // purchase reaches the server once the network is back.
+            // Left unfinished on purpose: StoreKit keeps it, and
+            // sendUnfinished() delivers it at the next launch, sign-in or restore.
+            return .notRecorded
         }
     }
 }

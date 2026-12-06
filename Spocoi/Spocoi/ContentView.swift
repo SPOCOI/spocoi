@@ -40,6 +40,11 @@ struct ContentView: View {
         .animation(.easeInOut(duration: 0.45), value: authStore.isAuthenticated)
         .tint(Color.spocoiTint)
         .task(id: authStore.isAuthenticated) { await authStore.loadAdultConfirmation() }
+        .task(id: authStore.isAuthenticated) {
+            // A purchase made while signed out, or one whose upload failed,
+            // is sent as soon as there is an account to attach it to.
+            if didBootstrap { await subscriptionStore.sendUnfinished() }
+        }
         .task {
             await authStore.bootstrap()
             didBootstrap = true

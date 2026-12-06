@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     // 5xx makes Apple retry the notification later.
     return NextResponse.json({ error: "apply-failed" }, { status: 500 });
   }
-  if (result !== "ok") {
+  if (result !== "ok" && result !== "stale") {
     console.error("Apple notification not applied:", notification.notificationType, result, tx.originalTransactionId);
   }
 

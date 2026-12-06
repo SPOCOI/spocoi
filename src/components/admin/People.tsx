@@ -205,6 +205,12 @@ function PersonCard({ person, awake, onChanged }: { person: Person; awake: boole
       onChanged();
     } else if (status === "not-authorized") {
       setMessage("Nu mai ești autentificat ca admin.");
+    } else if (status === "has-subscription") {
+      setMessage("Are deja un abonament plătit. Nu a fost schimbat nimic.");
+    } else if (status === "invalid-expiry") {
+      setMessage("Data de expirare trebuie să fie în viitor.");
+    } else if (status === "no-grant") {
+      setMessage("Nu are un plan dăruit de retras.");
     } else {
       setMessage("Nu a mers. Mai încearcă o dată.");
     }

@@ -99,7 +99,64 @@ export async function verifyNotification(
   }
 }
 
-export type ApplyResult = "ok" | "unknown-product" | "missing-user" | "user-mismatch" | "conflict" | "error";
+export type ApplyResult =
+  | "ok"
+  | "stale"
+  | "unknown-product"
+  | "missing-user"
+  | "user-mismatch"
+  | "conflict"
+  | "error";
+
+export type ExistingSubscription = {
+  source: string | null;
+  status: string | null;
+  expires_at: string | null;
+  apple_original_transaction_id: string | null;
+};
+
+type TransactionFacts = Pick<
+  JWSTransactionDecodedPayload,
+  "expiresDate" | "revocationDate" | "originalTransactionId"
+>;
+
+export function isTransactionActive(tx: TransactionFacts, now: number): boolean {
+  return !tx.revocationDate && (tx.expiresDate ?? 0) > now;
+}
+
+/**
+ * Transactions do not arrive in order: StoreKit replays old ones at launch
+ * and on restore, and Apple retries notifications. Only the newest period
+ * of the subscription the row describes may change it.
+ *
+ * - "conflict": a live purchase next to a live Stripe subscription.
+ * - "stale": nothing to write. Either an older period of the same Apple
+ *   subscription, or an ended one that the current plan does not come from
+ *   (an admin grant, Stripe, a different Apple subscription).
+ */
+export function decideAppleWrite(
+  tx: TransactionFacts,
+  existing: ExistingSubscription | null,
+  now: number,
+): "apply" | "stale" | "conflict" {
+  const active = isTransactionActive(tx, now);
+  const sameAppleSubscription =
+    existing?.source === "apple" &&
+    existing.apple_original_transaction_id !== null &&
+    existing.apple_original_transaction_id === (tx.originalTransactionId ?? null);
+
+  if (!active && !sameAppleSubscription) return "stale";
+
+  if (sameAppleSubscription && existing?.expires_at) {
+    const storedExpiry = new Date(existing.expires_at).getTime();
+    if ((tx.expiresDate ?? 0) < storedExpiry) return "stale";
+  }
+
+  if (existing?.source === "stripe" && (existing.status === "active" || existing.status === "trialing")) {
+    return "conflict";
+  }
+  return "apply";
+}
 
 /**
  * Writes a verified Apple transaction into the same subscriptions row +
@@ -130,18 +187,21 @@ export async function applyAppleTransaction(
 
   const { data: existing } = await db
     .from("subscriptions")
-    .select("source, status")
+    .select("source, status, expires_at, apple_original_transaction_id")
     .eq("user_id", userId)
     .maybeSingle();
 
+  const now = Date.now();
+  const decision = decideAppleWrite(tx, existing as ExistingSubscription | null, now);
+  if (decision === "stale") return { result: "stale", userId };
   // A live Stripe subscription would keep billing if its row were
   // overwritten — leave it alone and surface the double purchase instead.
-  if (existing?.source === "stripe" && (existing.status === "active" || existing.status === "trialing")) {
+  if (decision === "conflict") {
     console.error("Apple purchase for a user with an active Stripe subscription:", userId, tx.originalTransactionId);
     return { result: "conflict", userId };
   }
 
-  const isActive = !tx.revocationDate && (tx.expiresDate ?? 0) > Date.now();
+  const isActive = isTransactionActive(tx, now);
   const expiresAt = tx.expiresDate ? new Date(tx.expiresDate).toISOString() : null;
   const effectiveTier = isActive ? tier : "free";
 
