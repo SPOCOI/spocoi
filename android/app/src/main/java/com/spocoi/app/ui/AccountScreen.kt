@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -65,6 +69,7 @@ import com.spocoi.app.Session
 import com.spocoi.app.Settings
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MainTabs(session: Session, chat: ChatModel) {
     val palette = LocalPalette.current
@@ -77,7 +82,10 @@ fun MainTabs(session: Session, chat: ChatModel) {
             Box(Modifier.fillMaxSize().background(palette.canvas))
             ChatBackdropView(Settings.backdrop, Modifier.fillMaxSize())
         }
-        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        // With the keyboard up, the screen ends where the keyboard begins and
+        // the tab bar steps aside, so what is being typed stays in view.
+        val typing = WindowInsets.isImeVisible
+        Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
             Box(Modifier.weight(1f)) {
                 when (tab) {
                     "home" -> HomeScreen(session) { tab = "chat" }
@@ -85,7 +93,7 @@ fun MainTabs(session: Session, chat: ChatModel) {
                     else -> AccountScreen(session, chat)
                 }
             }
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+            if (!typing) Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
                 Row(
                     Modifier
                         .clip(RoundedCornerShape(34.dp))

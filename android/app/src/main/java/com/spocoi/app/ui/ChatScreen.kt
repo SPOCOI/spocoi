@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,7 +61,7 @@ import java.text.DateFormat
 import java.time.Instant
 import java.util.Date
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ChatScreen(chat: ChatModel, modifier: Modifier = Modifier) {
     val palette = LocalPalette.current
@@ -71,6 +74,12 @@ fun ChatScreen(chat: ChatModel, modifier: Modifier = Modifier) {
     LaunchedEffect(chat.messages.size, chat.pendingText, chat.limit) {
         val last = list.layoutInfo.totalItemsCount - 1
         if (last >= 0) list.animateScrollToItem(last)
+    }
+    // The keyboard takes half the screen: bring the newest line back into view.
+    val typing = WindowInsets.isImeVisible
+    LaunchedEffect(typing) {
+        val last = list.layoutInfo.totalItemsCount - 1
+        if (typing && last >= 0) list.animateScrollToItem(last)
     }
 
     Column(modifier.fillMaxSize()) {
