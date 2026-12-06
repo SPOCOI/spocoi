@@ -28,6 +28,12 @@ android {
             buildConfigField("String", "API_BASE", "\"https://www.spocoi.com/api/ios\"")
             isMinifyEnabled = false
         }
+        // The release app, signed with the debug key so it installs on a phone
+        // for testing. The Play Store build needs a real key instead.
+        create("preview") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     buildFeatures {

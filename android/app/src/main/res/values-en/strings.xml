@@ -108,4 +108,52 @@
     <string name="trend_better">You feel better today. The moon grows with you.</string>
     <string name="trend_worse">Today is harder. I\'m here whenever you want to talk.</string>
     <string name="trend_same">You\'ve already noted how you feel today.</string>
+    <string name="delete_conv">Delete</string>
+    <string name="delete_conv_title">Delete this conversation?</string>
+    <string name="delete_conv_body">Its messages are deleted for good and we can\'t recover them.</string>
+    <string name="delete_conv_label">Delete conversation</string>
+    <string name="delete_conv_failed">The conversation couldn\'t be deleted. Try again.</string>
+    <string name="language">Language</string>
+    <string name="reminders">Reminders</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_note">You can turn this off at any time. We never send more than one notification a day.</string>
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="backdrop_title">Chat background</string>
+    <string name="backdrop_show">Show the backdrops</string>
+    <string name="backdrop_hide">Hide the backdrops</string>
+    <string name="bd_plain">Clean</string>
+    <string name="bd_stars">Starry sky</string>
+    <string name="bd_moon">Moon</string>
+    <string name="bd_hills">Hills</string>
+    <string name="bd_forest">Forest</string>
+    <string name="bd_sea">Sea</string>
+    <string name="bd_dawn">Dawn</string>
+    <string name="bd_dusk">Dusk</string>
+    <string name="bd_mist">Mist</string>
+    <string name="bd_rain">Rain</string>
+    <string name="bd_fireflies">Fireflies</string>
+    <string name="bd_paper">Paper</string>
+    <string name="bd_photo">Your photo</string>
+    <string name="photo_failed">This photo couldn\'t be opened. Try another one.</string>
+    <string name="photo_note">A place you love, someone close. It stays on your phone only.</string>
+    <string name="photo_choose">Choose from your photos</string>
+    <string name="photo_change">Change photo</string>
+    <string name="photo_remove">Remove photo</string>
+    <string-array name="reminder_lines">
+        <item>A moment for yourself, whenever you like. No rush.</item>
+        <item>If something is weighing on you, I\'m here.</item>
+        <item>Sometimes it helps just to put what you feel into words.</item>
+        <item>No pressure. Just an invitation, if you feel like talking.</item>
+        <item>How was your day? You can tell me here, if you like.</item>
+        <item>A minute for yourself, if you need one.</item>
+        <item>You\'re welcome here whenever you need to talk.</item>
+        <item>It doesn\'t have to be anything in particular. Just write what\'s on your mind.</item>
+        <item>If you want a pause to listen to yourself, I\'m here.</item>
+        <item>A quiet evening sometimes starts with one thought set down.</item>
+        <item>If the day was hard, you can leave some of its weight here.</item>
+        <item>There\'s no hurry. Just a reminder that you can talk at any time.</item>
+        <item>A few minutes with yourself, if you feel like it today.</item>
+        <item>I\'m here, expecting nothing, if you want to say something.</item>
+    </string-array>
 </resources>

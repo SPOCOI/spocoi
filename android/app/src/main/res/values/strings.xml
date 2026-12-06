@@ -108,4 +108,52 @@
     <string name="trend_better">Azi te simți mai bine. Luna crește odată cu tine.</string>
     <string name="trend_worse">Azi e mai greu. Sunt aici, oricând vrei să vorbești.</string>
     <string name="trend_same">Ai notat deja cum te simți azi.</string>
+    <string name="delete_conv">Șterge</string>
+    <string name="delete_conv_title">Ștergi conversația?</string>
+    <string name="delete_conv_body">Mesajele din ea se șterg definitiv și nu le putem recupera.</string>
+    <string name="delete_conv_label">Șterge conversația</string>
+    <string name="delete_conv_failed">Conversația nu a putut fi ștearsă. Încearcă din nou.</string>
+    <string name="language">Limbă</string>
+    <string name="reminders">Amintiri</string>
+    <string name="daily_reminder">Amintire zilnică</string>
+    <string name="reminder_time">Ora</string>
+    <string name="reminder_note">Poți opri asta oricând. Nu trimitem niciodată mai mult de o notificare pe zi.</string>
+    <string name="reminder_channel">Amintire zilnică</string>
+    <string name="backdrop_title">Fundalul conversației</string>
+    <string name="backdrop_show">Arată fundalurile</string>
+    <string name="backdrop_hide">Ascunde fundalurile</string>
+    <string name="bd_plain">Curat</string>
+    <string name="bd_stars">Cer înstelat</string>
+    <string name="bd_moon">Lună</string>
+    <string name="bd_hills">Dealuri</string>
+    <string name="bd_forest">Pădure</string>
+    <string name="bd_sea">Mare</string>
+    <string name="bd_dawn">Zori</string>
+    <string name="bd_dusk">Amurg</string>
+    <string name="bd_mist">Ceață</string>
+    <string name="bd_rain">Ploaie</string>
+    <string name="bd_fireflies">Licurici</string>
+    <string name="bd_paper">Hârtie</string>
+    <string name="bd_photo">Poza ta</string>
+    <string name="photo_failed">Poza asta nu a putut fi deschisă. Încearcă alta.</string>
+    <string name="photo_note">Un loc drag, cineva apropiat. Rămâne doar pe telefonul tău.</string>
+    <string name="photo_choose">Alege din galerie</string>
+    <string name="photo_change">Schimbă poza</string>
+    <string name="photo_remove">Scoate poza</string>
+    <string-array name="reminder_lines">
+        <item>O clipă pentru tine, când vrei. Fără grabă.</item>
+        <item>Dacă ai un gând care te apasă, sunt aici.</item>
+        <item>Uneori ajută doar să pui în cuvinte ce simți.</item>
+        <item>Nicio presiune. Doar o invitație, dacă ai chef de vorbă.</item>
+        <item>Cum a fost ziua ta? Poți spune aici, dacă vrei.</item>
+        <item>Un minut pentru tine, dacă simți nevoia.</item>
+        <item>Ești binevenit oricând ai nevoie să vorbești.</item>
+        <item>Nu trebuie să fie ceva anume. Poți doar să scrii ce ai pe suflet.</item>
+        <item>Dacă vrei o pauză să te asculți pe tine, sunt aici.</item>
+        <item>O seară liniștită începe uneori cu un gând pus deoparte.</item>
+        <item>Dacă ziua a fost grea, poți lăsa puțin din greutate aici.</item>
+        <item>Nu e nicio grabă. Doar o amintire că poți vorbi oricând.</item>
+        <item>Câteva minute cu tine însuți, dacă ai chef azi.</item>
+        <item>Sunt aici, fără așteptări, dacă vrei să spui ceva.</item>
+    </string-array>
 </resources>

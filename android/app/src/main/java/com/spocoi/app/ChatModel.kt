@@ -114,6 +114,22 @@ class ChatModel(private val session: Session) {
         }
     }
 
+    /** Deletes a conversation and its messages. If it was the open one, another takes its place. */
+    suspend fun delete(id: String): Boolean {
+        try {
+            if (session.post("conversation/$id/delete").optString("status") != "ok") return false
+        } catch (e: Exception) {
+            return false
+        }
+        history = history?.filterNot { it.id == id }
+        if (id == conversationId) {
+            conversationId = null
+            messages.clear()
+            load()
+        }
+        return true
+    }
+
     suspend fun send() {
         val sentTo = conversationId ?: return
         val content = draft.trim()

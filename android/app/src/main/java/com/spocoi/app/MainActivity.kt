@@ -1,6 +1,7 @@
 package com.spocoi.app
 
 import android.app.Application
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,11 +15,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.spocoi.app.ui.AdultConfirmationScreen
 import com.spocoi.app.ui.AuthFlow
+import com.spocoi.app.ui.BackdropPhoto
 import com.spocoi.app.ui.LocalPalette
 import com.spocoi.app.ui.MainTabs
 import com.spocoi.app.ui.SpocoiTheme
@@ -31,17 +32,25 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 }
 
 class MainActivity : ComponentActivity() {
+    /** The screens are written in the language chosen in the Account tab. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Settings.localized(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Settings.load(this)
+        BackdropPhoto.load(this)
+        // Keeps the reminder alive across app updates, which clear alarms.
+        Reminder.schedule(this)
         setContent {
             SpocoiTheme {
                 val model: AppModel = viewModel()
                 val session = model.session
 
-                // The screens are Romanian unless the phone is set to English.
-                val locales = LocalConfiguration.current.locales
-                Api.language = if (locales.get(0)?.language == "en") "en" else "ro"
+                // Server-written text follows the language of the screens.
+                Api.language = Settings.language
 
                 LaunchedEffect(Unit) {
                     if (!model.didBootstrap) {

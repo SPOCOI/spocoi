@@ -132,6 +132,7 @@ object Glyphs {
     val Compose = glyph(
         "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
     )
+    val Chevron = glyph("M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z")
     val Chat = glyph("M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z")
     val Person = glyph("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z")
     val Phone = glyph(

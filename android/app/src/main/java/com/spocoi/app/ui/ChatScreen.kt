@@ -24,12 +24,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -297,12 +299,35 @@ private fun Composer(value: String, onChange: (String) -> Unit, canSend: Boolean
 @Composable
 private fun HistorySheet(chat: ChatModel, onPick: (String) -> Unit) {
     val palette = LocalPalette.current
+    val scope = rememberCoroutineScope()
     val history = chat.history
+    var pendingDelete by remember { mutableStateOf<String?>(null) }
+    var deleteFailed by remember { mutableStateOf(false) }
+
+    pendingDelete?.let { id ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text(stringResource(R.string.delete_conv_title), style = MaterialTheme.typography.titleLarge) },
+            text = { Text(stringResource(R.string.delete_conv_body), style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingDelete = null
+                    scope.launch { deleteFailed = !chat.delete(id) }
+                }) { Text(stringResource(R.string.delete_conv)) }
+            },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 22.dp).padding(bottom = 18.dp)) {
         Text(stringResource(R.string.your_conversations), style = MaterialTheme.typography.titleLarge, color = palette.ink)
         Gap(4.dp)
         Text(stringResource(R.string.retention), style = MaterialTheme.typography.bodySmall, color = palette.muted)
         Gap(16.dp)
+        if (deleteFailed) {
+            ErrorNote(stringResource(R.string.delete_conv_failed))
+            Gap(10.dp)
+        }
         when {
             chat.historyFailed -> ErrorNote(stringResource(R.string.history_failed))
             history == null -> CircularProgressIndicator(color = palette.brand, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
@@ -319,11 +344,24 @@ private fun HistorySheet(chat: ChatModel, onPick: (String) -> Unit) {
                             .clickable(role = Role.Button) { onPick(item.id) }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                     ) {
-                        Text(
-                            if (current) stringResource(R.string.here_now) else dayLabel(item.startedAt),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = palette.muted,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                if (current) stringResource(R.string.here_now) else dayLabel(item.startedAt),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.muted,
+                                modifier = Modifier.weight(1f),
+                            )
+                            val deleteLabel = stringResource(R.string.delete_conv_label)
+                            Text(
+                                stringResource(R.string.delete_conv),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.muted,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable(role = Role.Button, onClickLabel = deleteLabel) { pendingDelete = item.id }
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                            )
+                        }
                         Gap(2.dp)
                         Text(
                             item.preview,

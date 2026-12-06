@@ -1,5 +1,11 @@
 package com.spocoi.app.ui
 
+import android.Manifest
+import android.app.Activity
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,10 +24,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,17 +46,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.spocoi.app.Account
 import com.spocoi.app.Api
 import com.spocoi.app.ChatModel
 import com.spocoi.app.R
+import com.spocoi.app.Reminder
 import com.spocoi.app.Session
+import com.spocoi.app.Settings
 import kotlinx.coroutines.launch
 
 @Composable
@@ -53,7 +70,12 @@ fun MainTabs(session: Session, chat: ChatModel) {
     var tab by rememberSaveable { mutableStateOf("home") }
 
     // Home has its own moon; a second one behind it would only compete.
-    Backdrop(showMoon = tab != "home") {
+    Backdrop(showMoon = tab == "account") {
+        // The conversation sits on the backdrop the person chose.
+        if (tab == "chat") {
+            Box(Modifier.fillMaxSize().background(palette.canvas))
+            ChatBackdropView(Settings.backdrop, Modifier.fillMaxSize())
+        }
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Box(Modifier.weight(1f)) {
                 when (tab) {
@@ -102,6 +124,7 @@ fun AccountScreen(session: Session, chat: ChatModel) {
     val palette = LocalPalette.current
     val scope = rememberCoroutineScope()
     val open = rememberOpen()
+    val context = LocalContext.current
     var account by remember { mutableStateOf<Account?>(null) }
     var failed by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -173,6 +196,10 @@ fun AccountScreen(session: Session, chat: ChatModel) {
             }
         }
 
+        BackdropCard()
+        LanguageCard()
+        ReminderCard()
+
         Card(spacing = 0) {
             LinkRow(stringResource(R.string.write_us)) { open("mailto:contact@spocoi.com") }
             HorizontalDivider(color = palette.hairline)
@@ -184,6 +211,8 @@ fun AccountScreen(session: Session, chat: ChatModel) {
         Card(spacing = 0) {
             LinkRow(stringResource(R.string.sign_out)) {
                 chat.reset()
+                Settings.setReminder(context, false)
+                Reminder.cancel(context)
                 session.signOut()
             }
             HorizontalDivider(color = palette.hairline)
@@ -202,7 +231,11 @@ fun AccountScreen(session: Session, chat: ChatModel) {
                     deleting = true
                     scope.launch {
                         when (session.deleteAccount()) {
-                            "deleted" -> chat.reset()
+                            "deleted" -> {
+                                chat.reset()
+                                Settings.setReminder(context, false)
+                                Reminder.cancel(context)
+                            }
                             "subscription" -> deleteError = R.string.delete_sub_failed
                             else -> deleteError = R.string.delete_failed
                         }
@@ -222,6 +255,149 @@ fun AccountScreen(session: Session, chat: ChatModel) {
             title = { Text(stringResource(R.string.delete_failed_title), style = MaterialTheme.typography.titleLarge) },
             text = { Text(stringResource(message), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { TextButton(onClick = { deleteError = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+}
+
+/** Closed by default: twelve tiles and a photo row are a lot to scroll past for something set once. */
+@Composable
+private fun BackdropCard() {
+    val palette = LocalPalette.current
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Card(spacing = 12) {
+        Text(stringResource(R.string.backdrop_title), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+        val hint = stringResource(if (expanded) R.string.backdrop_hide else R.string.backdrop_show)
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClickLabel = hint) { expanded = !expanded },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Preview(Settings.backdrop, selected = false, modifier = Modifier.size(width = 34.dp, height = 44.dp), corner = 9.dp)
+            GapW(12.dp)
+            Text(stringResource(ChatBackdrops.label(Settings.backdrop)), style = MaterialTheme.typography.bodyMedium, color = palette.ink, modifier = Modifier.weight(1f))
+            Icon(Glyphs.Chevron, contentDescription = null, tint = palette.muted, modifier = Modifier.size(22.dp).rotate(if (expanded) 180f else 0f))
+        }
+        AnimatedVisibility(visible = expanded) { ChatBackdropPicker() }
+    }
+}
+
+@Composable
+private fun LanguageCard() {
+    val palette = LocalPalette.current
+    val context = LocalContext.current
+    Card(spacing = 12) {
+        Text(stringResource(R.string.language), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Settings.languages.forEach { code ->
+                val selected = Settings.language == code
+                Text(
+                    Settings.nameOf(code),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal),
+                    color = if (selected) palette.ink else palette.muted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (selected) palette.surface else Color.Transparent)
+                        .clickable(role = Role.RadioButton) {
+                            if (!selected) {
+                                Settings.chooseLanguage(context, code)
+                                // The screens are drawn again in the new language.
+                                (context as? Activity)?.recreate()
+                            }
+                        }
+                        .padding(vertical = 10.dp),
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReminderCard() {
+    val palette = LocalPalette.current
+    val context = LocalContext.current
+    var pickingTime by remember { mutableStateOf(false) }
+
+    fun turnOn() {
+        Settings.setReminder(context, true)
+        Reminder.schedule(context)
+    }
+    val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) turnOn()
+    }
+
+    Card(spacing = 10) {
+        Text(stringResource(R.string.reminders), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.daily_reminder), style = MaterialTheme.typography.bodyLarge, color = palette.ink, modifier = Modifier.weight(1f))
+            Switch(
+                checked = Settings.reminderOn,
+                onCheckedChange = { on ->
+                    when {
+                        !on -> {
+                            Settings.setReminder(context, false)
+                            Reminder.cancel(context)
+                        }
+                        Reminder.canNotify(context) -> turnOn()
+                        Build.VERSION.SDK_INT >= 33 -> askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                },
+                colors = SwitchDefaults.colors(
+                    checkedTrackColor = palette.brand,
+                    checkedThumbColor = palette.onBrand,
+                    uncheckedTrackColor = palette.ink.copy(alpha = 0.08f),
+                    uncheckedThumbColor = palette.muted,
+                    uncheckedBorderColor = palette.hairline,
+                ),
+            )
+        }
+        if (Settings.reminderOn) {
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { pickingTime = true }.padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.reminder_time), style = MaterialTheme.typography.bodyLarge, color = palette.ink, modifier = Modifier.weight(1f))
+                Text(
+                    "%02d:%02d".format(Settings.reminderHour, Settings.reminderMinute),
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.tint,
+                )
+            }
+        }
+        Text(stringResource(R.string.reminder_note), style = MaterialTheme.typography.bodySmall, color = palette.muted)
+    }
+
+    if (pickingTime) {
+        val state = rememberTimePickerState(Settings.reminderHour, Settings.reminderMinute, is24Hour = true)
+        AlertDialog(
+            onDismissRequest = { pickingTime = false },
+            text = {
+                TimePicker(
+                    state,
+                    colors = TimePickerDefaults.colors(
+                        clockDialColor = palette.ink.copy(alpha = 0.06f),
+                        clockDialSelectedContentColor = palette.onBrand,
+                        clockDialContentColor = palette.ink,
+                        selectorColor = palette.brand,
+                        timeSelectorSelectedContainerColor = palette.brand,
+                        timeSelectorSelectedContentColor = palette.onBrand,
+                        timeSelectorContainerColor = palette.ink.copy(alpha = 0.06f),
+                        timeSelectorContentColor = palette.ink,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pickingTime = false
+                    Settings.setReminder(context, true, state.hour, state.minute)
+                    Reminder.schedule(context)
+                }) { Text(stringResource(R.string.ok)) }
+            },
+            dismissButton = { TextButton(onClick = { pickingTime = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
