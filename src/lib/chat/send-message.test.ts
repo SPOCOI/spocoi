@@ -88,13 +88,28 @@ describe("sendChatMessage", () => {
     expect(forgetMessageSend).toHaveBeenCalledWith(77);
   });
 
-  it("answers a crisis message without the AI and past any limit", async () => {
+  it("sends a flagged message to the AI, past any limit, and says it was flagged", async () => {
     checkRateLimit.mockResolvedValue({ limited: true, reason: "daily" } as never);
+    generateAssistantReply.mockResolvedValue("Te aud. Dacă ești în pericol, sună la 112.");
     const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
     expect(result.status).toBe("ok");
-    expect(generateAssistantReply).not.toHaveBeenCalled();
     expect(checkRateLimit).not.toHaveBeenCalled();
+    expect(generateAssistantReply.mock.calls[0][5]).toBe(true);
     expect(String(inserted[1].content)).toContain("112");
+  });
+
+  it("does not flag an ordinary message", async () => {
+    generateAssistantReply.mockResolvedValue("Te aud.");
+    await sendChatMessage({ ...base, supabase: userClient(), content: "sunt obosit" });
+    expect(generateAssistantReply.mock.calls[0][5]).toBe(false);
+  });
+
+  it("falls back to the fixed emergency text when the AI can't answer a flagged message", async () => {
+    generateAssistantReply.mockRejectedValue(new Error("timeout"));
+    const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
+    expect(result.status).toBe("ok");
+    expect(String(inserted[1].content)).toContain("112");
+    expect(deletedIds).toEqual([]);
   });
 
   it("holds an ordinary message at the daily limit", async () => {

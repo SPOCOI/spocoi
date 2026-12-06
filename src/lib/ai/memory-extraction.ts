@@ -48,6 +48,14 @@ function getClient() {
   return client;
 }
 
+/** A remembered fact is a sentence, not a transcript: every entry goes
+ * back into each later prompt, so its length is bounded here. */
+export const MAX_MEMORY_CONTENT = 300;
+
+function clip(content: string): string {
+  return content.trim().slice(0, MAX_MEMORY_CONTENT).trim();
+}
+
 type ExistingEntry = { id: string; category: string; content: string };
 
 type ExtractionOp =
@@ -100,14 +108,14 @@ function parseOps(raw: string): ExtractionOp[] {
       typeof obj.content === "string" &&
       obj.content.trim()
     ) {
-      ops.push({ action: "add", category: obj.category, content: obj.content.trim() });
+      ops.push({ action: "add", category: obj.category, content: clip(obj.content) });
     } else if (
       obj.action === "update" &&
       typeof obj.entryId === "string" &&
       typeof obj.content === "string" &&
       obj.content.trim()
     ) {
-      ops.push({ action: "update", entryId: obj.entryId, content: obj.content.trim() });
+      ops.push({ action: "update", entryId: obj.entryId, content: clip(obj.content) });
     } else if (obj.action === "remove" && typeof obj.entryId === "string") {
       ops.push({ action: "remove", entryId: obj.entryId });
     }

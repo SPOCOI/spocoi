@@ -88,8 +88,8 @@ export async function sendChatMessage(input: {
     if (already) return already;
   }
 
-  // Someone in crisis always gets the emergency numbers, whatever their
-  // message count: that reply costs nothing and must never be withheld.
+  // Someone in crisis always gets an answer with the emergency number,
+  // whatever their message count: it must never be withheld.
   const isCrisis = containsCrisisSignal(text);
   if (!isCrisis) {
     const rateLimit = await checkRateLimit(userId, tier);
@@ -138,23 +138,27 @@ export async function sendChatMessage(input: {
   const region = (profile.region as Region | null) ?? resolveRegion(undefined);
   const crisisZone = resolveCrisisZone(input.geoCountry, region);
 
+  // The phrase detector can't read a negation ("I don't want to hurt
+  // myself"), so a flagged message still goes to the model, which is told
+  // it was flagged. The fixed emergency text is what the person gets if
+  // the model can't answer.
   let replyText: string;
-  if (isCrisis) {
-    replyText = buildCrisisReply(crisisZone, locale);
-  } else {
-    try {
-      replyText = await generateAssistantReply(
-        await recentMessages(supabase, conversationId),
-        locale,
-        tier,
-        await memoryEntries(supabase, userId, profile.personalization_enabled === true),
-        crisisZone,
-      );
-    } catch (err) {
-      console.error("sendChatMessage: reply generation failed:", err);
+  try {
+    replyText = await generateAssistantReply(
+      await recentMessages(supabase, conversationId),
+      locale,
+      tier,
+      await memoryEntries(supabase, userId, profile.personalization_enabled === true),
+      crisisZone,
+      isCrisis,
+    );
+  } catch (err) {
+    console.error("sendChatMessage: reply generation failed:", err);
+    if (!isCrisis) {
       await takeBack();
       return { status: "error", reason: "ai-unavailable" };
     }
+    replyText = buildCrisisReply(crisisZone, locale);
   }
 
   const { data: assistantMessage, error: replyError } = await admin

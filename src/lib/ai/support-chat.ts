@@ -79,6 +79,9 @@ export async function generateSupportReply(
   const response = await anthropic.messages.create({
     model: MODEL,
     max_tokens: 300,
+    // Sonnet 5 thinks by default and the thinking counts against
+    // max_tokens; with this little room it can leave no text at all.
+    thinking: { type: "disabled" },
     system,
     messages: history,
   });
