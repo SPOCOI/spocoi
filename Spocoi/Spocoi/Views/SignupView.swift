@@ -10,6 +10,7 @@ struct SignupView: View {
     @State private var birthDateSelected = false
     @State private var birthDateConfirmed = false
     @State private var specialCategoryConsent = false
+    @State private var addressForm: String?
     @State private var legalScreen: LegalDocument?
 
     private var passwordsMatch: Bool { !password.isEmpty && password == confirmPassword }
@@ -59,6 +60,16 @@ struct SignupView: View {
                     specialCategoryConsent: $specialCategoryConsent
                 )
 
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L("Cum să ți se adreseze spocoi"))
+                        .font(.poppins(size: 13))
+                        .foregroundStyle(Color.spocoiInk.opacity(0.7))
+                    AddressFormPicker(selection: $addressForm)
+                    Text(L("Opțional. Ajută doar la gramatică și se poate schimba oricând din Cont."))
+                        .font(.poppins(size: 12))
+                        .foregroundStyle(Color.spocoiInk.opacity(0.6))
+                }
+
                 Button(L("Vezi Termenii și Politica de Confidențialitate")) {
                     legalScreen = .terms
                 }
@@ -78,7 +89,8 @@ struct SignupView: View {
                             password: password,
                             birthDate: birthDate,
                             birthDateConfirmed: birthDateConfirmed,
-                            specialCategoryConsent: specialCategoryConsent
+                            specialCategoryConsent: specialCategoryConsent,
+                            addressForm: addressForm
                         )
                     }
                 } label: {

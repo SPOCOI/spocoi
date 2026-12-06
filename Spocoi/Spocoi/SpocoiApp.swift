@@ -4,6 +4,7 @@ import SwiftUI
 struct SpocoiApp: App {
     @State private var authStore: AuthStore
     @State private var subscriptionStore: SubscriptionStore
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         PoppinsFont.registerAll()
@@ -18,6 +19,10 @@ struct SpocoiApp: App {
                 .environment(\.locale, LanguageStore.shared.locale)
                 .environment(authStore)
                 .environment(subscriptionStore)
+                // Back from the confirmation email: sign in without asking again.
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await authStore.signInAfterConfirmation() } }
+                }
         }
     }
 }

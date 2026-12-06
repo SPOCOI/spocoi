@@ -3337,6 +3337,125 @@
           }
         }
       }
+    },
+    "Cum să ți se adreseze spocoi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How spocoi addresses you"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cum să ți se adreseze spocoi"
+          }
+        }
+      }
+    },
+    "La feminin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feminine"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La feminin"
+          }
+        }
+      }
+    },
+    "La masculin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masculine"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La masculin"
+          }
+        }
+      }
+    },
+    "Nu contează": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No preference"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu contează"
+          }
+        }
+      }
+    },
+    "Opțional. Ajută doar la gramatică: „obosită” sau „obosit”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. It only helps with grammar in languages that mark gender."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opțional. Ajută doar la gramatică: „obosită” sau „obosit”."
+          }
+        }
+      }
+    },
+    "Opțional. Ajută doar la gramatică și se poate schimba oricând din Cont.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. It only helps with grammar, and you can change it any time in Account."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opțional. Ajută doar la gramatică și se poate schimba oricând din Cont."
+          }
+        }
+      }
+    },
+    "Nu s-a putut salva. Încearcă din nou.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save. Try again."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu s-a putut salva. Încearcă din nou."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

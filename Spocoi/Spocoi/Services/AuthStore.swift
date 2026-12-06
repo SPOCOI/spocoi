@@ -59,7 +59,32 @@ final class AuthStore {
         return formatter
     }()
 
-    func signUp(email: String, password: String, birthDate: Date, birthDateConfirmed: Bool, specialCategoryConsent: Bool) async {
+    /// Someone who just signed up and still has to confirm their address.
+    /// Kept in memory only, so that coming back from the email signs them
+    /// in without typing everything again.
+    private var awaitingConfirmation: (email: String, password: String)?
+
+    /// Called when the app comes back to the front. Quiet: a refusal just
+    /// means the link was not opened yet.
+    func signInAfterConfirmation() async {
+        guard let pending = awaitingConfirmation, !isAuthenticated, !isLoading else { return }
+        let body = SigninBody(email: pending.email, password: pending.password)
+        guard let response: AuthResponse = try? await APIClient.shared.post("auth/signin", body: body),
+              response.status == "ok", response.accessToken != nil, response.refreshToken != nil
+        else { return }
+        awaitingConfirmation = nil
+        errorMessage = nil
+        handle(response)
+    }
+
+    func signUp(
+        email: String,
+        password: String,
+        birthDate: Date,
+        birthDateConfirmed: Bool,
+        specialCategoryConsent: Bool,
+        addressForm: String? = nil
+    ) async {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
@@ -69,9 +94,11 @@ final class AuthStore {
                 password: password,
                 birthDate: Self.birthDateFormatter.string(from: birthDate),
                 birthDateConfirmed: birthDateConfirmed,
-                specialCategoryConsent: specialCategoryConsent
+                specialCategoryConsent: specialCategoryConsent,
+                addressForm: addressForm
             )
             let response: AuthResponse = try await APIClient.shared.post("auth/signup", body: body)
+            awaitingConfirmation = response.status == "confirm-email" ? (email, password) : nil
             handle(response)
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? L("A apărut o eroare.")

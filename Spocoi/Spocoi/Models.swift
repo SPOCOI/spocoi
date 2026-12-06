@@ -43,6 +43,25 @@ struct SignupBody: Encodable {
     let birthDate: String // "yyyy-MM-dd"
     let birthDateConfirmed: Bool
     let specialCategoryConsent: Bool
+    /// "feminine", "masculine", or left out when the person skipped it.
+    var addressForm: String? = nil
+}
+
+/// Sets how the person wants to be addressed; nil clears the choice, and
+/// has to reach the server as an explicit null.
+struct AddressFormBody: Encodable {
+    let addressForm: String?
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(addressForm, forKey: .addressForm)
+    }
+
+    private enum CodingKeys: String, CodingKey { case addressForm }
+}
+
+struct StatusResponse: Decodable {
+    let status: String
 }
 
 struct AdultConfirmBody: Encodable {
@@ -161,6 +180,8 @@ struct AccountOverview: Codable, Equatable {
     let messagesToday: Int
     let dailyCap: Int
     let crisis: CrisisResources
+    /// "feminine", "masculine" or nil when the person has not chosen.
+    var addressForm: String? = nil
 
     var hasActiveSubscription: Bool { status != nil && status != "canceled" }
 }

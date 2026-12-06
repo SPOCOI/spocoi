@@ -14,6 +14,8 @@ struct AccountView: View {
     @State private var backdropExpanded = false
     @State private var legalScreen: LegalDocument?
     @State private var overview: AccountOverview?
+    @State private var addressForm: String?
+    @State private var addressSaveFailed = false
     /// An item sheet, so the numbers shown are the ones loaded at the
     /// moment of the tap rather than whatever the sheet first captured.
     @State private var help: CrisisPresentation?
@@ -34,6 +36,7 @@ struct AccountView: View {
                     appearanceCard
                     backdropCard
                     languageCard
+                    addressCard
                     reminderCard
                     privacyCard
                     leavingSection
@@ -80,6 +83,7 @@ struct AccountView: View {
     private func reload() async {
         await subscriptionStore.refreshStatus()
         if let fresh: AccountOverview = try? await authStore.authorizedGet("account") {
+            addressForm = fresh.addressForm
             withAnimation(.spring(duration: 0.5)) { overview = fresh }
         }
     }
@@ -367,6 +371,35 @@ struct AccountView: View {
                 }
             }
             .pickerStyle(.segmented)
+        }
+    }
+
+    private var addressCard: some View {
+        cardSection(title: L("Cum să ți se adreseze spocoi")) {
+            AddressFormPicker(selection: Binding(
+                get: { addressForm },
+                set: { choice in
+                    let previous = addressForm
+                    addressForm = choice
+                    addressSaveFailed = false
+                    Task {
+                        let response: StatusResponse? = try? await authStore.authorizedPost(
+                            "account/address-form",
+                            body: AddressFormBody(addressForm: choice)
+                        )
+                        if response?.status != "ok" {
+                            addressForm = previous
+                            addressSaveFailed = true
+                        }
+                    }
+                }
+            ))
+            Text(addressSaveFailed
+                ? L("Nu s-a putut salva. Încearcă din nou.")
+                : L("Opțional. Ajută doar la gramatică: „obosită” sau „obosit”."))
+                .font(.poppins(size: 12))
+                .foregroundStyle(Color.spocoiInk.opacity(0.6))
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
