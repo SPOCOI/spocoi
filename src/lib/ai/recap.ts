@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { ANTHROPIC_REQUEST_LIMITS } from "@/lib/ai/request-limits";
 import { recordUsage } from "@/lib/ai/usage-cap";
+import { withoutDashes } from "@/lib/ai/reply";
 import type { Locale } from "@/i18n/config";
 
 // The line is shown to the person on the home screen, so it gets the
@@ -64,7 +65,8 @@ function parseSummary(raw: string): ConversationSummary | null {
   if (typeof obj.summary !== "string" || !obj.summary.trim() || !isRecapTopic(obj.topic)) {
     return null;
   }
-  return { summary: obj.summary.trim(), topic: obj.topic };
+  // Same rule as the chat replies: no dashes in text the person reads.
+  return { summary: withoutDashes(obj.summary.trim()), topic: obj.topic };
 }
 
 /**

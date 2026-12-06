@@ -1,0 +1,168 @@
+package com.spocoi.app
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.json.JSONObject
+import java.util.UUID
+
+/** Why a message could not be sent just now. The text stays in the field. */
+enum class ChatLimit { Daily, Burst, Busy }
+
+/** The open conversation. The counterpart of the state in ChatView.swift. */
+class ChatModel(private val session: Session) {
+    val messages = mutableStateListOf<ChatMessage>()
+    var conversationId by mutableStateOf<String?>(null)
+        private set
+    var draft by mutableStateOf("")
+    /** What was just sent and has no reply yet. */
+    var pendingText by mutableStateOf<String?>(null)
+        private set
+    var isLoading by mutableStateOf(false)
+        private set
+    var isSending by mutableStateOf(false)
+        private set
+    var limit by mutableStateOf<ChatLimit?>(null)
+    var error by mutableStateOf<Int?>(null)
+
+    var history by mutableStateOf<List<ConversationSummary>?>(null)
+        private set
+    var historyFailed by mutableStateOf(false)
+        private set
+
+    /** The same text sent again after a failure keeps its id, so it is not saved twice. */
+    private var lastAttempt: Pair<String, String>? = null
+
+    fun reset() {
+        messages.clear()
+        conversationId = null
+        draft = ""
+        pendingText = null
+        limit = null
+        error = null
+        history = null
+        lastAttempt = null
+    }
+
+    suspend fun load() {
+        if (isLoading) return
+        isLoading = true
+        error = null
+        try {
+            val active = session.get("conversation/active").getString("conversationId")
+            show(active)
+        } catch (e: Exception) {
+            error = R.string.load_failed
+        } finally {
+            isLoading = false
+        }
+    }
+
+    private suspend fun show(id: String) {
+        val list = session.get("conversation/$id/messages").optJSONArray("messages").objects().map(ChatMessage::from)
+        conversationId = id
+        limit = null
+        messages.clear()
+        messages.addAll(list)
+    }
+
+    suspend fun startNew() {
+        error = null
+        try {
+            val response = session.post("conversations")
+            val id = response.text("conversationId")
+            if (response.optString("status") != "ok" || id == null) {
+                error = R.string.new_failed
+                return
+            }
+            conversationId = id
+            messages.clear()
+            limit = null
+        } catch (e: Exception) {
+            error = R.string.new_failed
+        }
+    }
+
+    suspend fun resume(id: String) {
+        if (id == conversationId) return
+        error = null
+        try {
+            if (session.post("conversation/$id/resume").optString("status") != "ok") {
+                error = R.string.load_failed
+                return
+            }
+            show(id)
+        } catch (e: Exception) {
+            error = R.string.load_failed
+        }
+    }
+
+    suspend fun loadHistory() {
+        historyFailed = false
+        try {
+            history = session.get("conversations").optJSONArray("conversations").objects().map {
+                ConversationSummary(
+                    id = it.getString("id"),
+                    startedAt = it.text("startedAt", "started_at") ?: "",
+                    preview = it.optString("preview"),
+                    isOpen = it.optBoolean("isOpen", it.optBoolean("is_open")),
+                )
+            }
+        } catch (e: Exception) {
+            historyFailed = true
+        }
+    }
+
+    suspend fun send() {
+        val sentTo = conversationId ?: return
+        val content = draft.trim()
+        if (content.isEmpty() || isSending) return
+        draft = ""
+        isSending = true
+        error = null
+        limit = null
+        pendingText = content
+
+        try {
+            val attempt = lastAttempt?.takeIf { it.first == content } ?: (content to UUID.randomUUID().toString())
+            lastAttempt = attempt
+            val response = session.post(
+                "conversation/$sentTo/messages",
+                JSONObject().put("content", content).put("locale", Api.language).put("clientMessageId", attempt.second),
+            )
+            val user = response.optJSONObject("userMessage")
+            val assistant = response.optJSONObject("assistantMessage")
+            when {
+                response.optString("status") == "ok" && user != null && assistant != null -> {
+                    lastAttempt = null
+                    pendingText = null
+                    // If another conversation was opened meanwhile, the two
+                    // belong to the one left behind and show up there.
+                    if (conversationId == sentTo) {
+                        for (message in listOf(ChatMessage.from(user), ChatMessage.from(assistant))) {
+                            if (messages.none { it.id == message.id }) messages.add(message)
+                        }
+                    }
+                }
+                response.optString("status") == "rate-limited" -> limit = when (response.optString("reason")) {
+                    "daily" -> ChatLimit.Daily
+                    "burst" -> ChatLimit.Burst
+                    else -> ChatLimit.Busy
+                }
+                else -> error = R.string.send_failed
+            }
+        } catch (e: ApiError) {
+            error = if (e is ApiError.Network) R.string.err_network else R.string.send_failed
+        } catch (e: Exception) {
+            error = R.string.send_failed
+        }
+
+        // Nothing was saved, so the text goes back to the field instead of vanishing.
+        if (pendingText != null) {
+            pendingText = null
+            if (draft.isEmpty()) draft = content
+        }
+        isSending = false
+    }
+}

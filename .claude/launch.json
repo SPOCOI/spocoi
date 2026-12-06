@@ -4,8 +4,19 @@
     {
       "name": "spocoi-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "android-mirror",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "android/tools/mirror.mjs"
+      ],
+      "port": 3210
     }
   ]
 }
