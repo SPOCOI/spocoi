@@ -14,9 +14,9 @@ private enum ChatLimit: Equatable {
 
     var detail: String {
         switch self {
-        case .daily: L("Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut.")
-        case .burst: L("Ai trimis multe mesaje la rând. Mai încearcă într-un minut.")
-        case .busy: L("Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos.")
+        case .daily: L("Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut. Dacă ești în pericol, sună la 112.")
+        case .burst: L("Ai trimis multe mesaje la rând. Mai încearcă într-un minut. Dacă ești în pericol, sună la 112.")
+        case .busy: L("Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos. Dacă ești în pericol, sună la 112.")
         }
     }
 }

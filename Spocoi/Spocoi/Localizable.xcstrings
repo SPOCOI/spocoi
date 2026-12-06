@@ -256,19 +256,19 @@
         }
       }
     },
-    "Ai trimis multe mesaje la rând. Mai încearcă într-un minut.": {
+    "Ai trimis multe mesaje la rând. Mai încearcă într-un minut. Dacă ești în pericol, sună la 112.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You've sent many messages in a row. Try again in a minute."
+            "value": "You've sent many messages in a row. Try again in a minute. If you are in danger, call 112."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ai trimis multe mesaje la rând. Mai încearcă într-un minut."
+            "value": "Ai trimis multe mesaje la rând. Mai încearcă într-un minut. Dacă ești în pericol, sună la 112."
           }
         }
       }
@@ -1536,19 +1536,19 @@
         }
       }
     },
-    "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut.": {
+    "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut. Dacă ești în pericol, sună la 112.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The limit resets overnight. What you wrote is still below; nothing was lost."
+            "value": "The limit resets overnight. What you wrote is still below; nothing was lost. If you are in danger, call 112."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut."
+            "value": "Limita se reia peste noapte. Ce ai scris a rămas mai jos, nu s-a pierdut. Dacă ești în pericol, sună la 112."
           }
         }
       }
@@ -3117,19 +3117,19 @@
         }
       }
     },
-    "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos.": {
+    "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos. Dacă ești în pericol, sună la 112.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again a little later. What you wrote is still below."
+            "value": "Try again a little later. What you wrote is still below. If you are in danger, call 112."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos."
+            "value": "Încearcă din nou puțin mai târziu. Ce ai scris a rămas mai jos. Dacă ești în pericol, sună la 112."
           }
         }
       }
