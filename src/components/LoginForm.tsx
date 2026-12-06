@@ -12,7 +12,7 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "unconfirmed">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -23,18 +23,18 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
       router.push(localizedHref("/home", locale));
       router.refresh();
     } else {
-      setStatus("error");
+      setStatus(result.message?.toLowerCase().includes("not confirmed") ? "unconfirmed" : "error");
     }
   }
 
   const errorMessage =
-    status === "error" ? t.errorInvalidCredentials : null;
+    status === "error" ? t.errorInvalidCredentials : status === "unconfirmed" ? t.errorEmailNotConfirmed : null;
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-7">
       <h1 className="text-xl font-semibold tracking-tight">{t.signInTitle}</h1>
 
-      {confirmFailed && status !== "error" && (
+      {confirmFailed && status !== "error" && status !== "unconfirmed" && (
         <p role="status" className="mt-4 rounded-xl bg-paper px-4 py-3 text-sm leading-relaxed text-ink-soft">
           {t.confirmLinkFailed}
         </p>
@@ -56,9 +56,14 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-sm font-medium text-ink-soft">
-            {t.passwordLabel}
-          </label>
+          <div className="flex items-baseline justify-between gap-3">
+            <label htmlFor="password" className="text-sm font-medium text-ink-soft">
+              {t.passwordLabel}
+            </label>
+            <Link href={localizedHref("/forgot-password", locale)} className="text-sm text-ink-soft underline hover:text-ink">
+              {t.forgotLink}
+            </Link>
+          </div>
           <input
             id="password"
             type="password"

@@ -53,8 +53,14 @@ export function SignupForm({ locale }: { locale: Locale }) {
       setErrorMessage(t.errorConsentRequired);
       setStatus("error");
     } else {
-      const isUserExists = result.message?.toLowerCase().includes("already registered");
-      setErrorMessage(isUserExists ? t.errorUserExists : t.errorGeneric);
+      const reason = result.message?.toLowerCase() ?? "";
+      setErrorMessage(
+        reason.includes("already registered")
+          ? t.errorUserExists
+          : reason.includes("password")
+            ? t.errorWeakPassword
+            : t.errorGeneric,
+      );
       setStatus("error");
     }
   }

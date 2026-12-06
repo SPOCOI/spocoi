@@ -9,7 +9,7 @@ import { getClientIp, getOrCreateDeviceId, isRateLimited, recordRateLimitEvent }
 // visitor's own email, so replying is just hitting "Reply" — no new
 // dashboard or ticket system.
 const TO_ADDRESS = "hello@spocoi.com";
-const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@spocoi.com>";
+const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@mail.spocoi.com>";
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);

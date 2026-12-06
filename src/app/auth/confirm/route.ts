@@ -23,5 +23,20 @@ export async function GET(request: NextRequest) {
     if (!error) redirect(next);
   }
 
+  // A link from Supabase's own verify page arrives with a one-time code
+  // instead of the token.
+  const code = searchParams.get("code");
+  if (code) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) redirect(next);
+  }
+
+  // A password link that no longer works goes back to where a new one
+  // is asked for, in the same language.
+  if (next.endsWith("/reset-password")) {
+    redirect(`${next.slice(0, -"/reset-password".length)}/forgot-password?error=expired`);
+  }
+
   redirect("/login?error=confirm");
 }

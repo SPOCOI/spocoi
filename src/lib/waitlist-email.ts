@@ -11,7 +11,7 @@ export function tierForPosition(position: number): WaitlistTier {
   return null;
 }
 
-const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@spocoi.com>";
+const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@mail.spocoi.com>";
 
 const TIER_LABEL: Record<Exclude<WaitlistTier, null>, Record<Locale, string>> = {
   founder: { ro: "Fondator", en: "Founder" },

@@ -97,6 +97,41 @@ export async function signIn(email: string, password: string): Promise<AuthResul
   return { status: "ok" };
 }
 
+/** Sends a link for choosing a new password. The answer is the same
+ * whether or not the address has an account, so it can't be used to find
+ * out who is signed up. */
+export async function requestPasswordReset(email: string, locale: Locale): Promise<{ status: "ok" | "wait" }> {
+  const address = email.trim();
+  if (!address || address.length > 320) return { status: "ok" };
+  const supabase = await createClient();
+  const origin = await siteOrigin();
+  const { error } = await supabase.auth.resetPasswordForEmail(address, {
+    redirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(localizedHref("/reset-password", locale))}`,
+  });
+  if (error?.status === 429) return { status: "wait" };
+  if (error) console.error("requestPasswordReset failed:", error);
+  return { status: "ok" };
+}
+
+/** Sets a new password for the person the emailed link signed in. */
+export async function updatePassword(
+  password: string,
+): Promise<{ status: "ok" | "expired" | "same" | "weak" | "error" }> {
+  if (password.length < 8 || password.length > 200) return { status: "weak" };
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "expired" };
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (!error) return { status: "ok" };
+  if (error.code === "same_password") return { status: "same" };
+  if (error.code === "weak_password") return { status: "weak" };
+  console.error("updatePassword failed:", error);
+  return { status: "error" };
+}
+
 export async function signOut(locale: Locale) {
   const supabase = await createClient();
   await supabase.auth.signOut();

@@ -75,6 +75,8 @@ export const config = {
     "/login",
     "/signup",
     "/signup/check-email",
+    "/forgot-password",
+    "/reset-password",
     "/account",
     "/admin",
     "/en",
@@ -90,5 +92,7 @@ export const config = {
     "/en/login",
     "/en/signup",
     "/en/signup/check-email",
+    "/en/forgot-password",
+    "/en/reset-password",
   ],
 };

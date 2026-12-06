@@ -51,6 +51,8 @@ export function ChatConversation({
   const [messages, setMessages] = useState(initialMessages);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  // What was just sent, shown at once while the reply is on its way.
+  const [pending, setPending] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [summarizing, setSummarizing] = useState(false);
@@ -80,6 +82,7 @@ export function ChatConversation({
     lastAttempt.current = attempt;
 
     setSending(true);
+    setPending(text);
     setDraft("");
     setNotice(null);
     let result: Awaited<ReturnType<typeof sendMessage>>;
@@ -90,6 +93,7 @@ export function ChatConversation({
       result = { status: "error", reason: "db-error" };
     }
     setSending(false);
+    setPending(null);
 
     if (result.status === "ok") {
       lastAttempt.current = null;
@@ -124,7 +128,7 @@ export function ChatConversation({
   return (
     <>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-6">
-        {messages.length === 0 && (
+        {messages.length === 0 && !pending && (
           <p className="text-center text-sm text-ink-faint">{emptyState}</p>
         )}
         {messages.map((m) =>
@@ -148,6 +152,16 @@ export function ChatConversation({
               <span className="text-xs text-ink-faint">{formatTime(m.created_at, locale)}</span>
             </div>
           ),
+        )}
+        {pending && (
+          <div className="flex flex-col items-end">
+            <div
+              className="max-w-[80%] rounded-2xl rounded-br-sm border border-line px-4 py-2.5 text-[15px] leading-relaxed text-ink"
+              style={{ background: "var(--chat-surface)" }}
+            >
+              {pending}
+            </div>
+          </div>
         )}
         {sending && (
           <div className="flex gap-1 py-1">

@@ -55,6 +55,12 @@ export async function POST(request: NextRequest) {
   if (typeof path !== "string" || !path.startsWith("/") || path.length > MAX_PATH_LENGTH) {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
+  // The admin panel and anything that isn't the live site (a preview
+  // deployment, a developer's machine) are not visitors.
+  const isAdminPath = /^\/(en\/)?admin(\/|$)/.test(path);
+  if (isAdminPath || process.env.VERCEL_ENV !== "production") {
+    return NextResponse.json({ status: "ok" });
+  }
   if (tooManyFrom(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown")) {
     return NextResponse.json({ status: "ok" });
   }
