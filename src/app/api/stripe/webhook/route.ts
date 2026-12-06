@@ -64,13 +64,15 @@ async function upsertSubscription(params: {
     },
     { onConflict: "user_id" },
   );
-  if (error) console.error("stripe webhook: upsertSubscription failed:", error);
+  // Thrown, not just logged: the route then answers 500 and Stripe sends
+  // the event again, instead of a payment being taken with no plan given.
+  if (error) throw new Error(`subscriptions upsert failed: ${error.message}`);
 
   const { error: profileError } = await admin
     .from("profiles")
     .update({ tier: params.tier })
     .eq("id", params.userId);
-  if (profileError) console.error("stripe webhook: profiles tier update failed:", profileError);
+  if (profileError) throw new Error(`profiles tier update failed: ${profileError.message}`);
 }
 
 export async function POST(request: Request) {

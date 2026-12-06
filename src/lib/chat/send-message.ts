@@ -3,6 +3,7 @@ import { waitUntil } from "@vercel/functions";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ChatMessage } from "@/app/actions/conversations";
 import { generateAssistantReply } from "@/lib/ai/reply";
+import { REPLY_ABANDONED_AFTER_MS } from "@/lib/ai/request-limits";
 import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -188,6 +189,12 @@ function isUuid(value: unknown): value is string {
 const IN_PROGRESS_CHECKS = 5;
 const IN_PROGRESS_WAIT_MS = 1500;
 
+/** True when a message has waited longer than any reply could still take. */
+export function isAbandoned(createdAt: string, now: number = Date.now()): boolean {
+  const sentAt = Date.parse(createdAt);
+  return Number.isFinite(sentAt) && now - sentAt > REPLY_ABANDONED_AFTER_MS;
+}
+
 /**
  * The stored message and its reply, if this message was already sent.
  * Null when it wasn't (including when it was taken back after a failure,
@@ -221,6 +228,13 @@ async function alreadySent(
       .maybeSingle();
     if (reply) {
       return { status: "ok", userMessage: userMessage as ChatMessage, assistantMessage: reply as ChatMessage };
+    }
+    // A first attempt that died halfway (the function was cut off) leaves
+    // the message with no reply and nothing still working on one. It is
+    // taken back so this retry starts clean instead of waiting forever.
+    if (isAbandoned((userMessage as ChatMessage).created_at)) {
+      await supabaseAdmin().from("messages").delete().eq("id", (userMessage as ChatMessage).id);
+      return null;
     }
     if (check < IN_PROGRESS_CHECKS - 1) await new Promise((resolve) => setTimeout(resolve, IN_PROGRESS_WAIT_MS));
   }

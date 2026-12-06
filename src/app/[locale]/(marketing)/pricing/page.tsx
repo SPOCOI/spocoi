@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { PricingTiers } from "@/components/PricingTiers";
-import { REGION_HEADER, resolveRegion, type Region } from "@/lib/region";
+import { resolvePricingRegion } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 import { pageAlternates } from "@/lib/site";
@@ -23,7 +23,7 @@ export default async function PricingPage({
   const t = getDictionary(locale).pricing;
 
   const headersList = await headers();
-  const region = (headersList.get(REGION_HEADER) as Region | null) ?? resolveRegion(undefined);
+  const region = resolvePricingRegion(headersList);
 
   return (
     <>

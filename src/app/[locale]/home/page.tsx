@@ -46,7 +46,13 @@ export default async function HomePage({
 
   const [mood, conversations] = await Promise.all([getMoodState(), listConversations()]);
   const moodState: MoodState = mood ?? { phase: 0, checkedInToday: true, trend: null };
-  const recap = moodState.checkedInToday ? await getOrCreateDailyRecap(locale) : null;
+  // The recap is an extra: if it can't be made, the page opens without it.
+  const recap = moodState.checkedInToday
+    ? await getOrCreateDailyRecap(locale).catch((error) => {
+        console.error("home: daily recap failed:", error);
+        return null;
+      })
+    : null;
 
   return (
     <div className="chat-shell min-h-dvh" style={{ background: "var(--chat-bg)" }}>

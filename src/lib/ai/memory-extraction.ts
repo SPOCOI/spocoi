@@ -1,5 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { ANTHROPIC_REQUEST_LIMITS } from "@/lib/ai/request-limits";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { isPlatformCapExceeded, recordUsage } from "@/lib/ai/usage-cap";
 
@@ -42,7 +43,7 @@ function getClient() {
   if (!client) {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY — check .env.local.");
-    client = new Anthropic({ apiKey });
+    client = new Anthropic({ apiKey, ...ANTHROPIC_REQUEST_LIMITS });
   }
   return client;
 }

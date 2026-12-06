@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { getStripe, getPriceId, type PaidTier } from "@/lib/stripe";
-import { REGION_HEADER, resolveRegion } from "@/lib/region";
+import { resolvePricingRegion } from "@/lib/region";
 import { localizedHref, type Locale } from "@/i18n/config";
 
 async function siteOrigin() {
@@ -13,6 +13,9 @@ async function siteOrigin() {
   const proto = h.get("x-forwarded-proto") ?? "http";
   return `${proto}://${h.get("host")}`;
 }
+
+/** Stripe statuses in which a subscription still charges, or will again. */
+const STILL_BILLING = new Set(["active", "trialing", "past_due", "unpaid", "paused"]);
 
 /** Starts a Stripe-hosted Checkout session for a paid tier and returns
  * its URL — the client redirects the browser there. We don't create or
@@ -32,21 +35,30 @@ export async function createCheckoutSession(
   // would overwrite the App Store row while Apple keeps billing.
   const { data: existing } = await supabase
     .from("subscriptions")
-    .select("source, status")
+    .select("source, status, stripe_customer_id")
     .eq("user_id", user.id)
     .maybeSingle();
   if (existing?.source === "apple" && existing.status !== "canceled") {
     return { status: "error", message: "managed-by-app-store" };
   }
+  // A plan that is still being paid for is changed from the billing portal.
+  // A second checkout would start a second subscription next to the first,
+  // and both would be charged.
+  if (existing?.source === "stripe" && STILL_BILLING.has(existing.status)) {
+    return { status: "error", message: "already-subscribed" };
+  }
 
-  const h = await headers();
-  const region = (h.get(REGION_HEADER) as ReturnType<typeof resolveRegion> | null) ?? resolveRegion(undefined);
+  const region = resolvePricingRegion(await headers());
   const origin = await siteOrigin();
+  // Someone who paid before comes back as the same Stripe customer.
+  const customer = existing?.stripe_customer_id
+    ? { customer: existing.stripe_customer_id as string }
+    : { customer_email: user.email };
 
   try {
     const session = await getStripe().checkout.sessions.create({
       mode: "subscription",
-      customer_email: user.email,
+      ...customer,
       client_reference_id: user.id,
       line_items: [{ price: getPriceId(tier, region), quantity: 1 }],
       success_url: `${origin}${localizedHref("/account", locale)}?checkout=success`,

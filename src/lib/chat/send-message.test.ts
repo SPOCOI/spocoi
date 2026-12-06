@@ -184,3 +184,23 @@ describe("sendChatMessage", () => {
     });
   });
 });
+
+describe("isAbandoned", () => {
+  const now = Date.parse("2026-12-06T12:00:00Z");
+
+  it("leaves a message alone while a reply could still be on its way", async () => {
+    const { isAbandoned } = await import("./send-message");
+    expect(isAbandoned("2026-12-06T11:59:30Z", now)).toBe(false);
+    expect(isAbandoned("2026-12-06T11:58:45Z", now)).toBe(false);
+  });
+
+  it("gives up on a message that has waited longer than any reply takes", async () => {
+    const { isAbandoned } = await import("./send-message");
+    expect(isAbandoned("2026-12-06T11:58:00Z", now)).toBe(true);
+  });
+
+  it("does not take back a message whose time can't be read", async () => {
+    const { isAbandoned } = await import("./send-message");
+    expect(isAbandoned("now", now)).toBe(false);
+  });
+});

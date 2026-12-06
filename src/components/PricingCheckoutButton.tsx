@@ -38,6 +38,12 @@ export function PricingCheckoutButton({
       return;
     }
 
+    // The plan they already pay for is changed from the account page.
+    if (result.message === "already-subscribed") {
+      router.push(localizedHref("/account", locale));
+      return;
+    }
+
     setStatus("error");
   }
 

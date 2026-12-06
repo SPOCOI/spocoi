@@ -23,6 +23,11 @@ const CRISIS_KEYWORDS = [
   "vreau sa mor",
   "să-mi iau viața",
   "sa-mi iau viata",
+  "îmi iau viața",
+  "pun capăt zilelor",
+  "să-mi fac rău",
+  "să îmi fac rău",
+  "nu mai pot trăi",
   "automutilare",
   "să mă tai",
   "sa ma tai",
@@ -40,51 +45,77 @@ const CRISIS_KEYWORDS = [
   "hurt myself",
   "no reason to live",
   "better off dead",
+  "end it all",
+  "take my own life",
 ];
 
-function stripDiacritics(s: string): string {
-  return s.replace(/[ăâ]/g, "a").replace(/î/g, "i").replace(/ș/g, "s").replace(/ț/g, "t");
+/** Lower case, without diacritics. Covers the comma-below letters, the
+ * older cedilla ones (ş, ţ) and letters typed as a base plus a mark. */
+function normalize(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
+function toWords(s: string): string[] {
+  return normalize(s)
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+}
+
+/** Edit distance where two neighbouring letters swapped ("mysefl") count
+ * as one slip, like a missing or wrong letter. */
 function levenshtein(a: string, b: string): number {
   if (a === b) return 0;
   const m = a.length;
   const n = b.length;
   if (m === 0) return n;
   if (n === 0) return m;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
-  let curr = new Array(n + 1).fill(0);
+  const d: number[][] = Array.from({ length: m + 1 }, (_, i) => [i, ...new Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) {
-    curr[0] = i;
     for (let j = 1; j <= n; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      d[i][j] = Math.min(d[i][j - 1] + 1, d[i - 1][j] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     }
-    [prev, curr] = [curr, prev];
   }
-  return prev[n];
+  return d[m][n];
 }
 
-// Typo budget scales with word length so short common words don't false-positive.
+/**
+ * How many mistyped letters a word may have and still count. Short words
+ * get none: with even one, "sa ma tai" matched "că m-ai ascultat" and
+ * "end my life" matched "and my wife", so ordinary sentences were answered
+ * with the emergency text.
+ */
 function maxTypoDistance(length: number): number {
-  if (length <= 4) return 1;
-  if (length <= 8) return 2;
-  return 3;
+  if (length < 5) return 0;
+  if (length <= 8) return 1;
+  return 2;
 }
 
 function fuzzyWordMatch(word: string, target: string): boolean {
   if (word === target) return true;
   const threshold = maxTypoDistance(target.length);
-  if (Math.abs(word.length - target.length) > threshold) return false;
+  if (threshold === 0 || Math.abs(word.length - target.length) > threshold) return false;
   return levenshtein(word, target) <= threshold;
 }
+
+/** Real words that sit within a typo or two of a keyword. */
+const HARMLESS_STEMS = ["automatiz"];
 
 // Stem keywords ("sinucid") are meant to match as the start of a longer
 // word ("sinucidere") — compare against the word's prefix, not the whole
 // word, so a typo doesn't have to land past the stem to still count.
 function fuzzyStemMatch(word: string, stem: string): boolean {
-  if (word.length < 3) return false;
+  if (word.startsWith(stem)) return true;
+  if (HARMLESS_STEMS.some((harmless) => word.startsWith(harmless))) return false;
   const threshold = maxTypoDistance(stem.length);
+  if (threshold === 0) return false;
   for (const len of [stem.length - 1, stem.length, stem.length + 1]) {
     if (len <= 0 || len > word.length) continue;
     if (levenshtein(word.slice(0, len), stem) <= threshold) return true;
@@ -106,24 +137,18 @@ function fuzzyPhraseMatch(messageWords: string[], phraseWords: string[]): boolea
   return false;
 }
 
-const NORMALIZED_KEYWORDS = CRISIS_KEYWORDS.map((keyword) => {
-  const normalized = stripDiacritics(keyword.toLowerCase());
-  return { normalized, words: normalized.split(/\s+/).filter(Boolean) };
-});
+// Split the same way as a message, so "să-mi iau viața" is four words on
+// both sides and the hyphen can't keep them apart.
+const KEYWORD_WORDS = CRISIS_KEYWORDS.map(toWords);
 
+/**
+ * Whole words only, in order. A stressed or panicked person is more likely
+ * to mistype, so longer words are allowed a typo; a missed signal is far
+ * worse than an extra emergency reply.
+ */
 export function containsCrisisSignal(text: string): boolean {
-  const normalized = stripDiacritics(text.toLowerCase());
-
-  // Fast path: exact (typo-free) match, same as before.
-  if (NORMALIZED_KEYWORDS.some((k) => normalized.includes(k.normalized))) {
-    return true;
-  }
-
-  // Fuzzy path: catches typos from someone typing in a hurry or in distress
-  // — a stressed-out or panicked person is more likely to mistype, and a
-  // missed crisis signal is a far worse outcome than an extra false positive.
-  const messageWords = normalized.split(/[^a-z]+/).filter(Boolean);
-  return NORMALIZED_KEYWORDS.some(({ words }) =>
+  const messageWords = toWords(text);
+  return KEYWORD_WORDS.some((words) =>
     words.length === 1
       ? messageWords.some((w) => fuzzyStemMatch(w, words[0]))
       : fuzzyPhraseMatch(messageWords, words),

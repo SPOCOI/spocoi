@@ -66,8 +66,7 @@ export function resolveCrisisZoneHeader(value: string | null | undefined): Crisi
   return isCrisisZone(value) ? value : "MD";
 }
 
-/** Vercel's edge sets this on every request it serves. */
-export const GEO_COUNTRY_HEADER = "x-vercel-ip-country";
+export { GEO_COUNTRY_HEADER } from "@/lib/region";
 
 const RESOURCES: Record<Locale, Record<CrisisZone, CrisisResources>> = {
   ro: {
