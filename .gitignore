@@ -49,3 +49,6 @@ DerivedData/
 
 # local voice listening tests (audio samples, not part of the app)
 /voice-tests/
+
+# output of npm run eval:safety
+evals/results/
