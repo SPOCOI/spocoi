@@ -115,6 +115,17 @@ export function ChatConversation({
     }
   }
 
+  // The newest message is what the person came for: the chat opens on it
+  // and follows it as messages arrive. The first jump is instant; later
+  // ones glide, unless the person asked their device for less motion.
+  const endRef = useRef<HTMLDivElement>(null);
+  const hasScrolled = useRef(false);
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    endRef.current?.scrollIntoView({ block: "end", behavior: hasScrolled.current && !calm ? "smooth" : "auto" });
+    hasScrolled.current = true;
+  }, [messages.length, pending, sending]);
+
   // A message written on the home page is sent as soon as the chat opens.
   // It is taken out of the tab's storage first, so it is sent only once.
   useEffect(() => {
@@ -170,6 +181,7 @@ export function ChatConversation({
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-faint" />
           </div>
         )}
+        <div ref={endRef} aria-hidden="true" className="scroll-mb-40" />
       </main>
 
       <footer

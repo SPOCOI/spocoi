@@ -15,8 +15,11 @@ final class LanguageStore {
     private(set) var code: String
 
     private init() {
-        let preferred = Bundle.main.preferredLocalizations.first ?? "ro"
-        code = Self.supported.contains(preferred) ? preferred : "ro"
+        // The first of the phone's languages that the app speaks. If none
+        // is, English rather than Romanian: the same choice the website
+        // makes for a browser in a language it does not have.
+        let wanted = Locale.preferredLanguages.map { String($0.prefix(2)).lowercased() }
+        code = wanted.first { Self.supported.contains($0) } ?? "en"
     }
 
     /// Dates and numbers follow the screen's language, not the phone's.

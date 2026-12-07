@@ -54,9 +54,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "cap-exceeded" }, { status: 503 });
   }
 
+  // Counted before the model is called: counted afterwards, a burst of
+  // requests sent together would all pass the check above.
+  await recordRateLimitEvent("support_chat", ip, deviceId);
+
   try {
     const reply = await generateSupportReply(messages, locale);
-    await recordRateLimitEvent("support_chat", ip, deviceId);
     return NextResponse.json({ reply });
   } catch (error) {
     console.error("support-chat: generation failed:", error);

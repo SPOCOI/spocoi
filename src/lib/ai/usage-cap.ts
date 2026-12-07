@@ -28,6 +28,12 @@ const PRICING: Record<string, { input: number; output: number }> = {
  */
 const FREE_DAILY_CAP_USD = 5;
 const TOTAL_DAILY_CAP_USD = 25;
+/**
+ * The public support chat can be reached without an account, so it gets a
+ * small budget of its own and is left out of the total above: traffic
+ * nobody signed in for must not be able to switch the product off.
+ */
+const SUPPORT_DAILY_CAP_USD = 3;
 
 function computeCost(model: string, inputTokens: number, outputTokens: number): number {
   const pricing = PRICING[model];
@@ -89,8 +95,11 @@ async function sumCostSince(since: string, tier?: Tier | "support"): Promise<num
 export async function isPlatformCapExceeded(tier: string): Promise<boolean> {
   const since = todayStartUtc();
 
+  const supportToday = await sumCostSince(since, "support");
+  if (tier === "support") return supportToday >= SUPPORT_DAILY_CAP_USD;
+
   const totalToday = await sumCostSince(since);
-  if (totalToday >= TOTAL_DAILY_CAP_USD) return true;
+  if (totalToday - supportToday >= TOTAL_DAILY_CAP_USD) return true;
 
   if (tier === "free") {
     const freeToday = await sumCostSince(since, "free");

@@ -42,14 +42,18 @@ object Settings {
         reminderMinute = saved.getInt("reminderMinute", 0)
     }
 
-    /** The first of the phone's languages that the app speaks; Romanian if none is. */
+    /**
+     * The first of the phone's languages that the app speaks. If none is,
+     * English: someone whose phone is in Polish or Spanish is likelier to
+     * read it than Romanian, the same choice the website makes.
+     */
     private fun systemLanguage(context: Context): String {
         val wanted = context.resources.configuration.locales
         for (index in 0 until wanted.size()) {
             val code = wanted.get(index)?.language
             if (code in languages) return code!!
         }
-        return "ro"
+        return "en"
     }
 
     /** Each language is listed under its own name, so it can be found by someone who cannot read the current one. */
@@ -93,7 +97,7 @@ object Settings {
      * Used by the screen and by the reminder, which runs without a screen.
      */
     fun localized(context: Context): Context {
-        val saved = open(context).getString("language", null)?.takeIf { it in languages } ?: return context
+        val saved = open(context).getString("language", null)?.takeIf { it in languages } ?: systemLanguage(context)
         val locale = localeOf(saved)
         Locale.setDefault(locale)
         val configuration = Configuration(context.resources.configuration)

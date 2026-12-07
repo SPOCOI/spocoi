@@ -9,7 +9,7 @@ import { runMemoryExtraction } from "@/lib/ai/memory-extraction";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
-import { resolveCrisisZone } from "@/lib/crisis";
+import { resolveCrisisZone, type CrisisZone } from "@/lib/crisis";
 import { resolveRegion, type Region } from "@/lib/region";
 import { MAX_MESSAGE_LENGTH, checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
 import type { Locale } from "@/i18n/config";
@@ -64,23 +64,55 @@ export async function sendChatMessage(input: {
   if (!text) return { status: "error", reason: "empty" };
   if (text.length > MAX_MESSAGE_LENGTH) return { status: "error", reason: "too-long" };
 
-  const { data: profile } = await supabase
+  // Worked out first, because every failure below is handled differently
+  // for someone who may be in danger: they are never left with a bare
+  // "could not send".
+  const isCrisis = containsCrisisSignal(text);
+  const unsavedCrisisReply = (zone: CrisisZone, replyText?: string): SendChatMessageResult => {
+    const now = new Date().toISOString();
+    return {
+      status: "ok",
+      userMessage: { id: crypto.randomUUID(), role: "user", modality, content: text, created_at: now },
+      assistantMessage: {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        modality,
+        content: replyText ?? buildCrisisReply(zone, locale),
+        created_at: now,
+      },
+    } as SendChatMessageResult;
+  };
+  const zoneWithoutProfile = resolveCrisisZone(input.geoCountry, resolveRegion(undefined));
+
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("tier, region, personalization_enabled, adult_confirmed_at")
     .eq("id", userId)
     .single();
+  if (profileError && isCrisis) {
+    console.error("sendChatMessage (profile read) failed on a flagged message:", profileError);
+    return unsavedCrisisReply(zoneWithoutProfile);
+  }
   // Unconfirmed accounts are asked their age before they see the chat;
   // this is the lock behind that door.
   if (!profile?.adult_confirmed_at) return { status: "error", reason: "adult-confirmation-required" };
   const tier: string = profile.tier ?? "free";
 
   // A message can only go into a conversation of the sender's own.
-  const { data: owned } = await supabase
+  const { data: owned, error: ownedError } = await supabase
     .from("conversations")
     .select("id")
     .eq("id", conversationId)
     .eq("user_id", userId)
     .maybeSingle();
+  // Who to call depends on where the person is now, not where they
+  // signed up; the profile's region is only the fallback.
+  const region = (profile.region as Region | null) ?? resolveRegion(undefined);
+  const crisisZone = resolveCrisisZone(input.geoCountry, region);
+  if (ownedError && isCrisis) {
+    console.error("sendChatMessage (ownership read) failed on a flagged message:", ownedError);
+    return unsavedCrisisReply(crisisZone);
+  }
   if (!owned) return { status: "error", reason: "not-found" };
 
   const clientMessageId = isUuid(input.clientMessageId) ? input.clientMessageId : null;
@@ -90,12 +122,14 @@ export async function sendChatMessage(input: {
   }
 
   // Someone in crisis always gets an answer with the emergency number,
-  // whatever their message count: it must never be withheld.
-  const isCrisis = containsCrisisSignal(text);
-  if (!isCrisis) {
-    const rateLimit = await checkRateLimit(userId, tier);
-    if (rateLimit.limited) return { status: "rate-limited", reason: rateLimit.reason };
-    if (await isPlatformCapExceeded(tier)) return { status: "rate-limited", reason: "platform" };
+  // whatever their message count: it must never be withheld. Past the
+  // limits that answer is the fixed emergency text rather than a reply
+  // from the model, so a flagged phrase can't be used to run up cost
+  // without bound or to spend the day's budget for everyone else.
+  const rateLimit = await checkRateLimit(userId, tier);
+  const overLimit = rateLimit.limited || (await isPlatformCapExceeded(tier));
+  if (overLimit && !isCrisis) {
+    return { status: "rate-limited", reason: rateLimit.limited ? rateLimit.reason : "platform" };
   }
 
   const admin = supabaseAdmin();
@@ -123,6 +157,7 @@ export async function sendChatMessage(input: {
   if (insertError || !userMessage) {
     console.error("sendChatMessage (user insert) failed:", insertError);
     await forgetMessageSend(sendEventId);
+    if (isCrisis) return unsavedCrisisReply(crisisZone);
     return { status: "error", reason: "db-error" };
   }
 
@@ -134,17 +169,14 @@ export async function sendChatMessage(input: {
     await forgetMessageSend(sendEventId);
   };
 
-  // Who to call depends on where the person is now, not where they
-  // signed up; the profile's region is only the fallback.
-  const region = (profile.region as Region | null) ?? resolveRegion(undefined);
-  const crisisZone = resolveCrisisZone(input.geoCountry, region);
-
   // The phrase detector can't read a negation ("I don't want to hurt
   // myself"), so a flagged message still goes to the model, which is told
   // it was flagged. The fixed emergency text is what the person gets if
   // the model can't answer.
   let replyText: string;
-  try {
+  if (overLimit) {
+    replyText = buildCrisisReply(crisisZone, locale);
+  } else try {
     replyText = await generateAssistantReply(
       await recentMessages(supabase, conversationId),
       locale,
@@ -170,8 +202,10 @@ export async function sendChatMessage(input: {
     .single();
   if (replyError || !assistantMessage) {
     console.error("sendChatMessage (assistant insert) failed:", replyError);
-    // A crisis message stays even if the reply couldn't be saved.
-    if (!isCrisis) await takeBack();
+    // A crisis message stays even if the reply couldn't be saved, and the
+    // person still gets the reply that was written for them.
+    if (isCrisis) return unsavedCrisisReply(crisisZone, replyText);
+    await takeBack();
     return { status: "error", reason: "db-error" };
   }
 

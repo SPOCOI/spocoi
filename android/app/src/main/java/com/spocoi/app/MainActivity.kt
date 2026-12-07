@@ -69,6 +69,12 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(session.isAuthenticated, model.didBootstrap) {
                     if (model.didBootstrap) session.loadAdultConfirmation()
                 }
+                // However the session ended (signed out, account deleted, or
+                // refused by the server), the conversation leaves with it:
+                // the next person to sign in on this phone must not see it.
+                LaunchedEffect(session.isAuthenticated) {
+                    if (!session.isAuthenticated) model.chat.reset()
+                }
 
                 val screen = when {
                     !model.didBootstrap -> "splash"

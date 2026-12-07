@@ -2,14 +2,27 @@ import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
 import { checkAgeAndConsent } from "@/lib/age";
-import { isAdultConfirmed, recordAdultConfirmation } from "@/lib/adult-confirmation";
+import { recordAdultConfirmation } from "@/lib/adult-confirmation";
 
 /** Whether this account has been through the age check. Accounts made
  * with Apple or Google, or before the 18+ rule, have not. */
 export async function GET(request: NextRequest) {
   const auth = await getMobileUser(request);
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  return NextResponse.json({ confirmed: await isAdultConfirmed(auth.supabase, auth.user.id) });
+  // A read that fails is not an answer. Saying "not confirmed" here would
+  // put the age step in front of someone who already passed it, so the
+  // app is told the answer is unavailable and carries on; messages from an
+  // unconfirmed account are refused on the server either way.
+  const { data, error } = await auth.supabase
+    .from("profiles")
+    .select("adult_confirmed_at")
+    .eq("id", auth.user.id)
+    .maybeSingle();
+  if (error || !data) {
+    console.error("confirm-adult: reading the profile failed:", error ?? "no row");
+    return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  }
+  return NextResponse.json({ confirmed: Boolean(data.adult_confirmed_at) });
 }
 
 /** The same questions as email signup, for an account that skipped them. */

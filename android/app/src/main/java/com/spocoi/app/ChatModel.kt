@@ -131,9 +131,12 @@ class ChatModel(private val session: Session) {
     }
 
     suspend fun send() {
-        val sentTo = conversationId ?: return
         val content = draft.trim()
         if (content.isEmpty() || isSending) return
+        // The conversation didn't load (no signal when the chat opened):
+        // sending tries again first, so the button is never a dead end.
+        if (conversationId == null) load()
+        val sentTo = conversationId ?: return
         draft = ""
         isSending = true
         error = null

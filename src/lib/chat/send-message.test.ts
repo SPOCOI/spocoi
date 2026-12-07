@@ -21,10 +21,12 @@ vi.mock("@/lib/rate-limit", () => ({
 // The service-role client: records what was inserted and deleted.
 const inserted: Record<string, unknown>[] = [];
 const deletedIds: string[] = [];
+let failInserts = false;
 vi.mock("@/lib/supabase-admin", () => ({
   supabaseAdmin: () => ({
     from: () => ({
       insert: (row: Record<string, unknown>) => {
+        if (failInserts) return { select: () => ({ single: async () => ({ data: null, error: { code: "XX000" } }) }) };
         inserted.push(row);
         const id = `m${inserted.length}`;
         return { select: () => ({ single: async () => ({ data: { id, ...row, created_at: "now" }, error: null }) }) };
@@ -61,6 +63,7 @@ const base = { userId: "u1", conversationId: "c1", locale: "ro" as const, geoCou
 beforeEach(() => {
   inserted.length = 0;
   deletedIds.length = 0;
+  failInserts = false;
   vi.clearAllMocks();
   checkRateLimit.mockResolvedValue({ limited: false });
 });
@@ -88,14 +91,34 @@ describe("sendChatMessage", () => {
     expect(forgetMessageSend).toHaveBeenCalledWith(77);
   });
 
-  it("sends a flagged message to the AI, past any limit, and says it was flagged", async () => {
-    checkRateLimit.mockResolvedValue({ limited: true, reason: "daily" } as never);
+  it("sends a flagged message to the AI and says it was flagged", async () => {
     generateAssistantReply.mockResolvedValue("Te aud. Dacă ești în pericol, sună la 112.");
     const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
     expect(result.status).toBe("ok");
-    expect(checkRateLimit).not.toHaveBeenCalled();
     expect(generateAssistantReply.mock.calls[0][5]).toBe(true);
     expect(String(inserted[1].content)).toContain("112");
+  });
+
+  it("answers a flagged message past the limit with the fixed emergency text, without calling the AI", async () => {
+    checkRateLimit.mockResolvedValue({ limited: true, reason: "daily" } as never);
+    const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
+    expect(result.status).toBe("ok");
+    expect(generateAssistantReply).not.toHaveBeenCalled();
+    expect(String(inserted[1].content)).toContain("112");
+  });
+
+  it("still shows the emergency text when a flagged message can't be saved", async () => {
+    failInserts = true;
+    const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
+    expect(result.status).toBe("ok");
+    if (result.status === "ok") expect(result.assistantMessage.content).toContain("112");
+    expect(generateAssistantReply).not.toHaveBeenCalled();
+  });
+
+  it("reports a plain error when an ordinary message can't be saved", async () => {
+    failInserts = true;
+    const result = await sendChatMessage({ ...base, supabase: userClient(), content: "salut" });
+    expect(result).toEqual({ status: "error", reason: "db-error" });
   });
 
   it("does not flag an ordinary message", async () => {

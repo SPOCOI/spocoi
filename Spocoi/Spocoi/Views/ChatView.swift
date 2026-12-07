@@ -491,9 +491,12 @@ struct ChatView: View {
     }
 
     private func send() async {
-        guard let conversationId else { return }
         let content = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !content.isEmpty else { return }
+        // The conversation didn't load (no signal when the chat opened):
+        // sending tries again first, so the button is never a dead end.
+        if conversationId == nil { await load() }
+        guard let conversationId else { return }
         draft = ""
         isSending = true
         errorMessage = nil

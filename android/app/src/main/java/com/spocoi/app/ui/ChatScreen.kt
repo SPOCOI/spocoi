@@ -131,7 +131,7 @@ fun ChatScreen(chat: ChatModel, modifier: Modifier = Modifier) {
             Composer(
                 value = chat.draft,
                 onChange = { chat.draft = it },
-                canSend = chat.draft.isNotBlank() && !chat.isSending && chat.conversationId != null,
+                canSend = chat.draft.isNotBlank() && !chat.isSending && !chat.isLoading,
             ) { scope.launch { chat.send() } }
         }
     }
