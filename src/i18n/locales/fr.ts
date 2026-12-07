@@ -287,6 +287,7 @@ export const fr = {
     confirmLinkFailed:
       "Le lien de confirmation a expiré ou a déjà été utilisé. Si vous avez confirmé votre adresse, connectez-vous ici.",
     errorInvalidCredentials: "E-mail ou mot de passe incorrect.",
+    errorTooManyAttempts: "Trop de tentatives. Réessayez dans quelques minutes.",
     errorUserExists: "Il existe déjà un compte avec cet e-mail.",
     errorGeneric: "Quelque chose s'est mal passé. Réessayez.",
     errorRateLimited: "Trop de comptes ont été créés récemment depuis cette connexion. Réessayez dans quelques heures.",

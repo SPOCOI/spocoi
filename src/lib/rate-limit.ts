@@ -88,6 +88,35 @@ export async function forgetMessageSend(eventId: number | null): Promise<void> {
   if (error) console.error("forgetMessageSend failed:", error);
 }
 
+export type SendClaim = { limited: false; eventId: number } | { limited: true; reason: "burst" | "daily" };
+
+/**
+ * Checks the limits and records the send in one step in the database, so
+ * requests arriving at the same instant take turns instead of all reading
+ * the same count and all passing. Returns the log entry's id, to be taken
+ * back with forgetMessageSend if no reply comes.
+ */
+export async function claimMessageSend(userId: string, tier: string): Promise<SendClaim> {
+  const { data, error } = await supabaseAdmin().rpc("record_message_send_if_allowed", {
+    p_user_id: userId,
+    p_daily_cap: dailyMessageCap(tier),
+    p_day_start: dailyWindowStart(),
+    p_burst_max: BURST_MAX_MESSAGES,
+    p_burst_seconds: BURST_WINDOW_SECONDS,
+  });
+  const row = (Array.isArray(data) ? data[0] : data) as { event_id: number | null; refused: string | null } | null;
+  // If the limit can't be read, hold the message rather than wave it
+  // through: an unreadable limit is not an absent one.
+  if (error || !row) {
+    console.error("claimMessageSend failed:", error);
+    return { limited: true, reason: "burst" };
+  }
+  if (row.event_id === null) return { limited: true, reason: row.refused === "daily" ? "daily" : "burst" };
+  return { limited: false, eventId: Number(row.event_id) };
+}
+
+/** Read-only look at the limits, for screens that show them. Sending goes
+ * through claimMessageSend. */
 export async function checkRateLimit(userId: string, tier: string): Promise<RateLimitResult> {
   const burstSince = new Date(Date.now() - BURST_WINDOW_SECONDS * 1000).toISOString();
   const burstCount = await countSendsSince(userId, burstSince);

@@ -1,6 +1,7 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isAuthAttemptRefused } from "@/lib/abuse-rate-limit";
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -14,6 +15,8 @@ export async function POST(request: NextRequest) {
   if (typeof email !== "string" || typeof password !== "string") {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
+
+  if (await isAuthAttemptRefused("signin", email)) return NextResponse.json({ status: "rate-limited" });
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

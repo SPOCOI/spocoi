@@ -295,6 +295,7 @@ export const dictionaries = {
       confirmLinkFailed:
         "Linkul de confirmare a expirat sau a fost deja folosit. Dacă ți-ai confirmat adresa, autentifică-te aici.",
       errorInvalidCredentials: "Email sau parolă greșite.",
+      errorTooManyAttempts: "Prea multe încercări. Mai încearcă peste câteva minute.",
       errorUserExists: "Există deja un cont cu acest email.",
       errorGeneric: "Ceva n-a mers bine. Mai încearcă o dată.",
       errorRateLimited: "Prea multe conturi create recent de la această conexiune. Mai încearcă peste câteva ore.",
@@ -636,6 +637,7 @@ export const dictionaries = {
       confirmLinkFailed:
         "That confirmation link has expired or was already used. If you've confirmed your address, sign in here.",
       errorInvalidCredentials: "Wrong email or password.",
+      errorTooManyAttempts: "Too many attempts. Please try again in a few minutes.",
       errorUserExists: "An account with this email already exists.",
       errorGeneric: "Something went wrong. Please try again.",
       errorRateLimited: "Too many accounts created recently from this connection. Please try again in a few hours.",

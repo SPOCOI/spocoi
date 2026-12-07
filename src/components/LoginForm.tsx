@@ -12,7 +12,7 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "unconfirmed" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "unconfirmed" | "failed" | "limited">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -27,6 +27,8 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
     if (result.status === "ok") {
       router.push(localizedHref("/home", locale));
       router.refresh();
+    } else if (result.status === "rate-limited") {
+      setStatus("limited");
     } else {
       setStatus(result.message?.toLowerCase().includes("not confirmed") ? "unconfirmed" : "error");
     }
@@ -39,7 +41,9 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
         ? t.errorEmailNotConfirmed
         : status === "failed"
           ? t.errorGeneric
-          : null;
+          : status === "limited"
+            ? t.errorTooManyAttempts
+            : null;
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-7">

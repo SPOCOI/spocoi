@@ -7,7 +7,13 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { localizedHref, type Locale } from "@/i18n/config";
 import { REGION_HEADER, resolveRegion } from "@/lib/region";
-import { getClientIp, getOrCreateDeviceId, isRateLimited, recordRateLimitEvent } from "@/lib/abuse-rate-limit";
+import {
+  getClientIp,
+  getOrCreateDeviceId,
+  isAuthAttemptRefused,
+  isRateLimited,
+  recordRateLimitEvent,
+} from "@/lib/abuse-rate-limit";
 import { checkAgeAndConsent } from "@/lib/age";
 import { recordAdultConfirmation } from "@/lib/adult-confirmation";
 import { closeAgeGate, isAgeGateClosed } from "@/lib/age-gate";
@@ -106,6 +112,7 @@ export async function resendConfirmation(
 }
 
 export async function signIn(email: string, password: string): Promise<AuthResult> {
+  if (await isAuthAttemptRefused("signin", email)) return { status: "rate-limited" };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
@@ -122,6 +129,7 @@ export async function signIn(email: string, password: string): Promise<AuthResul
 export async function requestPasswordReset(email: string, locale: Locale): Promise<{ status: "ok" | "wait" }> {
   const address = email.trim();
   if (!address || address.length > 320) return { status: "ok" };
+  if (await isAuthAttemptRefused("password_reset", address)) return { status: "wait" };
   const supabase = await createClient();
   const origin = await siteOrigin();
   const { error } = await supabase.auth.resetPasswordForEmail(address, {

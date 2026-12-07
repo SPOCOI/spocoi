@@ -289,6 +289,7 @@ export const it = {
     confirmLinkFailed:
       "Il link di conferma è scaduto o è già stato usato. Se hai confermato il tuo indirizzo, accedi qui.",
     errorInvalidCredentials: "Email o password errate.",
+    errorTooManyAttempts: "Troppi tentativi. Riprova tra qualche minuto.",
     errorUserExists: "Esiste già un account con questa email.",
     errorGeneric: "Qualcosa non ha funzionato. Riprova.",
     errorRateLimited: "Troppi account creati di recente da questa connessione. Riprova tra qualche ora.",

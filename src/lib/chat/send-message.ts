@@ -11,7 +11,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { containsCrisisSignal, buildCrisisReply } from "@/lib/crisis-detection";
 import { resolveCrisisZone, type CrisisZone } from "@/lib/crisis";
 import { resolveRegion, type Region } from "@/lib/region";
-import { MAX_MESSAGE_LENGTH, checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
+import { MAX_MESSAGE_LENGTH, claimMessageSend, forgetMessageSend } from "@/lib/rate-limit";
 import type { Locale } from "@/i18n/config";
 
 // How much history gets sent to the AI per reply — deliberately NOT what
@@ -126,14 +126,21 @@ export async function sendChatMessage(input: {
   // limits that answer is the fixed emergency text rather than a reply
   // from the model, so a flagged phrase can't be used to run up cost
   // without bound or to spend the day's budget for everyone else.
-  const rateLimit = await checkRateLimit(userId, tier);
-  const overLimit = rateLimit.limited || (await isPlatformCapExceeded(tier));
-  if (overLimit && !isCrisis) {
-    return { status: "rate-limited", reason: rateLimit.limited ? rateLimit.reason : "platform" };
+  let limitReason: "burst" | "daily" | "platform" | null = null;
+  let sendEventId: number | null = null;
+  if (await isPlatformCapExceeded(tier)) {
+    limitReason = "platform";
+  } else {
+    // Counted and recorded in one step, so messages sent at the same
+    // instant cannot all slip under the limit.
+    const claim = await claimMessageSend(userId, tier);
+    if (claim.limited) limitReason = claim.reason;
+    else sendEventId = claim.eventId;
   }
+  const overLimit = limitReason !== null;
+  if (limitReason && !isCrisis) return { status: "rate-limited", reason: limitReason };
 
   const admin = supabaseAdmin();
-  const sendEventId = await recordMessageSend(userId);
 
   const { data: userMessage, error: insertError } = await admin
     .from("messages")

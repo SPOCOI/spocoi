@@ -8,13 +8,11 @@ vi.mock("@/lib/ai/usage-cap", () => ({ isPlatformCapExceeded: vi.fn(async () => 
 const generateAssistantReply = vi.fn();
 vi.mock("@/lib/ai/reply", () => ({ generateAssistantReply: (...a: unknown[]) => generateAssistantReply(...a) }));
 
-const recordMessageSend = vi.fn(async () => 77);
 const forgetMessageSend = vi.fn(async () => {});
-const checkRateLimit = vi.fn(async () => ({ limited: false as const }));
+const claimMessageSend = vi.fn(async () => ({ limited: false as const, eventId: 77 }));
 vi.mock("@/lib/rate-limit", () => ({
   MAX_MESSAGE_LENGTH: 4000,
-  checkRateLimit: (...a: unknown[]) => checkRateLimit(...(a as [])),
-  recordMessageSend: (...a: unknown[]) => recordMessageSend(...(a as [])),
+  claimMessageSend: (...a: unknown[]) => claimMessageSend(...(a as [])),
   forgetMessageSend: (...a: unknown[]) => forgetMessageSend(...(a as [])),
 }));
 
@@ -65,7 +63,7 @@ beforeEach(() => {
   deletedIds.length = 0;
   failInserts = false;
   vi.clearAllMocks();
-  checkRateLimit.mockResolvedValue({ limited: false });
+  claimMessageSend.mockResolvedValue({ limited: false, eventId: 77 });
 });
 
 describe("sendChatMessage", () => {
@@ -100,7 +98,7 @@ describe("sendChatMessage", () => {
   });
 
   it("answers a flagged message past the limit with the fixed emergency text, without calling the AI", async () => {
-    checkRateLimit.mockResolvedValue({ limited: true, reason: "daily" } as never);
+    claimMessageSend.mockResolvedValue({ limited: true, reason: "daily" } as never);
     const result = await sendChatMessage({ ...base, supabase: userClient(), content: "vreau să mor" });
     expect(result.status).toBe("ok");
     expect(generateAssistantReply).not.toHaveBeenCalled();
@@ -136,7 +134,7 @@ describe("sendChatMessage", () => {
   });
 
   it("holds an ordinary message at the daily limit", async () => {
-    checkRateLimit.mockResolvedValue({ limited: true, reason: "daily" } as never);
+    claimMessageSend.mockResolvedValue({ limited: true, reason: "daily" } as never);
     const result = await sendChatMessage({ ...base, supabase: userClient(), content: "salut" });
     expect(result).toEqual({ status: "rate-limited", reason: "daily" });
     expect(inserted).toHaveLength(0);
@@ -191,7 +189,7 @@ describe("sendChatMessage", () => {
       expect(result).toEqual({ status: "ok", userMessage: stored, assistantMessage: storedReply });
       expect(inserted).toHaveLength(0);
       expect(generateAssistantReply).not.toHaveBeenCalled();
-      expect(recordMessageSend).not.toHaveBeenCalled();
+      expect(claimMessageSend).not.toHaveBeenCalled();
     });
 
     it("is sent normally, with its id saved, when nothing is stored under it", async () => {

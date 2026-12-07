@@ -1,8 +1,17 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
-export type RateLimitKind = "signup" | "waitlist" | "pricing_test" | "contact" | "support_chat";
+export type RateLimitKind =
+  | "signup"
+  | "waitlist"
+  | "pricing_test"
+  | "contact"
+  | "support_chat"
+  | "signin"
+  | "email_code"
+  | "password_reset";
 
 /**
  * Sliding-window caps, not a lifetime total — a shared home/office network
@@ -17,6 +26,11 @@ const LIMITS: Record<RateLimitKind, { windowMs: number; max: number }> = {
   contact: { windowMs: 60 * 60 * 1000, max: 3 },
   // Each one is a paid model call from a visitor who isn't signed in.
   support_chat: { windowMs: 60 * 60 * 1000, max: 30 },
+  // Guessing a password or a six-digit code, and flooding someone's inbox
+  // with codes or reset links. Counted per connection and per address.
+  signin: { windowMs: 15 * 60 * 1000, max: 10 },
+  email_code: { windowMs: 60 * 60 * 1000, max: 5 },
+  password_reset: { windowMs: 60 * 60 * 1000, max: 3 },
 };
 
 const DEVICE_COOKIE_NAME = "spocoi-device";
@@ -88,4 +102,22 @@ export async function recordRateLimitEvent(
     .from("rate_limit_events")
     .insert({ kind, ip: ip ?? null, device_id: deviceId });
   if (error) console.error("recordRateLimitEvent failed:", error);
+}
+
+/**
+ * One attempt at something that takes an email address: refused when this
+ * connection or this address has made too many lately, counted otherwise.
+ * Every attempt counts, successful or not. The address is stored only as
+ * a hash, in the column the other limits use for the device id; the phone
+ * apps keep no cookie, so a device id would be new on every request.
+ */
+export async function isAuthAttemptRefused(
+  kind: "signin" | "email_code" | "password_reset",
+  email: string,
+): Promise<boolean> {
+  const ip = await getClientIp();
+  const key = `email:${createHash("sha256").update(email.trim().toLowerCase()).digest("hex")}`;
+  if (await isRateLimited(kind, ip, key)) return true;
+  await recordRateLimitEvent(kind, ip, key);
+  return false;
 }

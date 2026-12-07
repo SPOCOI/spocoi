@@ -287,6 +287,7 @@ export const de = {
     confirmLinkFailed:
       "Der Bestätigungslink ist abgelaufen oder wurde bereits verwendet. Wenn du deine Adresse bestätigt hast, melde dich hier an.",
     errorInvalidCredentials: "E-Mail oder Passwort ist falsch.",
+    errorTooManyAttempts: "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
     errorUserExists: "Mit dieser E-Mail-Adresse gibt es bereits ein Konto.",
     errorGeneric: "Etwas ist schiefgegangen. Versuch es noch einmal.",
     errorRateLimited: "Über diese Verbindung wurden zuletzt zu viele Konten erstellt. Versuch es in ein paar Stunden noch einmal.",

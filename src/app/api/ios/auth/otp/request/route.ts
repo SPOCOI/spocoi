@@ -1,6 +1,7 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isAuthAttemptRefused } from "@/lib/abuse-rate-limit";
 
 /// Passwordless login for existing users only — shouldCreateUser: false
 /// keeps this from becoming a silent signup path that bypasses the age
@@ -16,6 +17,10 @@ export async function POST(request: NextRequest) {
   const { email } = (body ?? {}) as { email?: unknown };
   if (typeof email !== "string") {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
+  }
+
+  if (await isAuthAttemptRefused("email_code", email)) {
+    return NextResponse.json({ error: "rate-limited" }, { status: 429 });
   }
 
   const supabase = createClient(

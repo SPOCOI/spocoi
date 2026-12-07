@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { summarizeConversation, type RecapTopic } from "@/lib/ai/recap";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
-import { checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
+import { claimMessageSend, forgetMessageSend } from "@/lib/rate-limit";
 import { loadOrCreateDailyRecap } from "@/lib/recap/daily";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 
@@ -60,8 +60,9 @@ export async function summarizeCurrentConversation(
   // A summary is a paid model call like any reply, so it counts as one of
   // the day's messages and obeys the same pace. Without this, the button
   // could be pressed without end.
-  if ((await checkRateLimit(user.id, tier)).limited) return null;
-  const sendEvent = await recordMessageSend(user.id);
+  const claim = await claimMessageSend(user.id, tier);
+  if (claim.limited) return null;
+  const sendEvent = claim.eventId;
 
   const { data: messages } = await supabase
     .from("messages")
