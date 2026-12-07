@@ -48,8 +48,12 @@ describe("preferredLocale", () => {
     expect(preferredLocale({ acceptLanguage: "ro-RO,ro;q=0.9,en;q=0.8", country: "IT" })).toBe("ro");
   });
 
-  it("falls back to Romanian when nothing is known", () => {
+  it("stays Romanian when nothing is known", () => {
     expect(preferredLocale({})).toBe("ro");
-    expect(preferredLocale({ cookie: "xx", acceptLanguage: "pl-PL", country: "PL" })).toBe("ro");
+  });
+
+  it("offers English to a browser in a language the site does not speak", () => {
+    expect(preferredLocale({ cookie: "xx", acceptLanguage: "pl-PL", country: "PL" })).toBe("en");
+    expect(preferredLocale({ acceptLanguage: "ru-RU", country: "MD" })).toBe("ro");
   });
 });

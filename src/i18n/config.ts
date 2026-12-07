@@ -87,7 +87,7 @@ function browserLocale(acceptLanguage: string | null | undefined): Locale | null
  * The language a first-time visitor sees on an address with no language in
  * it. Their own earlier choice wins. A browser set to Romanian keeps
  * Romanian wherever the person is: the diaspora is who the site was built
- * for. Otherwise the country decides, then the browser, then Romanian.
+ * for. Otherwise the country decides, then the browser, then English.
  */
 export function preferredLocale(input: {
   cookie?: string | null;
@@ -99,7 +99,10 @@ export function preferredLocale(input: {
   if (browser === "ro") return "ro";
   const byCountry = input.country ? COUNTRY_LOCALE[input.country.toUpperCase()] : undefined;
   if (byCountry && isLocale(byCountry)) return byCountry;
-  return browser ?? defaultLocale;
+  if (browser) return browser;
+  // A browser in a language we do not speak is likelier to read English
+  // than Romanian. No language at all (a crawler) keeps the default.
+  return input.acceptLanguage && isLocale("en") ? "en" : defaultLocale;
 }
 
 /** The language prefix an address starts with, if it is one we serve. */
