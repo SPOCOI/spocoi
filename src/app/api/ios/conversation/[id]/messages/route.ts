@@ -5,6 +5,10 @@ import { sendChatMessage } from "@/lib/chat/send-message";
 import { GEO_COUNTRY_HEADER } from "@/lib/crisis";
 import { appLocale, defaultLocale, type Locale } from "@/i18n/config";
 
+// A reply is one model call; if it has not come back in a minute it will
+// not, and the app should be told rather than left waiting.
+export const maxDuration = 60;
+
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await getMobileUser(request);
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

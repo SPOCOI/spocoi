@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { headers } from "next/headers";
 import { GEO_COUNTRY_HEADER } from "@/lib/crisis";
 import { sendChatMessage, type SendChatMessageResult } from "@/lib/chat/send-message";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { putAwayOpenConversation } from "@/lib/conversation-switch";
 import { listConversationHistory, type ConversationSummary } from "@/lib/conversation-history";
 
@@ -177,7 +177,8 @@ export async function sendMessage(
     userId: user.id,
     conversationId,
     content,
-    locale,
+    // Sent by the browser, so not to be trusted to be one of ours.
+    locale: isLocale(locale) ? locale : defaultLocale,
     geoCountry: (await headers()).get(GEO_COUNTRY_HEADER),
     clientMessageId,
   });

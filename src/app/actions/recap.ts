@@ -5,7 +5,7 @@ import { summarizeConversation, type RecapTopic } from "@/lib/ai/recap";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
 import { checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
 import { loadOrCreateDailyRecap } from "@/lib/recap/daily";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 
 export type DailyRecap = { id: string; topic: RecapTopic; summary: string };
 
@@ -76,7 +76,11 @@ export async function summarizeCurrentConversation(
     return null;
   }
 
-  const result = await summarizeConversation([...messages].reverse(), locale, tier);
+  const result = await summarizeConversation(
+    [...messages].reverse(),
+    isLocale(locale) ? locale : defaultLocale,
+    tier,
+  );
   // No summary came back, so it does not count.
   if (!result?.summary) await forgetMessageSend(sendEvent);
   return result?.summary ?? null;

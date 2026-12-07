@@ -36,8 +36,14 @@ const TOTAL_DAILY_CAP_USD = 25;
 const SUPPORT_DAILY_CAP_USD = 3;
 
 function computeCost(model: string, inputTokens: number, outputTokens: number): number {
-  const pricing = PRICING[model];
-  if (!pricing) return 0;
+  let pricing = PRICING[model];
+  if (!pricing) {
+    // A model missing from the table must not count as free: that would
+    // quietly switch the daily cap off. It is charged at the dearest rate
+    // known, and the log says which row to add.
+    console.error(`computeCost: no price for model "${model}"; charging the highest known rate.`);
+    pricing = Object.values(PRICING).reduce((a, b) => (b.output > a.output ? b : a));
+  }
   return (inputTokens / 1_000_000) * pricing.input + (outputTokens / 1_000_000) * pricing.output;
 }
 
