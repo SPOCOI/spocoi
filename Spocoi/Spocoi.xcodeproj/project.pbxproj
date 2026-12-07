@@ -91,6 +91,9 @@
 			knownRegions = (
 				ro,
 				en,
+				fr,
+				de,
+				it,
 				Base,
 			);
 			mainGroup = AAB8B2833067F70200720901;

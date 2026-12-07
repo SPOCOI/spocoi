@@ -188,4 +188,6 @@ fun rememberOpen(): (String) -> Unit {
     }
 }
 
-fun legalUrl(page: String, language: String) = "https://www.spocoi.com/$language/legal/$page"
+/** The legal pages are written in Romanian and English only; every other language reads the English ones. */
+fun legalUrl(page: String, language: String) =
+    "https://www.spocoi.com/${if (language == "ro") "ro" else "en"}/legal/$page"

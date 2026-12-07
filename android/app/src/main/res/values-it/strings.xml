@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian: machine-drafted, pending review by a native speaker before publication. -->
+<resources>
+    <string name="tagline">Un posto tranquillo\nin cui parlare.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Accedi</string>
+    <string name="sign_in_code">Accedi con un codice ricevuto via email</string>
+    <string name="no_account">Non hai ancora un account? Creane uno</string>
+    <string name="create_account">Crea un account</string>
+    <string name="password_min">Password (almeno 8 caratteri)</string>
+    <string name="confirm_password">Conferma la password</string>
+    <string name="passwords_differ">Le password non coincidono.</string>
+    <string name="see_terms">Leggi i Termini e condizioni e l\'Informativa sulla privacy</string>
+    <string name="birth_date">Data di nascita</string>
+    <string name="birth_note">La usiamo una sola volta, per confermare la tua età. Conserviamo solo l\'anno.</string>
+    <string name="birth_confirm">Confermo che la data di nascita inserita qui sopra è quella reale e mi assumo la responsabilità della sua correttezza.</string>
+    <string name="consent">Acconsento a che spocoi tratti dati sul mio stato emotivo, come descritto nell\'Informativa sulla privacy.</string>
+    <string name="adults_only_title">spocoi è riservato ai maggiorenni</string>
+    <string name="adults_only_body">Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, la linea di ascolto per bambini e ragazzi risponde gratuitamente al 116 111 in Romania, in Moldavia e nella maggior parte dei paesi dell\'UE.</string>
+    <string name="one_more_step">Ancora un passo prima di continuare</string>
+    <string name="one_more_body">Al tuo account mancano ancora la data di nascita e il consenso qui sotto. Li chiediamo una sola volta.</string>
+    <string name="continue_">Continua</string>
+    <string name="sign_out">Esci dall\'account</string>
+    <string name="code_title">Accedi con un codice</string>
+    <string name="send_code">Invia il codice</string>
+    <string name="code_sent">Abbiamo inviato un codice a %1$s. Controlla anche la cartella Spam.</string>
+    <string name="code_field">Codice ricevuto via email</string>
+    <string name="confirm_code">Conferma il codice</string>
+    <string name="err_generic">Qualcosa non ha funzionato.</string>
+    <string name="err_network">Problema di rete. Controlla la connessione.</string>
+    <string name="err_decoding">Risposta inattesa dal server.</string>
+    <string name="err_session">La sessione è scaduta.</string>
+    <string name="err_confirm_email">Controlla la tua email per confermare l\'account.</string>
+    <string name="err_consent">Conferma la tua età e il tuo consenso.</string>
+    <string name="err_rate">Troppi tentativi. Riprova più tardi.</string>
+    <string name="limit_daily_title">Hai raggiunto il limite di messaggi per oggi</string>
+    <string name="limit_daily_body">Il limite si azzera durante la notte. Quello che hai scritto è ancora qui sotto; non è andato perso nulla. Se sei in pericolo, chiama il 112.</string>
+    <string name="limit_burst_title">Un po\' più piano</string>
+    <string name="limit_burst_body">Hai inviato molti messaggi di seguito. Riprova tra un minuto. Se sei in pericolo, chiama il 112.</string>
+    <string name="limit_busy_title">spocoi è molto richiesto in questo momento</string>
+    <string name="limit_busy_body">Riprova tra poco. Quello che hai scritto è ancora qui sotto. Se sei in pericolo, chiama il 112.</string>
+    <string name="here_now">Sei qui adesso</string>
+    <string name="new_conversation">Nuova conversazione</string>
+    <string name="your_conversations">Le tue conversazioni</string>
+    <string name="starter_1">Ho avuto una giornata difficile.</string>
+    <string name="starter_2">È tardi e non riesco a dormire.</string>
+    <string name="starter_3">C\'è qualcosa che mi pesa e non so da dove cominciare.</string>
+    <string name="starter_4">Ho solo voglia di parlare con qualcuno.</string>
+    <string name="retention">I messaggi vengono conservati per 30 giorni, poi si eliminano da soli.</string>
+    <string name="send_failed">Non è stato possibile inviare il messaggio.</string>
+    <string name="new_failed">Non siamo riusciti ad avviare una nuova conversazione.</string>
+    <string name="load_failed">Non siamo riusciti a caricare la conversazione.</string>
+    <string name="history_failed">Non siamo riusciti a caricare le tue conversazioni. Riprova.</string>
+    <string name="empty_sub">Comincia da dove vuoi. Resta tra noi.</string>
+    <string name="starters_title">Oppure parti da una di queste</string>
+    <string name="composer_hint">Scrivi quello che senti…</string>
+    <string name="empty_title">Raccontami\ncosa ti pesa</string>
+    <string name="send">Invia</string>
+    <string name="typing">spocoi sta scrivendo</string>
+    <string name="close">Chiudi</string>
+    <string name="history_empty">Non hai ancora nessuna conversazione. La prima inizia quando scrivi il primo messaggio.</string>
+    <string name="your_account">Il tuo account</string>
+    <string name="subscription">Piano</string>
+    <string name="free">Gratis</string>
+    <string name="messages_today">%1$s di %2$s messaggi oggi</string>
+    <string name="need_help">Hai bisogno di aiuto adesso?</string>
+    <string name="in_danger">Se sei in pericolo,\nchiama subito</string>
+    <string name="call">Chiama: %1$s</string>
+    <string name="crisis_many">spocoi non può intervenire in un\'emergenza e non sostituisce una persona che possa aiutarti subito. Ai numeri qui sotto risponde qualcuno che può farlo.</string>
+    <string name="crisis_one">spocoi non può intervenire in un\'emergenza e non sostituisce una persona che possa aiutarti subito. Al numero qui sotto risponde qualcuno che può farlo.</string>
+    <string name="support">Assistenza</string>
+    <string name="write_us">Scrivici</string>
+    <string name="privacy">Informativa sulla privacy</string>
+    <string name="terms">Termini e condizioni</string>
+    <string name="delete_account">Elimina account</string>
+    <string name="delete_title">Eliminare definitivamente il tuo account?</string>
+    <string name="delete_body">Le tue conversazioni, la tua luna e tutto ciò che è legato al tuo account vengono eliminati definitivamente. Dopo non potremo recuperare nulla.</string>
+    <string name="delete_confirm">Elimina definitivamente</string>
+    <string name="cancel">Annulla</string>
+    <string name="delete_failed_title">Il tuo account non è stato eliminato</string>
+    <string name="delete_failed">Qualcosa non ha funzionato. Il tuo account è rimasto invariato. Riprova tra poco.</string>
+    <string name="delete_sub_failed">Non siamo riusciti a interrompere il tuo piano, quindi non è stato eliminato nulla. Riprova o scrivici a contact@spocoi.com.</string>
+    <string name="member_since">Qui dal giorno %1$s</string>
+    <string name="valid_until">Valido fino al giorno %1$s</string>
+    <string name="ok">OK</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_account">Account</string>
+    <string name="tab_home">Home</string>
+    <string name="continue_chat">Continua la conversazione</string>
+    <string name="home_note">Per quanto oggi sia difficile, qui puoi parlarne. Senza liste d\'attesa, senza fretta.</string>
+    <string name="moon_phase">La tua luna, fase %1$s di 6</string>
+    <string name="line_morning">Un nuovo giorno. Prenditela con calma.</string>
+    <string name="line_day">Prenditi un minuto per te.</string>
+    <string name="line_evening">La giornata è finita. Com\'è stata?</string>
+    <string name="line_night">È tardi. Sono qui.</string>
+    <string name="mood_question">Come ti senti oggi, rispetto a ieri?</string>
+    <string name="mood_worse">Peggio</string>
+    <string name="mood_same">Uguale</string>
+    <string name="mood_better">Meglio</string>
+    <string name="recap_title">Ieri, in breve</string>
+    <string name="recap_seen">Ho capito</string>
+    <string name="hello_morning">Buongiorno</string>
+    <string name="hello_day">Buon pomeriggio</string>
+    <string name="hello_evening">Buonasera</string>
+    <string name="trend_up">crescente</string>
+    <string name="trend_down">calante</string>
+    <string name="trend_flat">stabile</string>
+    <string name="trend_better">Oggi ti senti meglio. La luna cresce con te.</string>
+    <string name="trend_worse">Oggi è più difficile. Sono qui quando vuoi parlare.</string>
+    <string name="trend_same">Hai già annotato come ti senti oggi.</string>
+    <string name="delete_conv">Elimina</string>
+    <string name="delete_conv_title">Eliminare la conversazione?</string>
+    <string name="delete_conv_body">I suoi messaggi vengono eliminati definitivamente e non possiamo recuperarli.</string>
+    <string name="delete_conv_label">Elimina la conversazione</string>
+    <string name="delete_conv_failed">Non è stato possibile eliminare la conversazione. Riprova.</string>
+    <string name="language">Lingua</string>
+    <string name="reminders">Promemoria</string>
+    <string name="daily_reminder">Promemoria quotidiano</string>
+    <string name="reminder_time">Ora</string>
+    <string name="reminder_note">Puoi disattivarlo in qualsiasi momento. Non inviamo mai più di una notifica al giorno.</string>
+    <string name="reminder_channel">Promemoria quotidiano</string>
+    <string name="backdrop_title">Sfondo della conversazione</string>
+    <string name="backdrop_show">Mostra gli sfondi</string>
+    <string name="backdrop_hide">Nascondi gli sfondi</string>
+    <string name="bd_plain">Dicembre</string>
+    <string name="bd_stars">Agosto</string>
+    <string name="bd_moon">Novembre</string>
+    <string name="bd_hills">Maggio</string>
+    <string name="bd_forest">Ottobre</string>
+    <string name="bd_sea">Luglio</string>
+    <string name="bd_dawn">Marzo</string>
+    <string name="bd_dusk">Settembre</string>
+    <string name="bd_mist">Febbraio</string>
+    <string name="bd_rain">Aprile</string>
+    <string name="bd_fireflies">Giugno</string>
+    <string name="bd_paper">Gennaio</string>
+    <string name="bd_photo">La tua foto</string>
+    <string name="photo_failed">Non è stato possibile aprire questa foto. Provane un\'altra.</string>
+    <string name="photo_note">Un posto che ami, una persona cara. Resta solo sul tuo telefono.</string>
+    <string name="photo_choose">Scegli dalle tue foto</string>
+    <string name="photo_change">Cambia foto</string>
+    <string name="photo_remove">Rimuovi la foto</string>
+    <string-array name="reminder_lines">
+        <item>Un momento per te, quando vuoi. Senza fretta.</item>
+        <item>Se qualcosa ti pesa, sono qui.</item>
+        <item>A volte aiuta anche solo mettere in parole quello che senti.</item>
+        <item>Nessuna pressione. Solo un invito, se hai voglia di parlare.</item>
+        <item>Com\'è andata la giornata? Puoi raccontarmelo qui, se vuoi.</item>
+        <item>Un minuto per te, se ne hai bisogno.</item>
+        <item>Qui c\'è sempre posto per te, ogni volta che hai bisogno di parlare.</item>
+        <item>Non deve essere niente di particolare. Scrivi semplicemente quello che ti passa per la testa.</item>
+        <item>Se vuoi una pausa per ascoltarti, sono qui.</item>
+        <item>Una serata tranquilla a volte comincia da un pensiero messo per iscritto.</item>
+        <item>Se la giornata è stata pesante, puoi lasciare qui una parte del suo peso.</item>
+        <item>Non c\'è fretta. Solo un promemoria: puoi parlare in qualsiasi momento.</item>
+        <item>Qualche minuto solo per te, se oggi ne hai voglia.</item>
+        <item>Sono qui, senza aspettarmi nulla, se vuoi dire qualcosa.</item>
+    </string-array>
+    <string name="address_label">Come deve rivolgersi a te spocoi</string>
+    <string name="address_feminine">Al femminile</string>
+    <string name="address_masculine">Al maschile</string>
+    <string name="address_neutral">È indifferente</string>
+    <string name="address_note">Facoltativo. Serve solo per la grammatica: «stanca» o «stanco».</string>
+    <string name="address_note_signup">Facoltativo. Serve solo per la grammatica e puoi cambiarlo quando vuoi da Account.</string>
+    <string name="address_failed">Non è stato possibile salvare. Riprova.</string>
+</resources>

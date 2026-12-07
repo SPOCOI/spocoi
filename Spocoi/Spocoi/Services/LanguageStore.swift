@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The language the app's own screens are written in: Romanian or English.
+/// The language the app's own screens are written in: Romanian, English,
+/// French, German or Italian.
 ///
 /// It starts from what iOS picked for the app (the phone's language, or the
 /// per-app choice under Settings → spocoi → Language). The picker in the
@@ -9,7 +10,7 @@ import SwiftUI
 @Observable
 final class LanguageStore {
     static let shared = LanguageStore()
-    static let supported = ["ro", "en"]
+    static let supported = ["ro", "en", "fr", "de", "it"]
 
     private(set) var code: String
 
@@ -20,7 +21,13 @@ final class LanguageStore {
 
     /// Dates and numbers follow the screen's language, not the phone's.
     var locale: Locale {
-        Locale(identifier: code == "en" ? "en_GB" : "ro_RO")
+        switch code {
+        case "en": Locale(identifier: "en_GB")
+        case "fr": Locale(identifier: "fr_FR")
+        case "de": Locale(identifier: "de_DE")
+        case "it": Locale(identifier: "it_IT")
+        default: Locale(identifier: "ro_RO")
+        }
     }
 
     func select(_ newCode: String) {
@@ -33,7 +40,13 @@ final class LanguageStore {
     /// Each language is listed under its own name, so it can be found by
     /// someone who cannot read the current one.
     static func name(of code: String) -> String {
-        code == "en" ? "English" : "Română"
+        switch code {
+        case "en": "English"
+        case "fr": "Français"
+        case "de": "Deutsch"
+        case "it": "Italiano"
+        default: "Română"
+        }
     }
 
     fileprivate func translated(_ key: String) -> String {

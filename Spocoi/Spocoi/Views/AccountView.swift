@@ -370,7 +370,10 @@ struct AccountView: View {
                     Text(LanguageStore.name(of: code)).tag(code)
                 }
             }
-            .pickerStyle(.segmented)
+            // Five names do not fit side by side on a phone.
+            .pickerStyle(.menu)
+            .tint(Color.spocoiInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

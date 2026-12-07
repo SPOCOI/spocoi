@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German: machine-drafted, pending review by a native speaker before publication. -->
+<resources>
+    <string name="tagline">Ein ruhiger Ort\nzum Reden.</string>
+    <string name="email">E-Mail</string>
+    <string name="password">Passwort</string>
+    <string name="sign_in">Anmelden</string>
+    <string name="sign_in_code">Mit einem Code aus der E-Mail anmelden</string>
+    <string name="no_account">Noch kein Konto? Erstelle eins</string>
+    <string name="create_account">Konto erstellen</string>
+    <string name="password_min">Passwort (mindestens 8 Zeichen)</string>
+    <string name="confirm_password">Passwort bestätigen</string>
+    <string name="passwords_differ">Die Passwörter stimmen nicht überein.</string>
+    <string name="see_terms">Nutzungsbedingungen und Datenschutzerklärung lesen</string>
+    <string name="birth_date">Geburtsdatum</string>
+    <string name="birth_note">Wir verwenden es ein einziges Mal, um dein Alter zu bestätigen. Wir speichern nur das Jahr.</string>
+    <string name="birth_confirm">Ich bestätige, dass das oben eingegebene Geburtsdatum mein tatsächliches ist, und übernehme die Verantwortung für seine Richtigkeit.</string>
+    <string name="consent">Ich bin damit einverstanden, dass spocoi Daten über meinen emotionalen Zustand verarbeitet, wie in der Datenschutzerklärung beschrieben.</string>
+    <string name="adults_only_title">spocoi ist nur für Erwachsene</string>
+    <string name="adults_only_body">Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst: Das Kinder- und Jugendtelefon ist kostenlos unter 116 111 erreichbar, in Rumänien, der Republik Moldau und den meisten EU-Ländern.</string>
+    <string name="one_more_step">Noch ein Schritt, bevor du weitermachst</string>
+    <string name="one_more_body">In deinem Konto fehlen noch das Geburtsdatum und die Einwilligung unten. Wir fragen nur einmal danach.</string>
+    <string name="continue_">Weiter</string>
+    <string name="sign_out">Abmelden</string>
+    <string name="code_title">Mit einem Code anmelden</string>
+    <string name="send_code">Code senden</string>
+    <string name="code_sent">Wir haben einen Code an %1$s geschickt. Schau auch im Spam-Ordner nach.</string>
+    <string name="code_field">Code aus der E-Mail</string>
+    <string name="confirm_code">Code bestätigen</string>
+    <string name="err_generic">Etwas ist schiefgegangen.</string>
+    <string name="err_network">Netzwerkproblem. Prüf deine Verbindung.</string>
+    <string name="err_decoding">Unerwartete Antwort vom Server.</string>
+    <string name="err_session">Deine Sitzung ist abgelaufen.</string>
+    <string name="err_confirm_email">Schau in dein Postfach, um dein Konto zu bestätigen.</string>
+    <string name="err_consent">Bitte bestätige dein Alter und deine Einwilligung.</string>
+    <string name="err_rate">Zu viele Versuche. Versuch es später noch einmal.</string>
+    <string name="limit_daily_title">Du hast das Nachrichtenlimit für heute erreicht</string>
+    <string name="limit_daily_body">Das Limit wird über Nacht zurückgesetzt. Was du geschrieben hast, steht noch unten; nichts ist verloren gegangen. Wenn du in Gefahr bist, ruf die 112 an.</string>
+    <string name="limit_burst_title">Etwas langsamer</string>
+    <string name="limit_burst_body">Du hast viele Nachrichten hintereinander geschickt. Versuch es in einer Minute noch einmal. Wenn du in Gefahr bist, ruf die 112 an.</string>
+    <string name="limit_busy_title">spocoi ist gerade sehr ausgelastet</string>
+    <string name="limit_busy_body">Versuch es etwas später noch einmal. Was du geschrieben hast, steht noch unten. Wenn du in Gefahr bist, ruf die 112 an.</string>
+    <string name="here_now">Hier bist du gerade</string>
+    <string name="new_conversation">Neues Gespräch</string>
+    <string name="your_conversations">Deine Gespräche</string>
+    <string name="starter_1">Ich hatte einen schweren Tag.</string>
+    <string name="starter_2">Es ist spät und ich kann nicht schlafen.</string>
+    <string name="starter_3">Mich belastet etwas und ich weiß nicht, wo ich anfangen soll.</string>
+    <string name="starter_4">Ich möchte einfach mit jemandem reden.</string>
+    <string name="retention">Nachrichten werden 30 Tage aufbewahrt und dann automatisch gelöscht.</string>
+    <string name="send_failed">Die Nachricht konnte nicht gesendet werden.</string>
+    <string name="new_failed">Wir konnten kein neues Gespräch beginnen.</string>
+    <string name="load_failed">Wir konnten das Gespräch nicht laden.</string>
+    <string name="history_failed">Wir konnten deine Gespräche nicht laden. Versuch es noch einmal.</string>
+    <string name="empty_sub">Fang an, wo du möchtest. Es bleibt unter uns.</string>
+    <string name="starters_title">Oder beginn mit einem dieser Sätze</string>
+    <string name="composer_hint">Schreib, was dich bewegt …</string>
+    <string name="empty_title">Erzähl mir,\nwas dich beschäftigt</string>
+    <string name="send">Senden</string>
+    <string name="typing">spocoi schreibt</string>
+    <string name="close">Schließen</string>
+    <string name="history_empty">Du hast noch keine Gespräche. Das erste beginnt, wenn du deine erste Nachricht schreibst.</string>
+    <string name="your_account">Dein Konto</string>
+    <string name="subscription">Plan</string>
+    <string name="free">Kostenlos</string>
+    <string name="messages_today">%1$s von %2$s Nachrichten heute</string>
+    <string name="need_help">Brauchst du jetzt gleich Hilfe?</string>
+    <string name="in_danger">Wenn du in Gefahr bist,\nruf jetzt an</string>
+    <string name="call">%1$s anrufen</string>
+    <string name="crisis_many">spocoi kann in einem Notfall nicht eingreifen und ersetzt keinen Menschen, der dir sofort helfen kann. Unter den Nummern unten erreichst du jemanden, der das kann.</string>
+    <string name="crisis_one">spocoi kann in einem Notfall nicht eingreifen und ersetzt keinen Menschen, der dir sofort helfen kann. Unter der Nummer unten erreichst du jemanden, der das kann.</string>
+    <string name="support">Hilfe</string>
+    <string name="write_us">Schreib uns</string>
+    <string name="privacy">Datenschutzerklärung</string>
+    <string name="terms">Nutzungsbedingungen</string>
+    <string name="delete_account">Konto löschen</string>
+    <string name="delete_title">Dein Konto endgültig löschen?</string>
+    <string name="delete_body">Deine Gespräche, dein Mond und alles, was mit deinem Konto verbunden ist, werden endgültig gelöscht. Danach können wir nichts davon wiederherstellen.</string>
+    <string name="delete_confirm">Endgültig löschen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete_failed_title">Dein Konto wurde nicht gelöscht</string>
+    <string name="delete_failed">Etwas ist schiefgegangen. Dein Konto ist unverändert. Versuch es in Kürze noch einmal.</string>
+    <string name="delete_sub_failed">Wir konnten deinen Plan nicht beenden, deshalb wurde nichts gelöscht. Versuch es noch einmal oder schreib uns an contact@spocoi.com.</string>
+    <string name="member_since">Hier seit dem %1$s</string>
+    <string name="valid_until">Gültig bis zum %1$s</string>
+    <string name="ok">OK</string>
+    <string name="tab_chat">Gespräch</string>
+    <string name="tab_account">Konto</string>
+    <string name="tab_home">Start</string>
+    <string name="continue_chat">Gespräch fortsetzen</string>
+    <string name="home_note">Wie schwer der Tag heute auch ist, hier kannst du darüber sprechen. Ohne Wartelisten, ohne Eile.</string>
+    <string name="moon_phase">Dein Mond, Phase %1$s von 6</string>
+    <string name="line_morning">Ein neuer Tag. Lass es langsam angehen.</string>
+    <string name="line_day">Nimm dir eine Minute für dich.</string>
+    <string name="line_evening">Der Tag ist vorbei. Wie war er?</string>
+    <string name="line_night">Es ist spät. Ich bin da.</string>
+    <string name="mood_question">Wie fühlst du dich heute im Vergleich zu gestern?</string>
+    <string name="mood_worse">Schlechter</string>
+    <string name="mood_same">Gleich</string>
+    <string name="mood_better">Besser</string>
+    <string name="recap_title">Gestern, kurz gefasst</string>
+    <string name="recap_seen">Gesehen</string>
+    <string name="hello_morning">Guten Morgen</string>
+    <string name="hello_day">Guten Tag</string>
+    <string name="hello_evening">Guten Abend</string>
+    <string name="trend_up">zunehmend</string>
+    <string name="trend_down">abnehmend</string>
+    <string name="trend_flat">gleichbleibend</string>
+    <string name="trend_better">Heute geht es dir besser. Der Mond wächst mit dir.</string>
+    <string name="trend_worse">Heute ist es schwerer. Ich bin da, wann immer du reden möchtest.</string>
+    <string name="trend_same">Du hast schon festgehalten, wie es dir heute geht.</string>
+    <string name="delete_conv">Löschen</string>
+    <string name="delete_conv_title">Dieses Gespräch löschen?</string>
+    <string name="delete_conv_body">Die Nachrichten darin werden endgültig gelöscht, und wir können sie nicht wiederherstellen.</string>
+    <string name="delete_conv_label">Gespräch löschen</string>
+    <string name="delete_conv_failed">Das Gespräch konnte nicht gelöscht werden. Versuch es noch einmal.</string>
+    <string name="language">Sprache</string>
+    <string name="reminders">Erinnerungen</string>
+    <string name="daily_reminder">Tägliche Erinnerung</string>
+    <string name="reminder_time">Uhrzeit</string>
+    <string name="reminder_note">Du kannst das jederzeit ausschalten. Wir schicken nie mehr als eine Benachrichtigung am Tag.</string>
+    <string name="reminder_channel">Tägliche Erinnerung</string>
+    <string name="backdrop_title">Hintergrund im Gespräch</string>
+    <string name="backdrop_show">Hintergründe anzeigen</string>
+    <string name="backdrop_hide">Hintergründe ausblenden</string>
+    <string name="bd_plain">Dezember</string>
+    <string name="bd_stars">August</string>
+    <string name="bd_moon">November</string>
+    <string name="bd_hills">Mai</string>
+    <string name="bd_forest">Oktober</string>
+    <string name="bd_sea">Juli</string>
+    <string name="bd_dawn">März</string>
+    <string name="bd_dusk">September</string>
+    <string name="bd_mist">Februar</string>
+    <string name="bd_rain">April</string>
+    <string name="bd_fireflies">Juni</string>
+    <string name="bd_paper">Januar</string>
+    <string name="bd_photo">Dein Foto</string>
+    <string name="photo_failed">Dieses Foto ließ sich nicht öffnen. Versuch es mit einem anderen.</string>
+    <string name="photo_note">Ein Ort, den du liebst, ein Mensch, der dir nahesteht. Es bleibt nur auf deinem Handy.</string>
+    <string name="photo_choose">Aus deinen Fotos wählen</string>
+    <string name="photo_change">Foto ändern</string>
+    <string name="photo_remove">Foto entfernen</string>
+    <string-array name="reminder_lines">
+        <item>Ein Moment für dich, wann immer du magst. Ganz ohne Eile.</item>
+        <item>Wenn dich etwas belastet, bin ich da.</item>
+        <item>Manchmal hilft es schon, in Worte zu fassen, was man fühlt.</item>
+        <item>Kein Druck. Nur eine Einladung, falls dir nach Reden ist.</item>
+        <item>Wie war dein Tag? Du kannst es mir hier erzählen, wenn du magst.</item>
+        <item>Eine Minute für dich, falls du sie brauchst.</item>
+        <item>Du bist hier willkommen, wann immer du reden möchtest.</item>
+        <item>Es muss nichts Bestimmtes sein. Schreib einfach, was dich beschäftigt.</item>
+        <item>Wenn du eine Pause möchtest, um in dich hineinzuhören, bin ich da.</item>
+        <item>Ein ruhiger Abend beginnt manchmal mit einem aufgeschriebenen Gedanken.</item>
+        <item>Wenn der Tag schwer war, kannst du einen Teil der Last hier ablegen.</item>
+        <item>Es eilt nicht. Nur eine Erinnerung daran, dass du jederzeit reden kannst.</item>
+        <item>Ein paar Minuten mit dir selbst, falls dir heute danach ist.</item>
+        <item>Ich bin da und erwarte nichts, falls du etwas sagen möchtest.</item>
+    </string-array>
+    <string name="address_label">Wie spocoi dich ansprechen soll</string>
+    <string name="address_feminine">In der weiblichen Form</string>
+    <string name="address_masculine">In der männlichen Form</string>
+    <string name="address_neutral">Spielt keine Rolle</string>
+    <string name="address_note">Optional. Hilft nur bei der Grammatik, in Sprachen, die das Geschlecht kennzeichnen.</string>
+    <string name="address_note_signup">Optional. Hilft nur bei der Grammatik und lässt sich jederzeit im Konto ändern.</string>
+    <string name="address_failed">Speichern nicht möglich. Versuch es noch einmal.</string>
+</resources>

@@ -298,30 +298,36 @@ private fun LanguageCard() {
     val context = LocalContext.current
     Card(spacing = 12) {
         Text(stringResource(R.string.language), style = MaterialTheme.typography.labelMedium, color = palette.muted)
-        Row(
+        // Five names do not fit on one line of a narrow phone, so they sit three to a row.
+        Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Settings.languages.forEach { code ->
-                val selected = Settings.language == code
-                Text(
-                    Settings.nameOf(code),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal),
-                    color = if (selected) palette.ink else palette.muted,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (selected) palette.surface else Color.Transparent)
-                        .clickable(role = Role.RadioButton) {
-                            if (!selected) {
-                                Settings.chooseLanguage(context, code)
-                                // The screens are drawn again in the new language.
-                                (context as? Activity)?.recreate()
-                            }
-                        }
-                        .padding(vertical = 10.dp),
-                )
+            Settings.languages.chunked(3).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    row.forEach { code ->
+                        val selected = Settings.language == code
+                        Text(
+                            Settings.nameOf(code),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal),
+                            color = if (selected) palette.ink else palette.muted,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (selected) palette.surface else Color.Transparent)
+                                .clickable(role = Role.RadioButton) {
+                                    if (!selected) {
+                                        Settings.chooseLanguage(context, code)
+                                        // The screens are drawn again in the new language.
+                                        (context as? Activity)?.recreate()
+                                    }
+                                }
+                                .padding(vertical = 10.dp),
+                        )
+                    }
+                }
             }
         }
     }

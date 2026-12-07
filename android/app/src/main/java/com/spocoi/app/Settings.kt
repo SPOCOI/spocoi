@@ -14,7 +14,7 @@ import java.util.Locale
  * to the server.
  */
 object Settings {
-    val languages = listOf("ro", "en")
+    val languages = listOf("ro", "en", "fr", "de", "it")
 
     private var prefs: SharedPreferences? = null
 
@@ -42,12 +42,33 @@ object Settings {
         reminderMinute = saved.getInt("reminderMinute", 0)
     }
 
-    /** Romanian unless the phone is set to English. */
-    private fun systemLanguage(context: Context): String =
-        if (context.resources.configuration.locales.get(0)?.language == "en") "en" else "ro"
+    /** The first of the phone's languages that the app speaks; Romanian if none is. */
+    private fun systemLanguage(context: Context): String {
+        val wanted = context.resources.configuration.locales
+        for (index in 0 until wanted.size()) {
+            val code = wanted.get(index)?.language
+            if (code in languages) return code!!
+        }
+        return "ro"
+    }
 
     /** Each language is listed under its own name, so it can be found by someone who cannot read the current one. */
-    fun nameOf(code: String) = if (code == "en") "English" else "Română"
+    fun nameOf(code: String) = when (code) {
+        "en" -> "English"
+        "fr" -> "Français"
+        "de" -> "Deutsch"
+        "it" -> "Italiano"
+        else -> "Română"
+    }
+
+    /** The region that sets how dates are written in each language. */
+    private fun localeOf(code: String): Locale = when (code) {
+        "en" -> Locale.UK
+        "fr" -> Locale.FRANCE
+        "de" -> Locale.GERMANY
+        "it" -> Locale.ITALY
+        else -> Locale.forLanguageTag("ro-RO")
+    }
 
     fun chooseLanguage(context: Context, code: String) {
         if (code !in languages || code == language) return
@@ -73,7 +94,7 @@ object Settings {
      */
     fun localized(context: Context): Context {
         val saved = open(context).getString("language", null)?.takeIf { it in languages } ?: return context
-        val locale = if (saved == "en") Locale.UK else Locale.forLanguageTag("ro-RO")
+        val locale = localeOf(saved)
         Locale.setDefault(locale)
         val configuration = Configuration(context.resources.configuration)
         configuration.setLocale(locale)
