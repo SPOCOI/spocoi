@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { summarizeConversation, type RecapTopic } from "@/lib/ai/recap";
 import { isPlatformCapExceeded } from "@/lib/ai/usage-cap";
+import { checkRateLimit, forgetMessageSend, recordMessageSend } from "@/lib/rate-limit";
 import { loadOrCreateDailyRecap } from "@/lib/recap/daily";
 import type { Locale } from "@/i18n/config";
 
@@ -56,6 +57,12 @@ export async function summarizeCurrentConversation(
   const tier = profile?.tier ?? "free";
   if (await isPlatformCapExceeded(tier)) return null;
 
+  // A summary is a paid model call like any reply, so it counts as one of
+  // the day's messages and obeys the same pace. Without this, the button
+  // could be pressed without end.
+  if ((await checkRateLimit(user.id, tier)).limited) return null;
+  const sendEvent = await recordMessageSend(user.id);
+
   const { data: messages } = await supabase
     .from("messages")
     .select("role, content")
@@ -64,8 +71,13 @@ export async function summarizeCurrentConversation(
     .order("created_at", { ascending: false })
     .limit(MAX_MESSAGES_FOR_RECAP);
 
-  if (!messages || messages.length === 0) return null;
+  if (!messages || messages.length === 0) {
+    await forgetMessageSend(sendEvent);
+    return null;
+  }
 
   const result = await summarizeConversation([...messages].reverse(), locale, tier);
+  // No summary came back, so it does not count.
+  if (!result?.summary) await forgetMessageSend(sendEvent);
   return result?.summary ?? null;
 }

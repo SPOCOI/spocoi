@@ -9,6 +9,7 @@ type Message = { role: "user" | "assistant"; content: string };
 const COPY = {
   ro: {
     bubbleLabel: "Deschide chat suport",
+    closeLabel: "Închide",
     title: "Suport spocoi",
     subtitle: "Întreabă despre preț, cont sau produs",
     placeholder: "Scrie un mesaj...",
@@ -31,6 +32,7 @@ const COPY = {
   },
   en: {
     bubbleLabel: "Open support chat",
+    closeLabel: "Close",
     title: "spocoi support",
     subtitle: "Ask about pricing, your account or the product",
     placeholder: "Type a message...",
@@ -53,6 +55,7 @@ const COPY = {
   },
   fr: {
     bubbleLabel: "Ouvrir le chat d'assistance",
+    closeLabel: "Fermer",
     title: "Assistance spocoi",
     subtitle: "Vos questions sur les tarifs, le compte ou le produit",
     placeholder: "Écrivez un message...",
@@ -75,6 +78,7 @@ const COPY = {
   },
   de: {
     bubbleLabel: "Support-Chat öffnen",
+    closeLabel: "Schließen",
     title: "spocoi Support",
     subtitle: "Fragen zu Preisen, Konto oder Produkt",
     placeholder: "Schreib eine Nachricht...",
@@ -97,6 +101,7 @@ const COPY = {
   },
   it: {
     bubbleLabel: "Apri la chat di assistenza",
+    closeLabel: "Chiudi",
     title: "Assistenza spocoi",
     subtitle: "Domande su prezzi, account o prodotto",
     placeholder: "Scrivi un messaggio...",
@@ -756,13 +761,19 @@ const QUICK_REPLY_CATEGORIES = {
 // Hidden on /chat (the actual product's AI conversation — a second chat
 // bubble there is redundant and confusing) and /admin (internal tool, not
 // visitor-facing).
-const HIDDEN_PATH_SEGMENTS = ["/chat", "/home", "/admin"];
+const HIDDEN_PATH_SEGMENTS = ["/chat", "/home", "/admin", "/app/legal"];
 
 export function SupportChatWidget({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const t = COPY[locale];
   const categories = QUICK_REPLY_CATEGORIES[locale];
   const [open, setOpen] = useState(false);
+  const bubbleRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Opening the window puts the keyboard in its message field.
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -869,22 +880,35 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
   if (hidden) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div
+      className="fixed bottom-5 right-5 z-50"
+      onKeyDown={(e) => {
+        // Escape closes the window and hands the keyboard back to the
+        // button that opened it.
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          bubbleRef.current?.focus();
+        }
+      }}
+    >
       {open && (
-        <div className="mb-3 flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xl">
+        <div role="dialog" aria-labelledby="support-chat-title" className="mb-3 flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xl">
           <div className="border-b border-line">
             <div className="flex items-center justify-between px-4 pt-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-ink">{t.title}</p>
+                <p id="support-chat-title" className="truncate text-sm font-semibold text-ink">{t.title}</p>
                 <p className="truncate text-xs text-ink-faint">{t.subtitle}</p>
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
-                aria-label="close"
-                className="shrink-0 pl-3 text-ink-faint hover:text-ink"
+                onClick={() => {
+                  setOpen(false);
+                  bubbleRef.current?.focus();
+                }}
+                aria-label={t.closeLabel}
+                className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-faint hover:text-ink"
               >
-                ✕
+                <span aria-hidden="true">✕</span>
               </button>
             </div>
             <div className="flex items-center gap-3 px-4 pb-2 pt-1.5">
@@ -894,7 +918,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                   onClick={resetToMenu}
                   className="whitespace-nowrap text-xs text-ink-faint hover:text-ink"
                 >
-                  ↺ {t.menu}
+                  <span aria-hidden="true">↺ </span>{t.menu}
                 </button>
               )}
               <button
@@ -917,11 +941,11 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                 onClick={() => setContactOpen(false)}
                 className="mb-3 self-start text-xs text-ink-faint hover:text-ink"
               >
-                ← {t.back}
+                <span aria-hidden="true">← </span>{t.back}
               </button>
 
               {contactStatus === "sent" ? (
-                <div className="rounded-xl bg-paper px-3 py-3 text-sm text-ink">
+                <div role="status" className="rounded-xl bg-paper px-3 py-3 text-sm text-ink">
                   {t.contactSent}
                 </div>
               ) : (
@@ -932,24 +956,27 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder={t.contactEmailPlaceholder}
-                    className="rounded-full border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+                    aria-label={t.contactEmailPlaceholder}
+                    autoComplete="email"
+                    className="rounded-full border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/30"
                   />
                   <textarea
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
                     placeholder={t.contactMessagePlaceholder}
+                    aria-label={t.contactMessagePlaceholder}
                     maxLength={4000}
                     rows={4}
-                    className="resize-none rounded-2xl border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+                    className="resize-none rounded-2xl border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/30"
                   />
                   {contactStatus === "invalid" && (
-                    <p className="text-xs text-red-600">{t.contactInvalid}</p>
+                    <p role="alert" className="text-xs text-red-600">{t.contactInvalid}</p>
                   )}
                   {contactStatus === "error" && (
-                    <p className="text-xs text-red-600">{t.contactError}</p>
+                    <p role="alert" className="text-xs text-red-600">{t.contactError}</p>
                   )}
                   {contactStatus === "rate-limited" && (
-                    <p className="text-xs text-red-600">{t.contactRateLimited}</p>
+                    <p role="alert" className="text-xs text-red-600">{t.contactRateLimited}</p>
                   )}
                   <button
                     type="button"
@@ -965,7 +992,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
           )}
 
           {!contactOpen && (
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
+          <div ref={scrollRef} role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
             <div className="max-w-[85%] rounded-xl bg-paper px-3 py-2 text-sm text-ink">
               {t.greeting}
             </div>
@@ -990,7 +1017,7 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
                   onClick={() => setActiveCategory(null)}
                   className="text-xs text-ink-faint hover:text-ink"
                 >
-                  ← {t.back}
+                  <span aria-hidden="true">← </span>{t.back}
                 </button>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedCategory.items.map((qr) => (
@@ -1037,9 +1064,11 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              ref={inputRef}
               placeholder={t.placeholder}
+              aria-label={t.placeholder}
               maxLength={1000}
-              className="min-w-0 flex-1 rounded-full border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+              className="min-w-0 flex-1 rounded-full border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/30"
             />
             <button
               type="submit"
@@ -1055,11 +1084,13 @@ export function SupportChatWidget({ locale }: { locale: Locale }) {
 
       <button
         type="button"
+        ref={bubbleRef}
         onClick={() => setOpen((v) => !v)}
-        aria-label={t.bubbleLabel}
+        aria-label={open ? t.closeLabel : t.bubbleLabel}
+        aria-expanded={open}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-2xl shadow-lg transition-transform hover:scale-105"
       >
-        {open ? "✕" : "💬"}
+        <span aria-hidden="true">{open ? "✕" : "💬"}</span>
       </button>
     </div>
   );

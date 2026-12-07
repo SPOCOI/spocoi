@@ -25,6 +25,9 @@ export function ChatConversation({
   inputPlaceholder,
   sendLabel,
   micLabel,
+  youLabel,
+  replyingLabel,
+  messagesLabel,
   rateLimitedBurst,
   rateLimitedDaily,
   rateLimitedPlatform,
@@ -40,6 +43,9 @@ export function ChatConversation({
   inputPlaceholder: string;
   sendLabel: string;
   micLabel: string;
+  youLabel: string;
+  replyingLabel: string;
+  messagesLabel: string;
   rateLimitedBurst: string;
   rateLimitedDaily: string;
   rateLimitedPlatform: string;
@@ -142,6 +148,9 @@ export function ChatConversation({
         {messages.length === 0 && !pending && (
           <p className="text-center text-sm text-ink-faint">{emptyState}</p>
         )}
+        {/* A screen reader reads each new message as it arrives, and says
+            who wrote it; sighted readers tell the two apart by the bubble. */}
+        <div role="log" aria-live="polite" aria-label={messagesLabel} className="flex flex-col gap-6">
         {messages.map((m) =>
           m.role === "user" ? (
             <div key={m.id} className="flex flex-col items-end gap-1.5">
@@ -149,6 +158,7 @@ export function ChatConversation({
                 className="max-w-[80%] rounded-2xl rounded-br-sm border border-line px-4 py-2.5 text-[15px] leading-relaxed text-ink"
                 style={{ background: "var(--chat-surface)" }}
               >
+                <span className="sr-only">{youLabel}: </span>
                 {m.content}
               </div>
               <span className="pr-1 text-xs text-ink-faint">
@@ -158,6 +168,7 @@ export function ChatConversation({
           ) : (
             <div key={m.id} className="flex flex-col gap-1.5">
               <p className="max-w-[85%] whitespace-pre-line text-[15px] leading-relaxed text-ink-soft">
+                <span className="sr-only">spocoi: </span>
                 {m.content}
               </p>
               <span className="text-xs text-ink-faint">{formatTime(m.created_at, locale)}</span>
@@ -170,12 +181,15 @@ export function ChatConversation({
               className="max-w-[80%] rounded-2xl rounded-br-sm border border-line px-4 py-2.5 text-[15px] leading-relaxed text-ink"
               style={{ background: "var(--chat-surface)" }}
             >
+              <span className="sr-only">{youLabel}: </span>
               {pending}
             </div>
           </div>
         )}
+        </div>
         {sending && (
-          <div className="flex gap-1 py-1">
+          <div role="status" className="flex gap-1 py-1">
+            <span className="sr-only">{replyingLabel}</span>
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-faint [animation-delay:-0.3s]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-faint [animation-delay:-0.15s]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-faint" />
@@ -189,7 +203,7 @@ export function ChatConversation({
         style={{ background: "color-mix(in srgb, var(--chat-bg) 92%, transparent)" }}
       >
         {notice && (
-          <p className="mx-auto mb-3 max-w-2xl text-center text-xs text-ink-faint">{notice}</p>
+          <p role="status" className="mx-auto mb-3 max-w-2xl text-center text-xs text-ink-faint">{notice}</p>
         )}
         {summary && (
           <div
@@ -233,7 +247,7 @@ export function ChatConversation({
             </button>
           )}
           <div
-            className="flex flex-1 items-center rounded-full border border-line px-4 py-3"
+            className="flex flex-1 items-center rounded-full border border-line px-4 py-3 focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/30"
             style={{ background: "var(--chat-surface)" }}
           >
             <input
@@ -242,6 +256,7 @@ export function ChatConversation({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={inputPlaceholder}
+              aria-label={inputPlaceholder}
               disabled={sending}
               className="w-full bg-transparent text-sm text-ink placeholder:text-ink-faint focus:outline-none disabled:opacity-60"
             />

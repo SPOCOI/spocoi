@@ -578,11 +578,29 @@ enum LegalDocument: String, Identifiable {
         }
     }
 
-    var url: URL {
-        switch self {
-        case .terms: URL(string: "https://www.spocoi.com/\(LanguageStore.shared.code)/legal/terms")!
-        case .privacy: URL(string: "https://www.spocoi.com/\(LanguageStore.shared.code)/legal/privacy")!
-        }
+    var url: URL { Self.inAppURL(page: rawValue) }
+
+    private static let host = "www.spocoi.com"
+    private static let pages = ["terms", "privacy", "ai-disclaimer"]
+
+    /// The legal pages are written in Romanian and English only; every
+    /// other language reads the English ones. Romanian has no prefix.
+    private static func inAppURL(page: String) -> URL {
+        let prefix = LanguageStore.shared.code == "ro" ? "" : "/en"
+        return URL(string: "https://\(host)\(prefix)/app/legal/\(page)")!
+    }
+
+    /// Whether an address is one of the menu-free legal pages.
+    static func isInAppPage(_ url: URL) -> Bool {
+        guard url.scheme == "https", url.host == host else { return false }
+        return pages.contains { url.path == "/app/legal/\($0)" || url.path == "/en/app/legal/\($0)" }
+    }
+
+    /// The menu-free copy of a legal page on the website, if it is one.
+    static func inAppCopy(of url: URL) -> URL? {
+        guard url.host == host else { return nil }
+        guard let page = pages.first(where: { url.path.hasSuffix("/legal/\($0)") }) else { return nil }
+        return inAppURL(page: page)
     }
 }
 

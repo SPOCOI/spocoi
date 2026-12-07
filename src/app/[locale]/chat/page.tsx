@@ -175,6 +175,9 @@ export default async function ChatPage({
           inputPlaceholder={t.inputPlaceholder}
           sendLabel={t.sendLabel}
           micLabel={t.micLabel}
+          youLabel={t.youLabel}
+          replyingLabel={t.replyingLabel}
+          messagesLabel={t.messagesLabel}
           rateLimitedBurst={t.rateLimitedBurst}
           rateLimitedDaily={t.rateLimitedDaily}
           rateLimitedPlatform={t.rateLimitedPlatform}
