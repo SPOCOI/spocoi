@@ -70,11 +70,14 @@ struct SignupView: View {
                         .foregroundStyle(Color.spocoiInk.opacity(0.6))
                 }
 
-                Button(L("Vezi Termenii și Politica de Confidențialitate")) {
-                    legalScreen = .terms
+                // Two documents, two links: the person agrees to both, so both
+                // must be one tap away.
+                HStack(spacing: 20) {
+                    Button(L("Termeni")) { legalScreen = .terms }
+                    Button(L("Confidențialitate")) { legalScreen = .privacy }
                 }
                 .font(.poppins(size: 13))
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
 
                 if let error = authStore.errorMessage {
                     Text(error)
