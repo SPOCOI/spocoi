@@ -10,13 +10,13 @@ import { requestPasswordReset } from "@/app/actions/auth";
 export function ForgotPasswordForm({ locale, expired = false }: { locale: Locale; expired?: boolean }) {
   const t = getDictionary(locale).auth;
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "wait">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "wait" | "failed">("idle");
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setStatus("sending");
-    const result = await requestPasswordReset(email, locale);
-    setStatus(result.status === "wait" ? "wait" : "sent");
+    const result = await requestPasswordReset(email, locale).catch(() => null);
+    setStatus(!result ? "failed" : result.status === "wait" ? "wait" : "sent");
   }
 
   const backLink = (
@@ -65,6 +65,12 @@ export function ForgotPasswordForm({ locale, expired = false }: { locale: Locale
             className="rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
+
+        {status === "failed" && (
+          <p className="text-sm text-red-600" role="alert">
+            {t.errorGeneric}
+          </p>
+        )}
 
         {status === "wait" && (
           <p className="text-sm text-red-600" role="alert">

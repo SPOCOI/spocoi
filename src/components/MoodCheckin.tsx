@@ -24,9 +24,14 @@ export function MoodCheckin({
   async function handlePick(value: MoodValue) {
     if (status !== "idle") return;
     setStatus("submitting");
-    const next = await submitMoodCheckin(value);
-    setState(next);
-    setStatus("done");
+    // If the answer could not be saved, the buttons come back so the
+    // person can try again, instead of staying greyed out.
+    try {
+      setState(await submitMoodCheckin(value));
+      setStatus("done");
+    } catch {
+      setStatus("idle");
+    }
   }
 
   if (dismissed || status === "done") return null;

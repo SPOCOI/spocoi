@@ -30,7 +30,7 @@ export function AdultConfirmationForm({ locale }: { locale: Locale }) {
       birthDateOf(ageAndConsent),
       ageAndConsent.birthDateConfirmed,
       ageAndConsent.specialCategoryConsent,
-    );
+    ).catch(() => ({ status: "error" as const, message: undefined }));
 
     if (result.status === "ok") {
       router.refresh();

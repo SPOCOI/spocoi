@@ -32,3 +32,19 @@ export function getPriceId(tier: PaidTier, region: Region): string {
   if (!priceId) throw new Error(`Missing ${envVar} — check .env.local.`);
   return priceId;
 }
+
+/**
+ * The plan a Stripe price stands for, or null for a price this deployment
+ * does not sell (a retired one, for instance). What someone pays is the
+ * truth about their plan; the labels attached to a subscription are only
+ * what was true when it was bought.
+ */
+export function planFromPriceId(priceId: string | null | undefined): { tier: PaidTier; region: Region } | null {
+  if (!priceId) return null;
+  for (const tier of Object.keys(PRICE_ENV_VAR) as PaidTier[]) {
+    for (const region of Object.keys(PRICE_ENV_VAR[tier]) as Region[]) {
+      if (process.env[PRICE_ENV_VAR[tier][region]] === priceId) return { tier, region };
+    }
+  }
+  return null;
+}

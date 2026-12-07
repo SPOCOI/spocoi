@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getStripe } from "@/lib/stripe";
+import { getStripe, planFromPriceId } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 /** The only writer of the `subscriptions` table and of `profiles.tier` —
@@ -11,6 +11,20 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 function tierFromMetadata(metadata: Stripe.Metadata | null | undefined): string {
   const tier = metadata?.tier;
   return tier === "simplu" || tier === "plus" || tier === "avansat" ? tier : "free";
+}
+
+/**
+ * The plan comes from the price being paid. A change of plan made in
+ * Stripe's own portal changes the price but leaves the labels from the
+ * original purchase untouched, so the labels are only the fallback, for a
+ * price this deployment no longer lists.
+ */
+function planOf(subscription: Stripe.Subscription): { tier: string; region: string } {
+  const paid = planFromPriceId(subscription.items.data[0]?.price?.id);
+  return {
+    tier: paid?.tier ?? tierFromMetadata(subscription.metadata),
+    region: subscription.metadata?.region ?? paid?.region ?? "UE",
+  };
 }
 
 /** current_period_end moved from the subscription itself to its first
@@ -66,6 +80,12 @@ async function upsertSubscription(params: {
   );
   // Thrown, not just logged: the route then answers 500 and Stripe sends
   // the event again, instead of a payment being taken with no plan given.
+  // The account was deleted: there is nobody to give the plan to, and
+  // asking Stripe to send the event again would never change that.
+  if (error?.code === "23503") {
+    console.warn("stripe webhook: event for an account that no longer exists:", params.userId);
+    return;
+  }
   if (error) throw new Error(`subscriptions upsert failed: ${error.message}`);
 
   const { error: profileError } = await admin
@@ -96,8 +116,8 @@ export async function POST(request: Request) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.metadata?.user_id ?? session.client_reference_id;
-        const region = session.metadata?.region ?? "UE";
-        const tier = tierFromMetadata(session.metadata);
+        let region = session.metadata?.region ?? "UE";
+        let tier = tierFromMetadata(session.metadata);
         const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
         const subscriptionId =
           typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
@@ -111,6 +131,11 @@ export async function POST(request: Request) {
         if (subscriptionId) {
           const subscription = await getStripe().subscriptions.retrieve(subscriptionId);
           currentPeriodEnd = currentPeriodEndOf(subscription);
+          const paid = planFromPriceId(subscription.items.data[0]?.price?.id);
+          if (paid) {
+            tier = paid.tier;
+            region = session.metadata?.region ?? paid.region;
+          }
         }
 
         await upsertSubscription({
@@ -128,10 +153,9 @@ export async function POST(request: Request) {
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription;
         const userId = subscription.metadata?.user_id;
-        const region = subscription.metadata?.region ?? "UE";
-        const tier = subscription.status === "active" || subscription.status === "trialing"
-          ? tierFromMetadata(subscription.metadata)
-          : "free";
+        const plan = planOf(subscription);
+        const region = plan.region;
+        const tier = subscription.status === "active" || subscription.status === "trialing" ? plan.tier : "free";
         const customerId =
           typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
 

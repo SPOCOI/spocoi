@@ -31,7 +31,7 @@ export function PricingTestForm() {
       Number(tooExpensive),
       feedback,
       email,
-    );
+    ).catch(() => ({ status: "error" as const, message: undefined }));
     setStatus(result.status === "ok" ? "done" : "error");
   }
 

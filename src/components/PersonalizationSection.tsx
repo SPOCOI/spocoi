@@ -25,14 +25,20 @@ export function PersonalizationSection({
   const [entries, setEntries] = useState(initialEntries);
 
   async function handleToggle() {
+    // The switch moves at once and moves back if the server did not save
+    // it: showing "off" while memory is still on would be a false promise.
     const next = !enabled;
     setEnabled(next);
-    await setPersonalizationEnabled(next);
+    const result = await setPersonalizationEnabled(next).catch(() => ({ status: "error" as const }));
+    if (result.status !== "ok") setEnabled(!next);
   }
 
   async function handleDelete(id: string) {
+    // Same for a memory: it comes back if it was not really deleted.
+    const before = entries;
     setEntries((prev) => prev.filter((e) => e.id !== id));
-    await deleteMemoryEntry(id);
+    const result = await deleteMemoryEntry(id).catch(() => ({ status: "error" as const }));
+    if (result.status !== "ok") setEntries(before);
   }
 
   return (
@@ -46,6 +52,7 @@ export function PersonalizationSection({
           type="button"
           role="switch"
           aria-checked={enabled}
+          aria-label={title}
           onClick={handleToggle}
           className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors"
           style={{ background: enabled ? "var(--color-brand)" : "var(--color-line)" }}

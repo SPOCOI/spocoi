@@ -17,7 +17,7 @@ export function ManageSubscriptionButton({
 
   async function handleClick() {
     setStatus("loading");
-    const result = await createPortalSession(locale);
+    const result = await createPortalSession(locale).catch(() => ({ status: "error" as const, message: undefined }));
     if (result.status === "ok") {
       window.location.href = result.url;
       return;

@@ -39,7 +39,7 @@ export function SignupForm({ locale }: { locale: Locale }) {
       ageAndConsent.birthDateConfirmed,
       ageAndConsent.specialCategoryConsent,
       address === "neutral" ? null : address,
-    );
+    ).catch(() => ({ status: "error" as const, message: undefined }));
 
     if (result.status === "ok") {
       router.push(localizedHref("/home", locale));

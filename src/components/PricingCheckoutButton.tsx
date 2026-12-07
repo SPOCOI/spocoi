@@ -26,7 +26,7 @@ export function PricingCheckoutButton({
 
   async function handleClick() {
     setStatus("loading");
-    const result = await createCheckoutSession(tier, locale);
+    const result = await createCheckoutSession(tier, locale).catch(() => ({ status: "error" as const, message: undefined }));
 
     if (result.status === "ok") {
       window.location.href = result.url;

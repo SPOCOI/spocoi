@@ -12,12 +12,17 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "unconfirmed">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "unconfirmed" | "failed">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("submitting");
-    const result = await signIn(email, password);
+    // No answer at all (the connection dropped) is not a wrong password.
+    const result = await signIn(email, password).catch(() => null);
+    if (!result) {
+      setStatus("failed");
+      return;
+    }
 
     if (result.status === "ok") {
       router.push(localizedHref("/home", locale));
@@ -28,7 +33,13 @@ export function LoginForm({ locale, confirmFailed = false }: { locale: Locale; c
   }
 
   const errorMessage =
-    status === "error" ? t.errorInvalidCredentials : status === "unconfirmed" ? t.errorEmailNotConfirmed : null;
+    status === "error"
+      ? t.errorInvalidCredentials
+      : status === "unconfirmed"
+        ? t.errorEmailNotConfirmed
+        : status === "failed"
+          ? t.errorGeneric
+          : null;
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-7">
