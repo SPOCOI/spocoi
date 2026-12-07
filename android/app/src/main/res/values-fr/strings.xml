@@ -14,10 +14,10 @@
     <string name="see_terms">Lire les Conditions d\'utilisation et la Politique de confidentialité</string>
     <string name="birth_date">Date de naissance</string>
     <string name="birth_note">Nous l\'utilisons une seule fois, pour confirmer votre âge. Nous ne conservons que l\'année.</string>
-    <string name="birth_confirm">Je confirme que la date de naissance saisie ci-dessus est bien la mienne et j\'assume la responsabilité de son exactitude.</string>
-    <string name="consent">J\'accepte que spocoi traite des données sur mon état émotionnel, comme décrit dans la Politique de confidentialité.</string>
+    <string name="birth_confirm">Je certifie que la date de naissance indiquée ci-dessus est exacte.</string>
+    <string name="consent">Je consens à ce que spocoi traite des données concernant mon état émotionnel, comme indiqué dans la Politique de confidentialité.</string>
     <string name="adults_only_title">spocoi est réservé aux personnes majeures (18 ans et plus)</string>
-    <string name="adults_only_body">Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu\'un maintenant, la ligne d\'écoute pour les enfants répond gratuitement au 116 111, en Roumanie, en Moldavie et dans la plupart des pays de l\'UE.</string>
+    <string name="adults_only_body">Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu\'un maintenant, cherchez la ligne d\'écoute pour enfants et adolescents de votre pays ; en cas de danger, appelez le 112.</string>
     <string name="one_more_step">Encore une étape avant de continuer</string>
     <string name="one_more_body">Il nous manque encore votre date de naissance et votre accord ci-dessous. Nous ne les demandons qu\'une seule fois.</string>
     <string name="continue_">Continuer</string>

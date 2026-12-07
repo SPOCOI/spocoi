@@ -1442,7 +1442,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je confirme que la date de naissance saisie ci-dessus est bien la mienne et j'assume la responsabilité de son exactitude."
+            "value": "Je certifie que la date de naissance indiquée ci-dessus est exacte."
           }
         },
         "it": {
@@ -3950,25 +3950,25 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst: Das Kinder- und Jugendtelefon ist kostenlos unter 116 111 erreichbar, in Rumänien, der Republik Moldau und den meisten EU-Ländern."
+            "value": "Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst, such nach dem Kinder- und Jugendtelefon in deinem Land. Bei Gefahr ruf die 112 an."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We can't offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania, Moldova and most of the EU."
+            "value": "We can't offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania and Moldova."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu'un maintenant, la ligne d'écoute pour les enfants répond gratuitement au 116 111, en Roumanie, en Moldavie et dans la plupart des pays de l'UE."
+            "value": "Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu'un maintenant, cherchez la ligne d'écoute pour enfants et adolescents de votre pays ; en cas de danger, appelez le 112."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, la linea di ascolto per bambini e ragazzi risponde gratuitamente al 116 111 in Romania, in Moldavia e nella maggior parte dei paesi dell'UE."
+            "value": "Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, cerca la linea di ascolto per bambini e ragazzi del tuo paese; se sei in pericolo, chiama il 112."
           }
         },
         "ro": {
@@ -5420,7 +5420,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich bin damit einverstanden, dass spocoi Daten über meinen emotionalen Zustand verarbeitet, wie in der Datenschutzerklärung beschrieben."
+            "value": "Ich willige ein, dass spocoi Daten über meinen emotionalen Zustand verarbeitet, wie in der Datenschutzerklärung beschrieben."
           }
         },
         "en": {
@@ -5432,13 +5432,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "J'accepte que spocoi traite des données sur mon état émotionnel, comme décrit dans la Politique de confidentialité."
+            "value": "Je consens à ce que spocoi traite des données concernant mon état émotionnel, comme indiqué dans la Politique de confidentialité."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acconsento a che spocoi tratti dati sul mio stato emotivo, come descritto nell'Informativa sulla privacy."
+            "value": "Acconsento al trattamento, da parte di spocoi, dei dati sul mio stato emotivo, come descritto nell'Informativa sulla privacy."
           }
         },
         "ro": {

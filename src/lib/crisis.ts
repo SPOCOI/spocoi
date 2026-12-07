@@ -5,8 +5,9 @@ import type { Locale } from "@/i18n/config";
 export type CrisisLine = { label: string; number: string; hours?: string };
 
 /** A line as it is written out: label, number and, when limited, its hours. */
-export function formatCrisisLine(line: CrisisLine): string {
-  return `${line.label}: ${line.number}${line.hours ? ` (${line.hours})` : ""}`;
+/** French puts a space before the colon. */
+export function formatCrisisLine(line: CrisisLine, locale?: Locale): string {
+  return `${line.label}${locale === "fr" ? " :" : ":"} ${line.number}${line.hours ? ` (${line.hours})` : ""}`;
 }
 
 export type CrisisResources = {
@@ -92,7 +93,7 @@ type ZoneData = { emergency: string; lines: LineData[]; note?: Text };
 const FREE_ALWAYS: Text = {
   ro: "gratuit, non-stop",
   en: "free, 24/7",
-  fr: "gratuit, 24 h/24",
+  fr: "gratuit, 24 h/24 et 7 j/7",
   de: "kostenlos, rund um die Uhr",
   it: "gratuito, 24 ore su 24",
 };
@@ -159,11 +160,11 @@ const ZONES: Record<CrisisZone, ZoneData> = {
         label: "Die Dargebotene Hand / La Main Tendue / Telefono Amico",
         number: "143",
         hours: {
-          ro: "non-stop; apelul poate costa 20–70 de rappeni",
-          en: "24/7; the call may cost 20–70 rappen",
-          fr: "24 h/24 ; l'appel peut coûter 20 à 70 centimes",
-          de: "rund um die Uhr; der Anruf kann 20–70 Rappen kosten",
-          it: "24 ore su 24; la chiamata può costare 20–70 centesimi",
+          ro: "non-stop; serviciul e gratuit, operatorul tău de telefonie poate taxa apelul",
+          en: "24/7; the service is free, your phone provider may charge for the call",
+          fr: "24 h/24 et 7 j/7 ; le service est gratuit, votre opérateur peut facturer l'appel",
+          de: "rund um die Uhr; das Gespräch ist kostenlos, je nach Anbieter können Verbindungsgebühren anfallen",
+          it: "24 ore su 24; il servizio è gratuito, il tuo operatore può addebitare la chiamata",
         },
       },
     ],
@@ -177,7 +178,7 @@ const ZONES: Record<CrisisZone, ZoneData> = {
         hours: {
           ro: "gratuit, non-stop, în franceză",
           en: "free, 24/7, in French",
-          fr: "gratuit, 24 h/24, en français",
+          fr: "gratuit, 24 h/24 et 7 j/7, en français",
           de: "kostenlos, rund um die Uhr, auf Französisch",
           it: "gratuito, 24 ore su 24, in francese",
         },
@@ -188,7 +189,7 @@ const ZONES: Record<CrisisZone, ZoneData> = {
         hours: {
           ro: "gratuit, non-stop, în neerlandeză",
           en: "free, 24/7, in Dutch",
-          fr: "gratuit, 24 h/24, en néerlandais",
+          fr: "gratuit, 24 h/24 et 7 j/7, en néerlandais",
           de: "kostenlos, rund um die Uhr, auf Niederländisch",
           it: "gratuito, 24 ore su 24, in olandese",
         },
@@ -204,7 +205,7 @@ const ZONES: Record<CrisisZone, ZoneData> = {
         hours: {
           ro: "zilnic 11:00–23:00, vineri și sâmbătă până la 03:00",
           en: "daily 11 am–11 pm, Fridays and Saturdays until 3 am",
-          fr: "tous les jours de 11 h à 23 h, vendredi et samedi jusqu'à 3 h",
+          fr: "tous les jours de 11 h à 23 h, les vendredis et samedis jusqu'à 3 h du matin",
           de: "täglich 11–23 Uhr, freitags und samstags bis 3 Uhr",
           it: "tutti i giorni 11:00–23:00, venerdì e sabato fino alle 3:00",
         },
@@ -218,11 +219,11 @@ const ZONES: Record<CrisisZone, ZoneData> = {
         label: "Telefono Amico Italia",
         number: "02 2327 2327",
         hours: {
-          ro: "apel la tarif normal",
-          en: "standard call rate",
-          fr: "appel au tarif normal",
-          de: "zum normalen Telefontarif",
-          it: "chiamata a tariffa normale",
+          ro: "costă cât un apel către un număr fix național",
+          en: "costs the same as a call to a national landline",
+          fr: "au prix d'un appel vers un fixe national",
+          de: "zum Preis eines Anrufs ins nationale Festnetz",
+          it: "costa come una chiamata a un fisso nazionale",
         },
       },
     ],
@@ -234,7 +235,7 @@ const ZONES: Record<CrisisZone, ZoneData> = {
       ro: "Nu avem încă o linie de sprijin verificată pentru țara ta. Sună la 112 sau mergi la cea mai apropiată unitate medicală.",
       en: "We don't have a verified support line for your country yet. Call 112 or go to the nearest medical facility.",
       fr: "Nous n'avons pas encore de ligne d'écoute vérifiée pour votre pays. Appelez le 112 ou allez aux urgences les plus proches.",
-      de: "Für dein Land haben wir noch keine geprüfte Telefonnummer. Ruf die 112 an oder geh in die nächste Notaufnahme.",
+      de: "Für dein Land haben wir noch keine geprüfte Nummer eines Krisentelefons. Ruf die 112 an oder geh in die nächste Notaufnahme.",
       it: "Non abbiamo ancora una linea di ascolto verificata per il tuo paese. Chiama il 112 o vai al pronto soccorso più vicino.",
     },
   },

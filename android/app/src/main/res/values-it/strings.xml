@@ -15,9 +15,9 @@
     <string name="birth_date">Data di nascita</string>
     <string name="birth_note">La usiamo una sola volta, per confermare la tua età. Conserviamo solo l\'anno.</string>
     <string name="birth_confirm">Confermo che la data di nascita inserita qui sopra è quella reale e mi assumo la responsabilità della sua correttezza.</string>
-    <string name="consent">Acconsento a che spocoi tratti dati sul mio stato emotivo, come descritto nell\'Informativa sulla privacy.</string>
+    <string name="consent">Acconsento al trattamento, da parte di spocoi, dei dati sul mio stato emotivo, come descritto nell\'Informativa sulla privacy.</string>
     <string name="adults_only_title">spocoi è riservato ai maggiorenni</string>
-    <string name="adults_only_body">Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, la linea di ascolto per bambini e ragazzi risponde gratuitamente al 116 111 in Romania, in Moldavia e nella maggior parte dei paesi dell\'UE.</string>
+    <string name="adults_only_body">Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, cerca la linea di ascolto per bambini e ragazzi del tuo paese; se sei in pericolo, chiama il 112.</string>
     <string name="one_more_step">Ancora un passo prima di continuare</string>
     <string name="one_more_body">Al tuo account mancano ancora la data di nascita e il consenso qui sotto. Li chiediamo una sola volta.</string>
     <string name="continue_">Continua</string>

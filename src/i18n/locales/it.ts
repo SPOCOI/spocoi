@@ -307,8 +307,8 @@ export const it = {
     confirmAdultSubmitting: "Salvataggio in corso...",
     adultsOnlyTitle: "spocoi è riservato ai maggiorenni",
     adultsOnlyBody:
-      "Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, la linea di ascolto per bambini e ragazzi risponde gratuitamente al 116 111 in Romania, in Moldavia e nella maggior parte dei paesi dell'UE.",
-    consentDataLabelPrefix: "Acconsento a che spocoi tratti il contenuto delle mie conversazioni, comprese le informazioni sul mio stato emotivo o di salute che scelgo di condividere, come descritto nella nostra",
+      "Non possiamo offrirti un account. Se hai bisogno di parlare con qualcuno adesso, cerca la linea di ascolto per bambini e ragazzi del tuo paese; se sei in pericolo, chiama il 112.",
+    consentDataLabelPrefix: "Acconsento al trattamento, da parte di spocoi, del contenuto delle mie conversazioni, compresi i dati relativi alla salute e al mio stato emotivo che scelgo di condividere, come descritto nella nostra",
     consentPrivacyLinkText: "Informativa sulla privacy",
     consentDataLabelSuffix: ".",
     errorEmailNotConfirmed:

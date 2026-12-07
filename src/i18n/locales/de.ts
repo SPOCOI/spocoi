@@ -305,8 +305,8 @@ export const de = {
     confirmAdultSubmitting: "Wird gespeichert …",
     adultsOnlyTitle: "spocoi ist erst ab 18 Jahren",
     adultsOnlyBody:
-      "Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst: Das Kinder- und Jugendtelefon ist kostenlos unter 116 111 erreichbar, in Rumänien, der Republik Moldau und den meisten EU-Ländern.",
-    consentDataLabelPrefix: "Ich bin damit einverstanden, dass spocoi den Inhalt meiner Gespräche verarbeitet, einschließlich Informationen über meinen emotionalen Zustand oder meine Gesundheit, die ich teilen möchte, wie beschrieben in der",
+      "Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst, such nach dem Kinder- und Jugendtelefon in deinem Land. Bei Gefahr ruf die 112 an.",
+    consentDataLabelPrefix: "Ich willige ein, dass spocoi den Inhalt meiner Gespräche verarbeitet, einschließlich Angaben zu meinem emotionalen Zustand und Gesundheitsdaten, die ich selbst mitteile, wie beschrieben in der",
     consentPrivacyLinkText: "Datenschutzerklärung",
     consentDataLabelSuffix: ".",
     errorEmailNotConfirmed:

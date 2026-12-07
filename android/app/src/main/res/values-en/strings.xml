@@ -16,7 +16,7 @@
     <string name="birth_confirm">I confirm that the date of birth entered above is my real one, and I take responsibility for its accuracy.</string>
     <string name="consent">I agree that spocoi may process data about my emotional state, as set out in the Privacy Policy.</string>
     <string name="adults_only_title">spocoi is for adults only</string>
-    <string name="adults_only_body">We can\'t offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania, Moldova and most of the EU.</string>
+    <string name="adults_only_body">We can\'t offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania and Moldova.</string>
     <string name="one_more_step">One more step before you continue</string>
     <string name="one_more_body">Your account doesn\'t yet have a date of birth or the agreement below. We ask for them once.</string>
     <string name="continue_">Continue</string>

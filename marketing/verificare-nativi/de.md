@@ -1,3 +1,5 @@
+> Notă, 7 decembrie 2026: după verificarea pe surse publice, o parte din textele de mai jos au fost corectate în cod (mesajul de criză, textul pentru minori, bifa de consimțământ și câteva formulări). Rândurile din acest fișier arată varianta dinainte; sursa la zi e codul.
+
 # spocoi — German check for a native speaker
 
 spocoi is an app for emotional support: a person writes about a hard day and an AI answers. These are the screens where the wrong tone does the most harm. The German text was drafted by a machine and compared with native sources, but no native speaker has read it yet.

@@ -293,7 +293,7 @@ export const fr = {
     errorRateLimited: "Trop de comptes ont été créés récemment depuis cette connexion. Réessayez dans quelques heures.",
     errorConsentRequired: "Indiquez votre date de naissance et cochez les deux cases ci-dessous pour pouvoir créer votre compte.",
     consentBirthDateLabel:
-      "Je confirme que la date de naissance saisie ci-dessus est bien la mienne et j'assume la responsabilité de son exactitude.",
+      "Je certifie que la date de naissance indiquée ci-dessus est exacte.",
     birthDateLabel: "Date de naissance",
     birthDayPlaceholder: "Jour",
     birthMonthPlaceholder: "Mois",
@@ -305,8 +305,8 @@ export const fr = {
     confirmAdultSubmitting: "Enregistrement...",
     adultsOnlyTitle: "spocoi est réservé aux personnes majeures (18 ans et plus)",
     adultsOnlyBody:
-      "Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu'un maintenant, la ligne d'écoute pour les enfants répond gratuitement au 116 111, en Roumanie, en Moldavie et dans la plupart des pays de l'UE.",
-    consentDataLabelPrefix: "J'accepte que spocoi traite le contenu de mes conversations, y compris les informations sur mon état émotionnel ou ma santé que je choisis de partager, comme décrit dans la",
+      "Nous ne pouvons pas vous proposer de compte. Si vous avez besoin de parler à quelqu'un maintenant, cherchez la ligne d'écoute pour enfants et adolescents de votre pays ; en cas de danger, appelez le 112.",
+    consentDataLabelPrefix: "Je consens à ce que spocoi traite le contenu de mes conversations, y compris les données concernant mon état émotionnel ou ma santé que je choisis de partager, comme indiqué dans la",
     consentPrivacyLinkText: "Politique de confidentialité",
     consentDataLabelSuffix: ".",
     errorEmailNotConfirmed:

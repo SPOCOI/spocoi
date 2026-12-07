@@ -199,7 +199,7 @@ export function containsCrisisSignal(text: string): boolean {
 
 export function buildCrisisReply(zone: CrisisZone, locale: Locale): string {
   const resources = getCrisisResources(zone, locale);
-  const lines = resources.lines.map(formatCrisisLine).join("\n");
+  const lines = resources.lines.map((line) => formatCrisisLine(line, locale)).join("\n");
 
   const numbers = `${resources.emergency}${lines ? `\n${lines}` : ""}`;
   const text = CRISIS_REPLY[locale];
@@ -222,8 +222,8 @@ const CRISIS_REPLY: Record<Locale, { sorry: string; reachOut: string; notAlone: 
     notAlone: "You don't have to go through this alone — please talk to someone who can actually help, right now.",
   },
   fr: {
-    sorry: "Je regrette sincèrement que vous traversiez cela, mais je ne peux pas vous aider dans une véritable urgence.",
-    reachOut: "Demandez de l'aide maintenant :",
+    sorry: "Ce que vous traversez est très difficile. Je ne peux pas vous aider en cas d'urgence.",
+    reachOut: "Appelez maintenant le",
     notAlone:
       "Vous n'avez pas à affronter cela sans aide. Parlez dès maintenant à quelqu'un qui peut réellement vous aider.",
   },
@@ -233,8 +233,8 @@ const CRISIS_REPLY: Record<Locale, { sorry: string; reachOut: string; notAlone: 
     notAlone: "Du musst das nicht allein durchstehen. Bitte sprich jetzt mit jemandem, der dir wirklich helfen kann.",
   },
   it: {
-    sorry: "Mi dispiace molto che tu stia passando questo, ma in una vera emergenza non posso aiutarti.",
-    reachOut: "Chiedi aiuto adesso:",
-    notAlone: "Non devi affrontarlo senza aiuto. Parla adesso con qualcuno che può aiutarti davvero.",
+    sorry: "Mi dispiace molto che tu stia attraversando un momento così difficile, ma in una vera emergenza non posso aiutarti.",
+    reachOut: "Chiedi aiuto adesso: chiama il",
+    notAlone: "Non devi affrontare tutto questo senza aiuto. Parla adesso con qualcuno che può aiutarti davvero.",
   },
 };

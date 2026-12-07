@@ -655,7 +655,7 @@ export const dictionaries = {
       confirmAdultSubmitting: "Saving...",
       adultsOnlyTitle: "spocoi is for adults only",
       adultsOnlyBody:
-        "We can't offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania, Moldova and most of the EU.",
+        "We can't offer you an account. If you need to talk to someone now, the child helpline answers free of charge on 116 111 in Romania and Moldova.",
       consentDataLabelPrefix: "I agree that spocoi will process the content of my conversations, including any emotional or health-related information I choose to share, as described in the",
       consentPrivacyLinkText: "Privacy Policy",
       consentDataLabelSuffix: ".",
