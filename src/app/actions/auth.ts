@@ -58,6 +58,8 @@ export async function signUp(
     password,
     options: {
       emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(localizedHref("/home", locale))}`,
+      // Lets the confirmation and reset emails be written in the person's language.
+      data: { locale },
     },
   });
 

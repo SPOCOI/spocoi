@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
   const locale: Locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
   const emailRedirectTo = `${new URL(request.url).origin}${localizedHref("/app-confirmed", locale)}`;
 
-  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo } });
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo, data: { locale } } });
 
   if (error) {
     console.error("ios/auth/signup: signUp failed:", error);

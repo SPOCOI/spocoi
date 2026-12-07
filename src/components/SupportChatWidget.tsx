@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { baseLocale, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -50,6 +50,72 @@ const COPY = {
     contactError: "Couldn't send your message. Try again or email hello@spocoi.com.",
     contactRateLimited: "You've sent a few messages already — try again in a bit.",
     contactInvalid: "Check your email address and write a message before sending.",
+  },
+  fr: {
+    bubbleLabel: "Ouvrir le chat d'assistance",
+    title: "Assistance spocoi",
+    subtitle: "Vos questions sur les tarifs, le compte ou le produit",
+    placeholder: "Écrivez un message...",
+    send: "Envoyer",
+    greeting: "Bonjour ! Je suis là pour répondre à vos questions sur spocoi — tarifs, compte, ce que nous faisons. Choisissez une catégorie ou écrivez directement votre question.",
+    error: "Une erreur s'est produite. Réessayez ou écrivez-nous à hello@spocoi.com.",
+    capExceeded: "Le chat est momentanément indisponible — écrivez-nous directement à hello@spocoi.com.",
+    back: "retour",
+    menu: "menu",
+    contactHuman: "Parler à une personne",
+    contactIntro: "Écrivez votre message ici — nous vous répondrons directement par e-mail.",
+    contactEmailPlaceholder: "Votre adresse e-mail",
+    contactMessagePlaceholder: "Votre message...",
+    contactSend: "Envoyer le message",
+    contactSending: "Envoi en cours...",
+    contactSent: "Envoyé ! Nous vous répondrons par e-mail dès que possible.",
+    contactError: "Votre message n'a pas pu être envoyé. Réessayez ou écrivez-nous à hello@spocoi.com.",
+    contactRateLimited: "Vous avez déjà envoyé plusieurs messages — réessayez dans un moment.",
+    contactInvalid: "Vérifiez votre adresse e-mail et écrivez un message avant d'envoyer.",
+  },
+  de: {
+    bubbleLabel: "Support-Chat öffnen",
+    title: "spocoi Support",
+    subtitle: "Fragen zu Preisen, Konto oder Produkt",
+    placeholder: "Schreib eine Nachricht...",
+    send: "Senden",
+    greeting: "Hallo! Ich beantworte hier Fragen zu spocoi – Preise, Konto, was wir tun. Wähle eine Kategorie oder schreib einfach deine Frage.",
+    error: "Etwas ist schiefgelaufen. Versuch es noch einmal oder schreib uns an hello@spocoi.com.",
+    capExceeded: "Der Chat ist vorübergehend nicht verfügbar – schreib uns direkt an hello@spocoi.com.",
+    back: "zurück",
+    menu: "Menü",
+    contactHuman: "Mit einem Menschen sprechen",
+    contactIntro: "Schreib deine Nachricht hier – wir antworten dir direkt per E-Mail.",
+    contactEmailPlaceholder: "Deine E-Mail-Adresse",
+    contactMessagePlaceholder: "Deine Nachricht...",
+    contactSend: "Nachricht senden",
+    contactSending: "Wird gesendet...",
+    contactSent: "Gesendet! Wir melden uns bald per E-Mail bei dir.",
+    contactError: "Deine Nachricht konnte nicht gesendet werden. Versuch es noch einmal oder schreib uns an hello@spocoi.com.",
+    contactRateLimited: "Du hast schon einige Nachrichten gesendet – versuch es in Kürze noch einmal.",
+    contactInvalid: "Prüf deine E-Mail-Adresse und schreib eine Nachricht, bevor du sendest.",
+  },
+  it: {
+    bubbleLabel: "Apri la chat di assistenza",
+    title: "Assistenza spocoi",
+    subtitle: "Domande su prezzi, account o prodotto",
+    placeholder: "Scrivi un messaggio...",
+    send: "Invia",
+    greeting: "Ciao! Sono qui per rispondere alle domande su spocoi — prezzi, account, cosa facciamo. Scegli una categoria o scrivi direttamente la tua domanda.",
+    error: "Qualcosa è andato storto. Riprova o scrivici a hello@spocoi.com.",
+    capExceeded: "La chat è temporaneamente non disponibile — scrivici direttamente a hello@spocoi.com.",
+    back: "indietro",
+    menu: "menu",
+    contactHuman: "Parla con una persona",
+    contactIntro: "Scrivi qui il tuo messaggio — ti rispondiamo direttamente via email.",
+    contactEmailPlaceholder: "La tua email",
+    contactMessagePlaceholder: "Il tuo messaggio...",
+    contactSend: "Invia il messaggio",
+    contactSending: "Invio in corso...",
+    contactSent: "Inviato! Ti risponderemo via email al più presto.",
+    contactError: "Non siamo riusciti a inviare il messaggio. Riprova o scrivici a hello@spocoi.com.",
+    contactRateLimited: "Hai già inviato alcuni messaggi — riprova tra poco.",
+    contactInvalid: "Controlla l'indirizzo email e scrivi un messaggio prima di inviare.",
   },
 } as const;
 
@@ -310,6 +376,381 @@ const QUICK_REPLY_CATEGORIES = {
       ],
     },
   ],
+  fr: [
+    {
+      category: "Produit",
+      items: [
+        {
+          question: "Qu'est-ce que spocoi ?",
+          answer:
+            "spocoi est une plateforme de soutien émotionnel par IA (voix/texte), pensée pour l'Europe — elle a commencé avec les personnes de langue roumaine. Elle est disponible 24 h/24 et 7 j/7, y compris lorsque l'aide psychologique se fait attendre longtemps ou reste difficile d'accès. Les conversations écrites sont disponibles dès maintenant ; les sessions vocales sont encore en cours de développement.",
+        },
+        {
+          question: "spocoi remplace-t-il un psychologue diplômé ?",
+          answer:
+            "Non. spocoi est un outil de soutien, pas un thérapeute diplômé — il ne pose pas de diagnostic et ne prescrit pas de traitement. Voyez-le comme une ressource complémentaire, accessible à tout moment, et non comme un remplacement.",
+        },
+        {
+          question: "Pourquoi spocoi, si l'aide psychologique existe ?",
+          answer:
+            "L'aide psychologique se fait parfois attendre longtemps ou reste difficile d'accès (listes d'attente, horaires fixes). spocoi est disponible 24 h/24 et 7 j/7, à un prix bien plus bas, comme premier pas ou en complément.",
+        },
+        {
+          question: "Comment fonctionnera la voix ?",
+          answer:
+            "Vous pourrez envoyer des messages vocaux et écouter la réponse à voix haute, avec les offres payantes, dans la limite des minutes de voix de votre offre. Cette fonction est encore en cours de développement et n'est pas disponible pour le moment.",
+        },
+        {
+          question: "Est-ce disponible dès maintenant ?",
+          answer:
+            "Oui. Créez un compte gratuit sur spocoi.com et commencez tout de suite une conversation écrite, avec 30 messages par jour.",
+        },
+      ],
+    },
+    {
+      category: "Tarifs et compte",
+      items: [
+        {
+          question: "Combien ça coûte ?",
+          answer:
+            "Le prix mensuel s'adapte à l'endroit où vous vivez (Moldavie / Roumanie / reste de l'UE) : FREE $0 ; SIMPLE $2.99 / $4.99 / $6.99 ; PLUS $6.99 / $9.99 / $14.99 ; ADVANCED $17.99 / $24.99 / $34.99.",
+        },
+        {
+          question: "Que comprend chaque offre ?",
+          answer:
+            "Messages par jour : FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1 000. Minutes de voix par mois, lorsque la voix sera disponible : SIMPLE 5, PLUS 25, ADVANCED 75 ; FREE n'inclut pas la voix.",
+        },
+        {
+          question: "Qu'est devenue la liste d'attente ?",
+          answer:
+            "Elle a été fermée à l'ouverture des inscriptions. Si vous en faisiez partie, vous pouvez créer un compte directement, avec la même adresse e-mail.",
+        },
+        {
+          question: "Comment commencer ?",
+          answer:
+            "Appuyez sur « Commencer gratuitement », créez votre compte et écrivez votre premier message. L'offre gratuite ne demande pas de carte bancaire.",
+        },
+      ],
+    },
+    {
+      category: "Sécurité et confidentialité",
+      items: [
+        {
+          question: "Mes données sont-elles en sécurité ?",
+          answer:
+            "Oui — les conversations sont chiffrées et toute l'infrastructure (base de données, hébergement) se trouve dans l'UE, conformément au RGPD.",
+        },
+        {
+          question: "Où mes données sont-elles hébergées ?",
+          answer:
+            "Entièrement dans l'UE — la base de données fonctionne sur Supabase à Francfort, en Allemagne, et l'application sur Vercel.",
+        },
+        {
+          question: "Qui peut voir mes conversations ?",
+          answer:
+            "Vos conversations sont privées — elles ne sont jamais partagées avec des tiers. Vous êtes la seule personne à y avoir accès, par votre compte.",
+        },
+        {
+          question: "Puis-je demander la suppression de mes données ?",
+          answer:
+            "Oui, à tout moment — écrivez à hello@spocoi.com et nous supprimerons vos données, conformément à vos droits prévus par le RGPD.",
+        },
+      ],
+    },
+    {
+      category: "Société et mentions légales",
+      items: [
+        {
+          question: "Qui est derrière spocoi ?",
+          answer:
+            "L'opérateur actuel est SPOKOI SRL (Moldavie) ; nous enregistrons également SPOCOI OÜ (Estonie) comme société holding.",
+        },
+        {
+          question: "spocoi est-elle une société légalement enregistrée ?",
+          answer:
+            "Oui, par l'intermédiaire de SPOKOI SRL en Moldavie. La structure complète (y compris la holding estonienne) est encore en cours de finalisation.",
+        },
+        {
+          question: "Quel est l'âge minimum pour utiliser spocoi ?",
+          answer:
+            "L'âge minimum fait encore l'objet d'un examen juridique — nos pages Conditions et Confidentialité sont explicitement signalées comme des projets, dans l'attente d'une révision juridique complète.",
+        },
+      ],
+    },
+    {
+      category: "Pratique et sécurité",
+      items: [
+        {
+          question: "Dans quelles langues spocoi est-il disponible ?",
+          answer: "spocoi est actuellement disponible en roumain, anglais, français, allemand et italien.",
+        },
+        {
+          question: "Comment me désabonner des e-mails ?",
+          answer:
+            "Chaque e-mail contient un lien de désabonnement en bas de page : ouvrez-le, confirmez, et vous ne recevrez plus rien de notre part. Vous pouvez aussi nous écrire à tout moment à hello@spocoi.com.",
+        },
+        {
+          question: "Que faire en cas d'urgence émotionnelle ?",
+          answer:
+            "spocoi n'est pas conçu pour les urgences. Si vous êtes en danger ou si vous pensez à vous faire du mal, appelez immédiatement les services d'urgence ou une ligne d'écoute en santé mentale.",
+        },
+        {
+          question: "Comment vous contacter ?",
+          answer: "Écrivez-nous à tout moment à hello@spocoi.com — nous vous répondrons dès que possible.",
+        },
+      ],
+    },
+  ],
+  de: [
+    {
+      category: "Produkt",
+      items: [
+        {
+          question: "Was ist spocoi?",
+          answer:
+            "spocoi ist eine KI-Plattform für emotionale Unterstützung (Sprache/Text), für Europa gemacht – begonnen hat sie mit rumänischsprachigen Menschen. Sie ist rund um die Uhr erreichbar, auch dann, wenn psychologische Hilfe lange auf sich warten lässt oder schwer zu bekommen ist. Schriftliche Gespräche sind jetzt verfügbar; Sprachsitzungen sind noch in Arbeit.",
+        },
+        {
+          question: "Ersetzt spocoi eine approbierte Psychologin oder einen approbierten Psychologen?",
+          answer:
+            "Nein. spocoi ist ein Werkzeug zur Unterstützung, kein approbierter Therapeut – es stellt keine Diagnosen und verordnet keine Behandlung. Sieh es als ergänzende Ressource, die jederzeit erreichbar ist, nicht als Ersatz.",
+        },
+        {
+          question: "Warum spocoi, wenn es psychologische Hilfe gibt?",
+          answer:
+            "Auf psychologische Hilfe wartet man oft lange, und sie ist nicht immer leicht zu bekommen (Wartelisten, feste Termine). spocoi ist rund um die Uhr erreichbar, zu einem deutlich niedrigeren Preis, als erster Schritt oder als Ergänzung.",
+        },
+        {
+          question: "Wie wird die Sprachfunktion funktionieren?",
+          answer:
+            "Du wirst Sprachnachrichten senden und die Antwort gesprochen hören können – in den bezahlten Plänen, im Rahmen der Sprachminuten deines Plans. Die Funktion ist noch in Arbeit und derzeit nicht verfügbar.",
+        },
+        {
+          question: "Ist spocoi jetzt schon verfügbar?",
+          answer:
+            "Ja. Erstelle ein kostenloses Konto auf spocoi.com und beginne sofort ein schriftliches Gespräch, mit 30 Nachrichten pro Tag.",
+        },
+      ],
+    },
+    {
+      category: "Preise & Konto",
+      items: [
+        {
+          question: "Was kostet spocoi?",
+          answer:
+            "Der Monatspreis richtet sich danach, wo du lebst (Moldau / Rumänien / übrige EU): FREE $0; SIMPLE $2.99 / $4.99 / $6.99; PLUS $6.99 / $9.99 / $14.99; ADVANCED $17.99 / $24.99 / $34.99.",
+        },
+        {
+          question: "Was enthält jeder Plan?",
+          answer:
+            "Nachrichten pro Tag: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1.000. Sprachminuten pro Monat, sobald die Sprachfunktion verfügbar ist: SIMPLE 5, PLUS 25, ADVANCED 75; FREE enthält keine Sprachfunktion.",
+        },
+        {
+          question: "Was ist aus der Warteliste geworden?",
+          answer:
+            "Sie wurde geschlossen, als die Anmeldung geöffnet wurde. Wenn du auf der Warteliste warst, kannst du direkt ein Konto erstellen, mit derselben E-Mail-Adresse.",
+        },
+        {
+          question: "Wie fange ich an?",
+          answer:
+            "Tippe auf „Kostenlos starten“, erstelle dein Konto und schreib deine erste Nachricht. Für den kostenlosen Plan brauchst du keine Kreditkarte.",
+        },
+      ],
+    },
+    {
+      category: "Sicherheit & Datenschutz",
+      items: [
+        {
+          question: "Sind meine Daten sicher?",
+          answer:
+            "Ja – die Gespräche sind verschlüsselt, und die gesamte Infrastruktur (Datenbank, Hosting) liegt in der EU, im Einklang mit der DSGVO.",
+        },
+        {
+          question: "Wo werden meine Daten gehostet?",
+          answer:
+            "Vollständig in der EU – die Datenbank läuft auf Supabase in Frankfurt, Deutschland, und die App auf Vercel.",
+        },
+        {
+          question: "Wer kann meine Gespräche sehen?",
+          answer:
+            "Deine Gespräche sind privat – sie werden nie an Dritte weitergegeben. Nur du hast Zugriff darauf, über dein Konto.",
+        },
+        {
+          question: "Kann ich die Löschung meiner Daten verlangen?",
+          answer:
+            "Ja, jederzeit – schreib an hello@spocoi.com, und wir löschen deine Daten, gemäß deinen Rechten nach der DSGVO.",
+        },
+      ],
+    },
+    {
+      category: "Unternehmen & Rechtliches",
+      items: [
+        {
+          question: "Wer steht hinter spocoi?",
+          answer:
+            "Der derzeitige Betreiber ist SPOKOI SRL (Moldau); außerdem lassen wir SPOCOI OÜ (Estland) als Holdinggesellschaft eintragen.",
+        },
+        {
+          question: "Ist spocoi ein rechtlich eingetragenes Unternehmen?",
+          answer:
+            "Ja, über SPOKOI SRL in Moldau. Die vollständige Struktur (einschließlich der estnischen Holding) wird noch fertiggestellt.",
+        },
+        {
+          question: "Wie alt muss ich mindestens sein, um spocoi zu nutzen?",
+          answer:
+            "Das Mindestalter wird noch rechtlich geprüft – unsere Seiten zu Nutzungsbedingungen und Datenschutz sind ausdrücklich als Entwürfe gekennzeichnet, bis eine vollständige rechtliche Prüfung abgeschlossen ist.",
+        },
+      ],
+    },
+    {
+      category: "Praktisches & Sicherheit",
+      items: [
+        {
+          question: "In welchen Sprachen gibt es spocoi?",
+          answer: "spocoi ist derzeit auf Rumänisch, Englisch, Französisch, Deutsch und Italienisch verfügbar.",
+        },
+        {
+          question: "Wie melde ich mich von E-Mails ab?",
+          answer:
+            "Jede E-Mail enthält unten einen Abmeldelink: Öffne ihn, bestätige, und du bekommst nichts mehr von uns. Oder schreib uns jederzeit an hello@spocoi.com.",
+        },
+        {
+          question: "Was mache ich in einem emotionalen Notfall?",
+          answer:
+            "spocoi ist nicht für Notfälle gedacht. Wenn du in Gefahr bist oder daran denkst, dich selbst zu verletzen, ruf sofort den Notruf oder ein Krisentelefon für seelische Gesundheit an.",
+        },
+        {
+          question: "Wie kann ich euch erreichen?",
+          answer: "Schreib uns jederzeit an hello@spocoi.com – wir melden uns so schnell wie möglich.",
+        },
+      ],
+    },
+  ],
+  it: [
+    {
+      category: "Prodotto",
+      items: [
+        {
+          question: "Che cos'è spocoi?",
+          answer:
+            "spocoi è una piattaforma di supporto emotivo con IA (voce/testo), pensata per l'Europa — è nata con le persone di lingua romena. È disponibile 24 ore su 24, 7 giorni su 7, anche quando per un aiuto psicologico c'è da aspettare a lungo o è difficile accedervi. Le conversazioni scritte sono disponibili ora; le sessioni vocali sono ancora in fase di sviluppo.",
+        },
+        {
+          question: "spocoi sostituisce uno psicologo abilitato?",
+          answer:
+            "No. spocoi è uno strumento di supporto, non un terapeuta abilitato — non fa diagnosi e non prescrive trattamenti. Consideralo una risorsa complementare, disponibile in qualsiasi momento, non un sostituto.",
+        },
+        {
+          question: "Perché spocoi, se esiste l'aiuto psicologico?",
+          answer:
+            "Per un aiuto psicologico a volte c'è da aspettare a lungo, o è difficile accedervi (liste d'attesa, orari fissi). spocoi è disponibile 24 ore su 24, 7 giorni su 7, a un prezzo molto più basso, come primo passo o come complemento.",
+        },
+        {
+          question: "Come funzionerà la voce?",
+          answer:
+            "Potrai inviare messaggi vocali e ascoltare la risposta a voce, nei piani a pagamento, entro i minuti di voce del tuo piano. È ancora in fase di sviluppo e per ora non è disponibile.",
+        },
+        {
+          question: "È già disponibile?",
+          answer:
+            "Sì. Crea un account gratuito su spocoi.com e inizia subito una conversazione scritta, con 30 messaggi al giorno.",
+        },
+      ],
+    },
+    {
+      category: "Prezzi e account",
+      items: [
+        {
+          question: "Quanto costa?",
+          answer:
+            "Il prezzo mensile si adatta a dove vivi (Moldavia / Romania / resto dell'UE): FREE $0; SIMPLE $2.99 / $4.99 / $6.99; PLUS $6.99 / $9.99 / $14.99; ADVANCED $17.99 / $24.99 / $34.99.",
+        },
+        {
+          question: "Che cosa include ogni piano?",
+          answer:
+            "Messaggi al giorno: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1.000. Minuti di voce al mese, quando la voce sarà disponibile: SIMPLE 5, PLUS 25, ADVANCED 75; FREE non include la voce.",
+        },
+        {
+          question: "Che fine ha fatto la lista d'attesa?",
+          answer:
+            "È stata chiusa quando si sono aperte le iscrizioni. Se ne facevi parte, puoi creare un account direttamente, con lo stesso indirizzo email.",
+        },
+        {
+          question: "Come inizio?",
+          answer:
+            "Tocca «Inizia gratis», crea il tuo account e scrivi il primo messaggio. Per il piano gratuito non serve la carta.",
+        },
+      ],
+    },
+    {
+      category: "Sicurezza e privacy",
+      items: [
+        {
+          question: "I miei dati sono al sicuro?",
+          answer:
+            "Sì — le conversazioni sono cifrate e tutta l'infrastruttura (database, hosting) si trova nell'UE, in linea con il GDPR.",
+        },
+        {
+          question: "Dove sono ospitati i miei dati?",
+          answer:
+            "Interamente nell'UE — il database gira su Supabase a Francoforte, in Germania, e l'app su Vercel.",
+        },
+        {
+          question: "Chi può vedere le mie conversazioni?",
+          answer:
+            "Le tue conversazioni sono private — non vengono mai condivise con terzi. Solo tu puoi accedervi, dal tuo account.",
+        },
+        {
+          question: "Posso chiedere la cancellazione dei miei dati?",
+          answer:
+            "Sì, in qualsiasi momento — scrivi a hello@spocoi.com e cancelleremo i tuoi dati, come previsto dai tuoi diritti GDPR.",
+        },
+      ],
+    },
+    {
+      category: "Azienda e note legali",
+      items: [
+        {
+          question: "Chi c'è dietro spocoi?",
+          answer:
+            "L'operatore attuale è SPOKOI SRL (Moldavia); stiamo inoltre registrando SPOCOI OÜ (Estonia) come società holding.",
+        },
+        {
+          question: "spocoi è una società legalmente registrata?",
+          answer:
+            "Sì, tramite SPOKOI SRL in Moldavia. La struttura completa (inclusa la holding estone) è ancora in via di definizione.",
+        },
+        {
+          question: "Qual è l'età minima per usare spocoi?",
+          answer:
+            "L'età minima è ancora in fase di verifica legale — le nostre pagine Termini e Privacy sono indicate esplicitamente come bozze, in attesa di una revisione legale completa.",
+        },
+      ],
+    },
+    {
+      category: "Informazioni pratiche e sicurezza",
+      items: [
+        {
+          question: "In quali lingue è disponibile?",
+          answer: "spocoi è attualmente disponibile in romeno, inglese, francese, tedesco e italiano.",
+        },
+        {
+          question: "Come annullo l'iscrizione alle email?",
+          answer:
+            "Ogni email ha in fondo un link per annullare l'iscrizione: aprilo, conferma e non riceverai più nulla da noi. Oppure scrivici in qualsiasi momento a hello@spocoi.com.",
+        },
+        {
+          question: "Che cosa faccio in caso di emergenza emotiva?",
+          answer:
+            "spocoi non è pensato per le emergenze. Se sei in pericolo o hai pensieri di autolesionismo, chiama subito i servizi di emergenza o una linea di ascolto per la salute mentale.",
+        },
+        {
+          question: "Come posso contattarvi?",
+          answer: "Scrivici in qualsiasi momento a hello@spocoi.com — ti rispondiamo appena possibile.",
+        },
+      ],
+    },
+  ],
 } as const;
 
 // Hidden on /chat (the actual product's AI conversation — a second chat
@@ -319,8 +760,8 @@ const HIDDEN_PATH_SEGMENTS = ["/chat", "/home", "/admin"];
 
 export function SupportChatWidget({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const t = COPY[baseLocale(locale)];
-  const categories = QUICK_REPLY_CATEGORIES[baseLocale(locale)];
+  const t = COPY[locale];
+  const categories = QUICK_REPLY_CATEGORIES[locale];
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");

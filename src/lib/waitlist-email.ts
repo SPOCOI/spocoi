@@ -1,6 +1,6 @@
 import "server-only";
 import { getResend } from "@/lib/resend";
-import { baseLocale, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 
 export type WaitlistTier = "founder" | "pioneer" | "early_adopter" | null;
 
@@ -13,31 +13,82 @@ export function tierForPosition(position: number): WaitlistTier {
 
 const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@mail.spocoi.com>";
 
-const TIER_LABEL: Record<Exclude<WaitlistTier, null>, Record<"ro" | "en", string>> = {
-  founder: { ro: "Fondator", en: "Founder" },
-  pioneer: { ro: "Pioneer", en: "Pioneer" },
-  early_adopter: { ro: "Early Adopter", en: "Early Adopter" },
+const TIER_LABEL: Record<Exclude<WaitlistTier, null>, Record<Locale, string>> = {
+  founder: { ro: "Fondator", en: "Founder", fr: "Fondateur", de: "Gründer", it: "Fondatore" },
+  pioneer: { ro: "Pioneer", en: "Pioneer", fr: "Pioneer", de: "Pioneer", it: "Pioneer" },
+  early_adopter: {
+    ro: "Early Adopter",
+    en: "Early Adopter",
+    fr: "Early Adopter",
+    de: "Early Adopter",
+    it: "Early Adopter",
+  },
+};
+
+/** French uses "vous"; German and Italian the informal form, like the site. */
+const TEXT: Record<
+  Locale,
+  { subject: string; heading: string; intro: string; position: string; tier: (label: string) => string; signature: string }
+> = {
+  ro: {
+    subject: "Ești pe waitlist-ul spocoi",
+    heading: "Ești pe listă.",
+    intro:
+      "Mulțumim că te-ai înscris pe waitlist-ul spocoi. Te anunțăm prin email imediat ce e rândul tău să primești acces.",
+    position: "Poziția ta",
+    tier: (label) => `Faci parte din grupul <strong>${label}</strong>.`,
+    signature: "— echipa spocoi",
+  },
+  en: {
+    subject: "You're on the spocoi waitlist",
+    heading: "You're on the list.",
+    intro: "Thanks for signing up for spocoi. We'll email you as soon as it's your turn to get access.",
+    position: "Your position",
+    tier: (label) => `You're in as part of the <strong>${label}</strong> group.`,
+    signature: "— the spocoi team",
+  },
+  fr: {
+    subject: "Vous êtes sur la liste d'attente de spocoi",
+    heading: "Vous êtes sur la liste.",
+    intro:
+      "Merci de votre inscription à spocoi. Nous vous écrirons dès que ce sera votre tour d'y accéder.",
+    position: "Votre position",
+    tier: (label) => `Vous faites partie du groupe <strong>${label}</strong>.`,
+    signature: "— l'équipe spocoi",
+  },
+  de: {
+    subject: "Du stehst auf der Warteliste von spocoi",
+    heading: "Du stehst auf der Liste.",
+    intro:
+      "Danke, dass du dich bei spocoi eingetragen hast. Wir schreiben dir, sobald du an der Reihe bist und Zugang bekommst.",
+    position: "Deine Position",
+    tier: (label) => `Du gehörst zur Gruppe <strong>${label}</strong>.`,
+    signature: "– das spocoi-Team",
+  },
+  it: {
+    subject: "Sei nella lista d'attesa di spocoi",
+    heading: "Sei nella lista.",
+    intro:
+      "Grazie per la tua iscrizione a spocoi. Ti scriveremo non appena sarà il tuo turno per accedere.",
+    position: "La tua posizione",
+    tier: (label) => `Fai parte del gruppo <strong>${label}</strong>.`,
+    signature: "— il team di spocoi",
+  },
 };
 
 function buildSubject(locale: Locale): string {
-  return locale !== "ro" ? "You're on the spocoi waitlist" : "Ești pe waitlist-ul spocoi";
+  return TEXT[locale].subject;
 }
 
 function buildHtml(locale: Locale, position: number, tier: WaitlistTier): string {
-  const tierLabel = tier ? TIER_LABEL[tier][baseLocale(locale)] : null;
+  const text = TEXT[locale];
+  const tierLabel = tier ? TIER_LABEL[tier][locale] : null;
 
-  const heading =
-    locale !== "ro" ? "You're on the list." : "Ești pe listă.";
-  const intro =
-    locale !== "ro"
-      ? "Thanks for signing up for spocoi. We'll email you as soon as it's your turn to get access."
-      : "Mulțumim că te-ai înscris pe waitlist-ul spocoi. Te anunțăm prin email imediat ce e rândul tău să primești acces.";
-  const positionLabel = locale !== "ro" ? "Your position" : "Poziția ta";
-  const tierIntro =
-    locale !== "ro"
-      ? `You're in as part of the <strong>${tierLabel}</strong> group.`
-      : `Faci parte din grupul <strong>${tierLabel}</strong>.`;
-  const signature = locale !== "ro" ? "— the spocoi team" : "— echipa spocoi";
+  const heading = text.heading;
+  const intro = text.intro;
+  const positionLabel = text.position;
+  const tierIntro = tierLabel ? text.tier(tierLabel) : "";
+  const signature = text.signature;
 
   return `<!DOCTYPE html>
 <html lang="${locale}">
