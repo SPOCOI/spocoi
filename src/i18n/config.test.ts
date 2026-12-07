@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { isLocale, stripLocalePrefix, localizedHref } from "./config";
+import { preferredLocale } from "./config";
 
 describe("isLocale", () => {
   it("accepts ro and en", () => {
@@ -35,5 +36,20 @@ describe("localizedHref", () => {
   it("prefixes non-default locales", () => {
     expect(localizedHref("/pricing", "en")).toBe("/en/pricing");
     expect(localizedHref("/", "en")).toBe("/en");
+  });
+});
+
+describe("preferredLocale", () => {
+  it("keeps the visitor's own choice above everything", () => {
+    expect(preferredLocale({ cookie: "en", acceptLanguage: "fr-FR", country: "FR" })).toBe("en");
+  });
+
+  it("keeps Romanian for a Romanian browser, wherever the person is", () => {
+    expect(preferredLocale({ acceptLanguage: "ro-RO,ro;q=0.9,en;q=0.8", country: "IT" })).toBe("ro");
+  });
+
+  it("falls back to Romanian when nothing is known", () => {
+    expect(preferredLocale({})).toBe("ro");
+    expect(preferredLocale({ cookie: "xx", acceptLanguage: "pl-PL", country: "PL" })).toBe("ro");
   });
 });

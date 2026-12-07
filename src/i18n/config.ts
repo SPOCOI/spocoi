@@ -48,3 +48,62 @@ export const LOCALE_TAG: Record<Locale, string> = {
   de: "de-DE",
   it: "it-IT",
 };
+
+/** Set only when the visitor picks a language themselves, so the choice
+ *  outlasts the guess made from where they are. */
+export const LOCALE_COOKIE = "spocoi-locale";
+
+/** Countries with one main language we speak. Belgium, Switzerland and
+ *  Luxembourg have several, so there the browser's language decides. */
+const COUNTRY_LOCALE: Record<string, Locale> = {
+  RO: "ro",
+  MD: "ro",
+  FR: "fr",
+  MC: "fr",
+  DE: "de",
+  AT: "de",
+  LI: "de",
+  IT: "it",
+  SM: "it",
+  VA: "it",
+};
+
+/** The first language in an Accept-Language header that we speak. */
+function browserLocale(acceptLanguage: string | null | undefined): Locale | null {
+  if (!acceptLanguage) return null;
+  const wanted = acceptLanguage
+    .split(",")
+    .map((part) => {
+      const [tag, q] = part.trim().split(";q=");
+      return { code: tag.slice(0, 2).toLowerCase(), q: q ? Number(q) : 1 };
+    })
+    .filter((entry) => entry.q > 0)
+    .sort((a, b) => b.q - a.q);
+  for (const { code } of wanted) if (isLocale(code)) return code;
+  return null;
+}
+
+/**
+ * The language a first-time visitor sees on an address with no language in
+ * it. Their own earlier choice wins. A browser set to Romanian keeps
+ * Romanian wherever the person is: the diaspora is who the site was built
+ * for. Otherwise the country decides, then the browser, then Romanian.
+ */
+export function preferredLocale(input: {
+  cookie?: string | null;
+  acceptLanguage?: string | null;
+  country?: string | null;
+}): Locale {
+  if (input.cookie && isLocale(input.cookie)) return input.cookie;
+  const browser = browserLocale(input.acceptLanguage);
+  if (browser === "ro") return "ro";
+  const byCountry = input.country ? COUNTRY_LOCALE[input.country.toUpperCase()] : undefined;
+  if (byCountry && isLocale(byCountry)) return byCountry;
+  return browser ?? defaultLocale;
+}
+
+/** The language prefix an address starts with, if it is one we serve. */
+export function localeFromPath(pathname: string): Locale | null {
+  const first = pathname.split("/")[1] ?? "";
+  return first !== defaultLocale && isLocale(first) ? first : null;
+}

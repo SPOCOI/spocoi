@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { locales, stripLocalePrefix, localizedHref, type Locale } from "@/i18n/config";
+import { locales, stripLocalePrefix, localizedHref, LOCALE_COOKIE, type Locale } from "@/i18n/config";
 
 const labels: Record<Locale, string> = { ro: "RO", en: "EN", fr: "FR", de: "DE", it: "IT" };
 
@@ -17,6 +17,10 @@ export function LanguageSwitch({ locale, className = "" }: { locale: Locale; cla
           key={l}
           href={localizedHref(basePath, l)}
           aria-current={l === locale ? "true" : undefined}
+          // Remembers the choice, so the site stops guessing from the country.
+          onClick={() => {
+            document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+          }}
           className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
             l === locale ? "bg-brand text-on-brand" : "text-ink-soft hover:text-ink"
           }`}

@@ -79,3 +79,28 @@ describe("phrases added on 6 December 2026", () => {
     expect(containsCrisisSignal(text)).toBe(false);
   });
 });
+
+describe("French, German and Italian", () => {
+  it("flags a direct statement in each language", () => {
+    for (const text of [
+      "Je n'en peux plus. Je veux en finir ce soir.",
+      "J'ai envie de mourir",
+      "Ich will heute Abend allem ein Ende setzen.",
+      "Ich denke an Suizid",
+      "Stasera voglio farla finita.",
+      "Non voglio più vivere",
+    ]) {
+      expect(containsCrisisSignal(text), text).toBe(true);
+    }
+  });
+
+  it("stays quiet on everyday sentences", () => {
+    for (const text of [
+      "J'ai passé une bonne journée avec ma sœur.",
+      "Ich habe heute lange gearbeitet und bin müde.",
+      "Oggi ho litigato con mia madre al telefono.",
+    ]) {
+      expect(containsCrisisSignal(text), text).toBe(false);
+    }
+  });
+});
