@@ -3,25 +3,10 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { submitMoodCheckin, type MoodState, type MoodValue } from "@/app/actions/mood";
-import { Hill } from "@/components/HeroHorizon";
 import { HOME_MESSAGE_KEY } from "@/components/HomeTalk";
 
-// The night sky of the iOS home screen: dark in both themes.
-const NIGHT_TOP = "#2a3550";
-const NIGHT_BOTTOM = "#141925";
-const HILL_FAR = "#232c44";
-const HILL_MID = "#1a2134";
-const HOUSE = "#0e121c";
-const MOON_SHADE = "#323e5c";
-
-// Fixed positions so the sky never reshuffles.
-const STARS: { x: number; y: number; r: number; o: number }[] = [
-  { x: 7, y: 40, r: 1.1, o: 0.75 }, { x: 16, y: 42, r: 0.7, o: 0.45 }, { x: 27, y: 37, r: 0.9, o: 0.55 },
-  { x: 36, y: 48, r: 0.6, o: 0.4 }, { x: 44, y: 35, r: 1.2, o: 0.8 }, { x: 53, y: 40, r: 0.7, o: 0.45 },
-  { x: 74, y: 8, r: 0.8, o: 0.5 }, { x: 93, y: 13, r: 1, o: 0.6 }, { x: 82, y: 5, r: 0.6, o: 0.4 },
-  { x: 12, y: 56, r: 0.7, o: 0.35 }, { x: 31, y: 59, r: 0.6, o: 0.3 }, { x: 95, y: 48, r: 0.8, o: 0.45 },
-  { x: 48, y: 54, r: 0.6, o: 0.3 }, { x: 20, y: 50, r: 0.5, o: 0.35 }, { x: 60, y: 22, r: 0.5, o: 0.3 },
-];
+// The unlit side of the moon: a shade of the sky it hangs in, in either theme.
+const MOON_SHADE = "color-mix(in srgb, var(--color-ink) 14%, var(--color-paper))";
 
 // How far the shadow has slid off the disc, per phase (0 = new, 6 = full).
 const SHADOW_X = [50, 62, 74, 86, 98, 112, 150];
@@ -47,7 +32,7 @@ const noSubscription = () => () => {};
 function Moon({ phase }: { phase: number }) {
   const shadowX = SHADOW_X[Math.max(0, Math.min(6, phase))];
   return (
-    <svg viewBox="0 0 100 100" className="relative h-full w-full" aria-hidden="true">
+    <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
       <defs>
         <radialGradient id="home-moon-light" cx="38%" cy="34%" r="75%">
           <stop offset="0%" stopColor="#ffe895" />
@@ -65,20 +50,9 @@ function Moon({ phase }: { phase: number }) {
           cx={shadowX}
           cy="50"
           r="48"
-          fill={MOON_SHADE}
-          style={{ transition: "cx 900ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+          style={{ fill: MOON_SHADE, transition: "cx 900ms cubic-bezier(0.22, 1, 0.36, 1)" }}
         />
       </g>
-    </svg>
-  );
-}
-
-function Homestead() {
-  return (
-    <svg viewBox="0 0 33 32" className="h-full w-full" aria-hidden="true">
-      <ellipse cx="4" cy="16" rx="4" ry="16" fill={HOUSE} />
-      <path d="M11 20 L22 11 L33 20 L31 20 L31 32 L13 32 L13 20 Z" fill={HOUSE} />
-      <rect x="23" y="22" width="4" height="5" rx="0.5" fill="#fde882" style={{ filter: "drop-shadow(0 0 3px #ffc700)" }} />
     </svg>
   );
 }
@@ -131,75 +105,37 @@ export function HomeNight({
   const trendWord = mood.trend === "better" ? t.trendBetter : mood.trend === "worse" ? t.trendWorse : t.trendSame;
 
   return (
-    <section className="overflow-hidden rounded-[2rem] text-white" style={{ background: NIGHT_BOTTOM }}>
-      <div
-        className="relative h-[290px] sm:h-[340px]"
-        style={{ background: `linear-gradient(to bottom, ${NIGHT_TOP}, ${HILL_FAR})` }}
-      >
-        <div aria-hidden="true" className="absolute inset-0">
-          {STARS.map((star, index) => (
-            <span
-              key={index}
-              className="hero-star absolute rounded-full bg-white"
-              style={{
-                left: `${star.x}%`,
-                top: `${star.y}%`,
-                width: star.r * 2,
-                height: star.r * 2,
-                opacity: star.o,
-                animationDuration: `${5 + (index % 5) * 1.3}s`,
-                animationDelay: `${-(index * 1.9)}s`,
-              }}
-            />
-          ))}
-
-          {/* The moon rises from behind the far ridge. */}
-          <div className="absolute right-[8%] top-[60%] h-[108px] w-[108px] -translate-y-1/2">
-            <div
-              className="hero-glow absolute -inset-8 rounded-full blur-2xl"
-              style={{ background: "rgb(255 199 0 / 0.28)" }}
-            />
-            <Moon phase={mood.phase} />
-          </div>
-
-          <Hill crest={[0.62, 0.3, 0.48, 0.2, 0.34, 0.58, 0.44]} fill={HILL_FAR} height="36%" />
-          <Hill crest={[0.4, 0.58, 0.3, 0.22, 0.46, 0.6, 0.5]} fill={HILL_MID} height="27%" />
-          <div className="absolute bottom-[20%] left-[26%] h-[42px] w-[43px]">
-            <Homestead />
-          </div>
-          <Hill crest={[0.7, 0.4, 0.55, 0.75, 0.5, 0.3, 0.45]} fill={NIGHT_BOTTOM} height="15%" />
-        </div>
-
-        <div className="relative px-6 pt-6">
-          <h1 className="min-h-[2.4rem] text-3xl font-light tracking-tight">{greeting}</h1>
-          <p className="mt-1 min-h-[1.5rem] text-[15px] text-white/70">{period?.line}</p>
-        </div>
+    <section className="text-center">
+      {/* The moon sits in the glow the backdrop paints at the top of the page. */}
+      <div className="mx-auto mt-6 h-24 w-24 md:mt-14">
+        <Moon phase={mood.phase} />
       </div>
 
-      <div className="px-6 pb-6 pt-2">
-        <div className="grid min-h-[46px] grid-cols-3 gap-2">
-          {period?.answers.map((label, index) => (
-            <button
-              key={label}
-              type="button"
-              disabled={picked !== null}
-              aria-pressed={picked === index}
-              onClick={() => pick(index)}
-              className={`min-h-[46px] rounded-full px-2 text-sm font-medium outline-none ring-1 ring-inset transition-colors focus-visible:ring-2 focus-visible:ring-[#ffc700] active:scale-[0.97] ${
-                picked === index
-                  ? "bg-[#ffc700] text-[#202836] ring-transparent"
-                  : "bg-white/[0.12] ring-white/[0.16] hover:bg-white/20 disabled:opacity-50"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-white/50">
-          {t.moonPhase.replace("{phase}", String(mood.phase))}
-          {mood.trend ? `, ${trendWord}` : ""}
-        </p>
+      <h1 className="mt-8 min-h-[2.75rem] text-balance text-4xl font-semibold tracking-tight">{greeting}</h1>
+      <p className="mt-2 min-h-[1.75rem] text-lg text-ink-soft">{period?.line}</p>
+
+      <div className="mt-7 grid min-h-[48px] grid-cols-3 gap-2">
+        {period?.answers.map((label, index) => (
+          <button
+            key={label}
+            type="button"
+            disabled={picked !== null}
+            aria-pressed={picked === index}
+            onClick={() => pick(index)}
+            className={`min-h-[48px] rounded-full border px-2 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.97] ${
+              picked === index
+                ? "border-transparent bg-brand text-on-brand"
+                : "border-line bg-surface/70 text-ink hover:bg-surface disabled:opacity-50"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
+      <p className="mt-4 text-xs text-ink-faint">
+        {t.moonPhase.replace("{phase}", String(mood.phase))}
+        {mood.trend ? `, ${trendWord}` : ""}
+      </p>
     </section>
   );
 }

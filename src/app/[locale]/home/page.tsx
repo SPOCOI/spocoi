@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { HeroHorizon } from "@/components/HeroHorizon";
 import { HomeNight } from "@/components/HomeNight";
 import { HomeRecap } from "@/components/HomeRecap";
 import { HomeTalk } from "@/components/HomeTalk";
@@ -55,8 +56,10 @@ export default async function HomePage({
     : null;
 
   return (
-    <div className="chat-shell min-h-dvh" style={{ background: "var(--chat-bg)" }}>
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-5 pb-10 pt-4">
+    <div className="relative min-h-dvh overflow-hidden">
+      {/* The open sky of the site's first page, not a framed panel. */}
+      <HeroHorizon />
+      <div className="relative mx-auto flex w-full max-w-xl flex-col gap-5 px-5 pb-[clamp(10rem,22vw,17rem)] pt-4">
         <header className="flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-3">
@@ -92,7 +95,7 @@ export default async function HomePage({
 
         {recap && <HomeRecap recap={recap} title={t.recapTitle} dismissLabel={t.recapDismiss} />}
 
-        <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{t.closing}</p>
+        <p className="px-1 text-center text-[13px] leading-relaxed text-ink-soft">{t.closing}</p>
       </div>
     </div>
   );
