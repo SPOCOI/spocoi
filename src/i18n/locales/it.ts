@@ -13,7 +13,7 @@ export const it = {
   home: {
     metaTitle: "spocoi — parla di ciò che ti pesa, in qualsiasi momento",
     metaDescription:
-      "spocoi è un'IA di supporto emotivo disponibile 24 ore su 24, 7 giorni su 7, in più lingue europee. Parli di ciò che ti pesa, senza liste d'attesa. Gratis, 30 messaggi al giorno.",
+      "spocoi è un'IA di supporto emotivo disponibile 24 ore su 24, 7 giorni su 7, in più lingue europee. Parla di ciò che ti pesa, senza liste d'attesa. Gratis, 30 messaggi al giorno.",
     heroTitle1: "Parla di ciò che ti pesa,",
     heroTitle2: "ogni volta che ne hai bisogno",
     heroSub:
@@ -25,17 +25,17 @@ export const it = {
     moments: [
       {
         when: "Domenica, 23:40",
-        title: "Nessuno ti mette fretta di «fartela passare»",
-        body: "Puoi parlare di una giornata pesante, di una relazione tossica, dell'ansia o semplicemente della solitudine — senza sentirti dire di arrangiarti o di non pensarci più.",
+        title: "Nessuno ti dice di «fartela passare» in fretta",
+        body: "Puoi parlare di una giornata pesante, di una relazione tossica, dell'ansia o semplicemente della solitudine — senza sentirti dire di farti forza o di non pensarci più.",
         user: "Non riesco a dormire. Domani ho il colloquio con il mio capo e continuo a ripetermi in testa cosa gli dirò.",
-        reply: "È difficile addormentarsi con quel colloquio davanti. Cosa ti pesa di più: quello che devi dire tu o come potrebbe reagire lui?",
+        reply: "È difficile addormentarsi con quel colloquio che ti aspetta. Cosa ti pesa di più: quello che devi dire tu o come potrebbe reagire lui?",
       },
       {
         when: "Martedì, 13:15",
         title: "Pensato per l'Europa, con i tuoi dati in Europa",
         body: "Molte app nascono per altri mercati e arrivano qui solo in un secondo momento. spocoi è pensato per l'Europa: è disponibile in più lingue europee ed è ospitato su server nell'Unione Europea.",
         user: "Ho litigato di nuovo con mia madre al telefono. Ho 41 anni e mi sento ancora come a dieci anni, quando mi sgridava.",
-        reply: "Dev'essere stancante portarsi dietro questa cosa da così tanto tempo. Cosa ti ha detto per farti stare così?",
+        reply: "Dev'essere stancante portarsi dietro questa cosa da così tanto tempo. Cosa ti ha detto che ti ha fatto stare così?",
       },
       {
         when: "Sabato, 8:30",
@@ -48,7 +48,7 @@ export const it = {
     momentsYou: "Tu",
     momentsNote: "Le conversazioni qui sopra sono esempi scritti da noi, non conversazioni reali degli utenti.",
     privacyTitle: "Quello che dici resta tra noi",
-    privacyBody: "Le conversazioni sono cifrate e i dati stanno su server nell'Unione Europea — non escono dai suoi confini.",
+    privacyBody: "Le conversazioni sono cifrate e i dati sono conservati su server nell'Unione Europea — non escono dai suoi confini.",
     faqTitle: "Domande che riceviamo spesso",
     faq: [
       {
@@ -61,7 +61,7 @@ export const it = {
       },
       {
         q: "Chi può vedere le mie conversazioni?",
-        a: "Le conversazioni sono cifrate e stanno su server nell'Unione Europea. I messaggi vengono eliminati automaticamente dopo 30 giorni e puoi eliminare il tuo account in qualsiasi momento.",
+        a: "Le conversazioni sono cifrate e conservate su server nell'Unione Europea. I messaggi vengono eliminati automaticamente dopo 30 giorni e puoi eliminare il tuo account in qualsiasi momento.",
       },
       {
         q: "In quali lingue posso parlare con spocoi?",
@@ -78,7 +78,7 @@ export const it = {
     disclaimerElse: ", oppure contatta uno specialista.",
     disclaimerLink: "Dettagli sui limiti dell'IA",
     closingTitle: "Puoi iniziare anche adesso",
-    closingSub: "Crei un account in meno di un minuto e scrivi il primo messaggio. Se non fa per te, elimini l'account quando vuoi.",
+    closingSub: "Crea un account in meno di un minuto e scrivi il primo messaggio. Se non fa per te, puoi eliminare l'account quando vuoi.",
     ctaCreate: "Crea un account",
   },
   pricing: {
@@ -269,7 +269,7 @@ export const it = {
     signInButton: "Accedi",
     signUpButton: "Crea un account",
     signingIn: "Accesso in corso...",
-    signingUp: "Creazione dell'account...",
+    signingUp: "Creazione dell'account in corso...",
     noAccount: "Non hai ancora un account?",
     hasAccount: "Hai già un account?",
     signUpLink: "Creane uno",

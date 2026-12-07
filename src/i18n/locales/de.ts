@@ -48,15 +48,15 @@ export const de = {
     momentsYou: "Du",
     momentsNote: "Die Gespräche oben sind Beispiele, die wir geschrieben haben, keine echten Gespräche von Nutzerinnen und Nutzern.",
     privacyTitle: "Was du sagst, bleibt unter uns",
-    privacyBody: "Die Gespräche sind verschlüsselt, und die Daten liegen auf Servern in der Europäischen Union – sie verlassen sie nicht.",
+    privacyBody: "Die Gespräche sind verschlüsselt, und die Daten liegen auf Servern in der Europäischen Union – und dort bleiben sie.",
     faqTitle: "Fragen, die wir oft hören",
     faq: [
       {
         q: "Ist spocoi kostenlos?",
-        a: "Ja. Im kostenlosen Plan hast du 30 Nachrichten pro Tag, und wir fragen nicht nach einer Kreditkarte. Die bezahlten Pläne heben das Tageslimit an; du findest sie auf der Preisseite.",
+        a: "Ja. Im kostenlosen Plan hast du 30 Nachrichten pro Tag, und wir fragen nicht nach einer Kreditkarte. Die kostenpflichtigen Tarife heben das Tageslimit an; du findest sie auf der Seite „Preise“.",
       },
       {
-        q: "Ersetzt spocoi eine Psychologin oder einen Psychologen?",
+        q: "Ersetzt spocoi eine Psychotherapie?",
         a: "Nein. spocoi ist eine KI für emotionale Unterstützung: Sie hört dir zu und hilft dir, deine Gedanken zu ordnen. Sie stellt keine Diagnosen, verordnet keine Behandlungen und ist kein Notfalldienst.",
       },
       {
@@ -75,7 +75,7 @@ export const de = {
     disclaimerStrong: "Wichtig:",
     disclaimerBody: "spocoi ersetzt keine psychologische, psychotherapeutische oder psychiatrische Behandlung und ist kein Notfalldienst. Wenn du in einer Krise bist, wähle die",
     disclaimerOr: "oder",
-    disclaimerElse: ", oder wende dich an eine Fachperson.",
+    disclaimerElse: ", oder hol dir professionelle Hilfe.",
     disclaimerLink: "Mehr zu den Grenzen der KI",
     closingTitle: "Du kannst jetzt gleich anfangen",
     closingSub: "Du legst in weniger als einer Minute ein Konto an und schreibst deine erste Nachricht. Wenn es nichts für dich ist, kannst du dein Konto jederzeit wieder löschen.",
@@ -303,7 +303,7 @@ export const de = {
     confirmAdultBody: "In deinem Konto fehlen noch das Geburtsdatum und die Einwilligung unten. Wir fragen nur einmal danach.",
     confirmAdultButton: "Weiter",
     confirmAdultSubmitting: "Wird gespeichert …",
-    adultsOnlyTitle: "spocoi ist nur für Erwachsene",
+    adultsOnlyTitle: "spocoi ist erst ab 18 Jahren",
     adultsOnlyBody:
       "Wir können dir kein Konto anbieten. Wenn du jetzt jemanden zum Reden brauchst: Das Kinder- und Jugendtelefon ist kostenlos unter 116 111 erreichbar, in Rumänien, der Republik Moldau und den meisten EU-Ländern.",
     consentDataLabelPrefix: "Ich bin damit einverstanden, dass spocoi den Inhalt meiner Gespräche verarbeitet, einschließlich Informationen über meinen emotionalen Zustand oder meine Gesundheit, die ich teilen möchte, wie beschrieben in der",

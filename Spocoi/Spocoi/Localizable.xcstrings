@@ -89,7 +89,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quelque chose s'est mal passé."
+            "value": "Une erreur s'est produite."
           }
         },
         "it": {
@@ -1302,7 +1302,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quelque chose s'est mal passé. Votre compte est inchangé. Réessayez dans un petit moment."
+            "value": "Une erreur s'est produite. Votre compte est inchangé. Réessayez dans un petit moment."
           }
         },
         "it": {
@@ -1757,7 +1757,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre compte n'a pas encore de date de naissance ni l'accord ci-dessous. Nous ne les demandons qu'une seule fois."
+            "value": "Il nous manque encore votre date de naissance et votre accord ci-dessous. Nous ne les demandons qu'une seule fois."
           }
         },
         "it": {
@@ -6225,7 +6225,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "spocoi ist nur für Erwachsene"
+            "value": "spocoi ist erst ab 18 Jahren"
           }
         },
         "en": {
@@ -6237,7 +6237,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "spocoi est réservé aux adultes"
+            "value": "spocoi est réservé aux personnes majeures (18 ans et plus)"
           }
         },
         "it": {
