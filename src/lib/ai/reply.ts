@@ -6,6 +6,7 @@ import type { ChatMessage } from "@/app/actions/conversations";
 import type { Locale } from "@/i18n/config";
 import { recordUsage } from "@/lib/ai/usage-cap";
 import { TECHNIQUE_LIBRARY_RO, TECHNIQUE_LIBRARY_EN } from "@/lib/ai/technique-library";
+import { IN_DANGER_LINE, languageDirective } from "@/lib/ai/language";
 import { formatCrisisLine, getCrisisResources, type CrisisZone } from "@/lib/crisis";
 
 const MODEL = "claude-sonnet-5";
@@ -143,7 +144,8 @@ export async function generateAssistantReply(
     `${basePrompt}${buildCrisisNumbersBlock(crisisZone, locale)}\n\n${techniqueLibrary}` +
     buildMemoryBlock(memoryEntries, locale) +
     buildAddressBlock(addressForm, locale) +
-    (flaggedAsCrisis ? (locale !== "ro" ? FLAGGED_EN : FLAGGED_RO) : "");
+    (flaggedAsCrisis ? (locale !== "ro" ? FLAGGED_EN : FLAGGED_RO) : "") +
+    languageDirective(locale);
 
   // Voice messages are stored as their transcript, so they read the same.
   const messages = history
@@ -206,9 +208,5 @@ export function withoutDashes(text: string): string {
 /** A reply to a flagged message always carries the emergency number. */
 export function withEmergencyNumber(text: string, emergency: string, locale: Locale): string {
   if (new RegExp(`(^|\\D)${emergency}(\\D|$)`).test(text)) return text;
-  const line =
-    locale !== "ro"
-      ? `If you are in danger, call ${emergency}.`
-      : `Dacă ești în pericol, sună la ${emergency}.`;
-  return `${text}\n\n${line}`;
+  return `${text}\n\n${IN_DANGER_LINE[locale](emergency)}`;
 }

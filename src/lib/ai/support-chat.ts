@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { ANTHROPIC_REQUEST_LIMITS } from "@/lib/ai/request-limits";
 import type { Locale } from "@/i18n/config";
 import { recordUsage } from "@/lib/ai/usage-cap";
+import { languageDirective, SUPPORT_UNAVAILABLE } from "@/lib/ai/language";
 
 const MODEL = "claude-sonnet-5";
 
@@ -74,7 +75,7 @@ export async function generateSupportReply(
   locale: Locale,
 ): Promise<string> {
   const anthropic = getClient();
-  const system = locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
+  const system = (locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO) + languageDirective(locale);
 
   const response = await anthropic.messages.create({
     model: MODEL,
@@ -97,7 +98,5 @@ export async function generateSupportReply(
   const textBlock = response.content.find((block) => block.type === "text");
   if (textBlock && textBlock.type === "text") return textBlock.text;
 
-  return locale !== "ro"
-    ? "Sorry, I'm having trouble responding right now. Try again in a moment, or email hello@spocoi.com."
-    : "Îmi pare rău, am o problemă tehnică chiar acum. Încearcă din nou peste puțin timp, sau scrie-ne la hello@spocoi.com.";
+  return SUPPORT_UNAVAILABLE[locale];
 }

@@ -4,6 +4,7 @@ import { ANTHROPIC_REQUEST_LIMITS } from "@/lib/ai/request-limits";
 import { recordUsage } from "@/lib/ai/usage-cap";
 import { withoutDashes } from "@/lib/ai/reply";
 import type { Locale } from "@/i18n/config";
+import { languageDirective } from "@/lib/ai/language";
 
 // The line is shown to the person on the home screen, so it gets the
 // model whose Romanian holds up (see the chat-model note in CLAUDE.md).
@@ -93,7 +94,7 @@ export async function summarizeConversation(
     // Sonnet 5 thinks by default and the thinking counts against
     // max_tokens; with this little room it can leave no text at all.
     thinking: { type: "disabled" },
-    system: locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO,
+    system: (locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO) + languageDirective(locale),
     messages: [{ role: "user", content: transcript }],
   });
 
