@@ -158,9 +158,9 @@
         <item>Ich bin da und erwarte nichts, falls du etwas sagen möchtest.</item>
     </string-array>
     <string name="address_label">Wie spocoi dich ansprechen soll</string>
-    <string name="address_feminine">In der weiblichen Form</string>
-    <string name="address_masculine">In der männlichen Form</string>
-    <string name="address_neutral">Spielt keine Rolle</string>
+    <string name="address_feminine">Weiblich</string>
+    <string name="address_masculine">Männlich</string>
+    <string name="address_neutral">Egal</string>
     <string name="address_note">Optional. Hilft nur bei der Grammatik, in Sprachen, die das Geschlecht kennzeichnen.</string>
     <string name="address_note_signup">Optional. Hilft nur bei der Grammatik und lässt sich jederzeit im Konto ändern.</string>
     <string name="address_failed">Speichern nicht möglich. Versuch es noch einmal.</string>

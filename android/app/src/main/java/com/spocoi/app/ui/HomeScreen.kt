@@ -115,7 +115,13 @@ fun HomeScreen(session: Session, onOpenChat: () -> Unit) {
                         fontSize = 30.sp,
                         color = Color.White,
                     )
-                    Text(stringResource(line), style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.7f))
+                    // Kept to the left of the moon, so a longer line wraps instead of running over it.
+                    Text(
+                        stringResource(line),
+                        modifier = Modifier.fillMaxWidth(0.6f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.7f),
+                    )
                 }
             }
             mood?.let { state ->

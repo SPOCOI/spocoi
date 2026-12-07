@@ -29,6 +29,7 @@ struct AgeAndConsentFields: View {
                 .foregroundStyle(Color.spocoiMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 12)
         .spocoiField()
 
         // Kept apart from the data consent below: the person vouches for
