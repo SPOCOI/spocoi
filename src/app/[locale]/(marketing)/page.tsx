@@ -175,9 +175,10 @@ export default async function Home({
           {crisisLine ? (
             <>
               {" "}
-              {t.disclaimerOr} {/^[A-ZĂÂÎȘȚ][a-zăâîșț]/.test(crisisLine.label)
+              {t.disclaimerOr} {/* Only Romania's line is a common-noun phrase; the others are names. */}
+              {crisisZone === "RO"
                 ? crisisLine.label.charAt(0).toLowerCase() + crisisLine.label.slice(1)
-                : crisisLine.label} ({crisisLine.number})
+                : crisisLine.label} ({crisisLine.number}{crisisLine.hours ? `, ${crisisLine.hours}` : ""})
             </>
           ) : null}
           {t.disclaimerElse}{" "}

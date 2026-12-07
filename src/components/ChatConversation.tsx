@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { sendMessage, type ChatMessage } from "@/app/actions/conversations";
 import { summarizeCurrentConversation } from "@/app/actions/recap";
-import type { Locale } from "@/i18n/config";
+import { LOCALE_TAG, type Locale } from "@/i18n/config";
 import { HOME_MESSAGE_KEY } from "./HomeTalk";
 
 /** Below this, a conversation is too short for a summary to be worth
@@ -11,7 +11,7 @@ import { HOME_MESSAGE_KEY } from "./HomeTalk";
 const MIN_MESSAGES_FOR_SUMMARY = 10;
 
 function formatTime(iso: string, locale: Locale) {
-  return new Date(iso).toLocaleTimeString(locale === "ro" ? "ro-RO" : "en-US", {
+  return new Date(iso).toLocaleTimeString(LOCALE_TAG[locale], {
     hour: "2-digit",
     minute: "2-digit",
   });

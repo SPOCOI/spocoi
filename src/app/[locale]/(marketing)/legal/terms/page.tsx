@@ -35,9 +35,9 @@ export default async function TermsPage({
       crisisZone={crisisZone}
       locale={locale}
       title={t.termsTitle}
-      updated={locale === "en" ? "September 27, 2026" : "27 septembrie 2026"}
+      updated={locale !== "ro" ? "September 27, 2026" : "27 septembrie 2026"}
     >
-      {locale === "en" ? (
+      {locale !== "ro" ? (
         <>
           <p>
             These terms govern the use of the spocoi service, operated by{" "}

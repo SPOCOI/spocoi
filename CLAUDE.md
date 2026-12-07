@@ -6,6 +6,8 @@ SPOCOI e o platformă AI de suport emoțional (conversații voce/text) pentru Mo
 
 Live acum: **română + engleză**. **Rusa a fost exclusă explicit** (decizie Daniel) — nu o reintroduce în copy, chiar dacă apare în materiale vechi/memorie ca parte din planul original RO/RU/EN. Candidați pentru extindere ulterioară, doar ca plan, neconstruit încă: **franceză și spaniolă** ("probabil", nu confirmat ferm). Poloneză și italiană au fost discutate și lăsate deoparte.
 
+**Decizie Daniel, 7 decembrie 2026 — înlocuiește lista de candidați de mai sus**: produsul se poziționează „pentru toată Europa", nu doar pentru vorbitorii de română. Se construiesc **franceză, germană și italiană** (spaniola rămâne pentru mai târziu; rusa rămâne exclusă). Până sunt construite și pornite, textele publice spun cinstit că merge în română și engleză. Limbile noi stau în spatele unui comutator; dacă se pornesc fără verificare de vorbitor nativ e decizia lui Daniel, încă neluată. Liniile de criză pentru țările noi se adaugă doar cu număr și program verificate pe sursa oficială.
+
 Proces de traducere, dacă/când se construiește o limbă nouă: Claude generează traducerea ca punct de plecare, dar **un vorbitor nativ verifică tonul înainte de publicare** — mai ales pentru un produs de suport emoțional, unde tonul contează la fel de mult ca acuratețea gramaticală. Nu publica traduceri automate neverificate.
 
 Fondator & CEO: Daniel Graur. Lead developer/CTO: Nicolae.

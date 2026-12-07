@@ -10,7 +10,7 @@ import {
   type ConversationActionResult,
 } from "@/app/actions/conversations";
 import type { ConversationSummary } from "@/lib/conversation-history";
-import type { Locale } from "@/i18n/config";
+import { LOCALE_TAG, type Locale } from "@/i18n/config";
 
 export type ChatHistoryLabels = {
   title: string;
@@ -28,7 +28,7 @@ export type ChatHistoryLabels = {
 };
 
 function formatWhen(iso: string, locale: Locale) {
-  return new Date(iso).toLocaleString(locale === "ro" ? "ro-RO" : "en-US", {
+  return new Date(iso).toLocaleString(LOCALE_TAG[locale], {
     weekday: "long",
     day: "numeric",
     month: "long",

@@ -1,4 +1,7 @@
 import type { Locale } from "./config";
+import { fr } from "./locales/fr";
+import { de } from "./locales/de";
+import { it } from "./locales/it";
 
 export const dictionaries = {
   ro: {
@@ -680,6 +683,9 @@ export const dictionaries = {
       signOutButton: "Sign out",
     },
   },
+  fr,
+  de,
+  it,
 } satisfies Record<Locale, unknown>;
 
 export function getDictionary(locale: Locale) {

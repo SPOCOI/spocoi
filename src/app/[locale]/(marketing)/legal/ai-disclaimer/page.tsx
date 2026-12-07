@@ -35,9 +35,9 @@ export default async function AiDisclaimerPage({
       crisisZone={crisisZone}
       locale={locale}
       title={t.aiDisclaimerTitle}
-      updated={locale === "en" ? "September 12, 2026" : "12 septembrie 2026"}
+      updated={locale !== "ro" ? "September 12, 2026" : "12 septembrie 2026"}
     >
-      {locale === "en" ? (
+      {locale !== "ro" ? (
         <>
           <h2>What spocoi is</h2>
           <p>

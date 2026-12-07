@@ -6,7 +6,7 @@ import type { ChatMessage } from "@/app/actions/conversations";
 import type { Locale } from "@/i18n/config";
 import { recordUsage } from "@/lib/ai/usage-cap";
 import { TECHNIQUE_LIBRARY_RO, TECHNIQUE_LIBRARY_EN } from "@/lib/ai/technique-library";
-import { getCrisisResources, type CrisisZone } from "@/lib/crisis";
+import { formatCrisisLine, getCrisisResources, type CrisisZone } from "@/lib/crisis";
 
 const MODEL = "claude-sonnet-5";
 
@@ -76,7 +76,7 @@ function buildMemoryBlock(
   if (memoryEntries.length === 0) return "";
 
   const heading =
-    locale === "en"
+    locale !== "ro"
       ? "\n\nWhat you know about this person, use it naturally where relevant, never recite it as a list or announce that you remember:"
       : "\n\nCe știi despre această persoană, folosește firesc, unde e relevant, nu recita ca pe o listă și nu anunța că îți amintești:";
 
@@ -90,12 +90,12 @@ function buildCrisisNumbersBlock(zone: CrisisZone | undefined, locale: Locale): 
   if (!zone) return "";
   const resources = getCrisisResources(zone, locale);
   const lines = [
-    locale === "en" ? `Emergency: ${resources.emergency}` : `Urgențe: ${resources.emergency}`,
-    ...resources.lines.map((l) => `${l.label}: ${l.number}`),
+    locale !== "ro" ? `Emergency: ${resources.emergency}` : `Urgențe: ${resources.emergency}`,
+    ...resources.lines.map(formatCrisisLine),
   ];
   if (resources.note) lines.push(resources.note);
   const heading =
-    locale === "en"
+    locale !== "ro"
       ? "\n\nVerified numbers for where this person is, the only ones you may give, besides 116 111 for a child:"
       : "\n\nNumere verificate pentru locul în care se află persoana, singurele pe care ai voie să le dai, în afară de 116 111 pentru un copil:";
   return `${heading}\n${lines.map((l) => `- ${l}`).join("\n")}`;
@@ -103,7 +103,7 @@ function buildCrisisNumbersBlock(zone: CrisisZone | undefined, locale: Locale): 
 
 /** What the person chose in their account, or the neutral default. */
 function buildAddressBlock(form: AddressForm | null, locale: Locale): string {
-  if (locale === "en") {
+  if (locale !== "ro") {
     if (form === "feminine") return "\n\nThe person chose to be addressed in the feminine: where the language marks gender, use feminine forms.";
     if (form === "masculine") return "\n\nThe person chose to be addressed in the masculine: where the language marks gender, use masculine forms.";
     return "\n\nYou do not know this person's gender. Until their own words show it, choose wording that does not mark it.";
@@ -137,13 +137,13 @@ export async function generateAssistantReply(
   addressForm: AddressForm | null = null,
 ): Promise<string> {
   const anthropic = getClient();
-  const basePrompt = locale === "en" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
-  const techniqueLibrary = locale === "en" ? TECHNIQUE_LIBRARY_EN : TECHNIQUE_LIBRARY_RO;
+  const basePrompt = locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
+  const techniqueLibrary = locale !== "ro" ? TECHNIQUE_LIBRARY_EN : TECHNIQUE_LIBRARY_RO;
   const system =
     `${basePrompt}${buildCrisisNumbersBlock(crisisZone, locale)}\n\n${techniqueLibrary}` +
     buildMemoryBlock(memoryEntries, locale) +
     buildAddressBlock(addressForm, locale) +
-    (flaggedAsCrisis ? (locale === "en" ? FLAGGED_EN : FLAGGED_RO) : "");
+    (flaggedAsCrisis ? (locale !== "ro" ? FLAGGED_EN : FLAGGED_RO) : "");
 
   // Voice messages are stored as their transcript, so they read the same.
   const messages = history
@@ -207,7 +207,7 @@ export function withoutDashes(text: string): string {
 export function withEmergencyNumber(text: string, emergency: string, locale: Locale): string {
   if (new RegExp(`(^|\\D)${emergency}(\\D|$)`).test(text)) return text;
   const line =
-    locale === "en"
+    locale !== "ro"
       ? `If you are in danger, call ${emergency}.`
       : `Dacă ești în pericol, sună la ${emergency}.`;
   return `${text}\n\n${line}`;

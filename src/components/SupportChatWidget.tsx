@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import type { Locale } from "@/i18n/config";
+import { baseLocale, type Locale } from "@/i18n/config";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -319,8 +319,8 @@ const HIDDEN_PATH_SEGMENTS = ["/chat", "/home", "/admin"];
 
 export function SupportChatWidget({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const t = COPY[locale] ?? COPY.ro;
-  const categories = QUICK_REPLY_CATEGORIES[locale] ?? QUICK_REPLY_CATEGORIES.ro;
+  const t = COPY[baseLocale(locale)];
+  const categories = QUICK_REPLY_CATEGORIES[baseLocale(locale)];
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");

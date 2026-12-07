@@ -27,7 +27,7 @@ export async function transcribe(audio: File, locale: Locale): Promise<{ text: s
   const result = await getClient().speechToText.convert({
     file: audio,
     modelId: TRANSCRIPTION_MODEL,
-    languageCode: locale === "en" ? "eng" : "ron",
+    languageCode: locale !== "ro" ? "eng" : "ron",
     tagAudioEvents: false,
   });
   // The single-channel response; multichannel isn't requested.
@@ -43,7 +43,7 @@ export async function synthesize(text: string, locale: Locale): Promise<{ audio:
     text,
     modelId: VOICE_MODEL,
     outputFormat: VOICE_OUTPUT_FORMAT,
-    languageCode: locale === "en" ? "en" : "ro",
+    languageCode: locale !== "ro" ? "en" : "ro",
   });
   const audio = Buffer.from(await new Response(stream).arrayBuffer());
   return { audio, seconds: audio.byteLength / VOICE_OUTPUT_BYTES_PER_SECOND };

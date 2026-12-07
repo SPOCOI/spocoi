@@ -14,13 +14,13 @@ describe("resolveCrisisZone", () => {
   });
 
   it("gives the EU line only inside the EU/EEA", () => {
-    expect(resolveCrisisZone("DE")).toBe("UE");
-    expect(resolveCrisisZone("IT")).toBe("UE");
+    expect(resolveCrisisZone("ES")).toBe("UE");
+    expect(resolveCrisisZone("PL")).toBe("UE");
     expect(resolveCrisisZone("NO")).toBe("UE");
   });
 
   it("never hands an EU number to someone outside it", () => {
-    for (const country of ["US", "GB", "UA", "CA", "CH", "TR"]) {
+    for (const country of ["US", "GB", "UA", "CA", "TR"]) {
       expect(resolveCrisisZone(country)).toBe("INTL");
     }
   });
@@ -28,7 +28,9 @@ describe("resolveCrisisZone", () => {
   it("falls back to the given region only when there is no geo signal", () => {
     expect(resolveCrisisZone(undefined)).toBe("MD");
     expect(resolveCrisisZone(null, "RO")).toBe("RO");
-    expect(resolveCrisisZone("DE", "RO")).toBe("UE");
+    expect(resolveCrisisZone("ES", "RO")).toBe("UE");
+    expect(resolveCrisisZone("de")).toBe("DE");
+    expect(resolveCrisisZone("CH")).toBe("CH");
   });
 
   it("reads the proxy header defensively", () => {
@@ -39,22 +41,23 @@ describe("resolveCrisisZone", () => {
 });
 
 describe("crisis resources", () => {
-  const zones = ["RO", "MD", "UE", "INTL"] as const;
-  const locales = ["ro", "en"] as const;
+  const zones = ["RO", "MD", "FR", "DE", "AT", "CH", "BE", "LU", "IT", "UE", "INTL"] as const;
+  const locales = ["ro", "en", "fr", "de", "it"] as const;
 
   it("has an emergency number in every zone and language", () => {
     for (const zone of zones) {
       for (const locale of locales) {
-        expect(getCrisisResources(zone, locale).emergency).toBe("112");
+        expect(getCrisisResources(zone, locale).emergency).toBe(zone === "CH" ? "144" : "112");
       }
     }
   });
 
-  it("lists the same numbers in both languages", () => {
+  it("lists the same numbers in every language", () => {
     for (const zone of zones) {
       const ro = getCrisisResources(zone, "ro").lines.map((line) => line.number);
-      const en = getCrisisResources(zone, "en").lines.map((line) => line.number);
-      expect(en).toEqual(ro);
+      for (const locale of locales) {
+        expect(getCrisisResources(zone, locale).lines.map((line) => line.number)).toEqual(ro);
+      }
     }
   });
 
@@ -67,11 +70,22 @@ describe("crisis resources", () => {
     }
   });
 
-  it("shows the EU line only in the EU zone", () => {
-    expect(getCrisisResources("UE", "ro").lines.map((l) => l.number)).toContain("116 123");
-    for (const zone of ["RO", "MD", "INTL"] as const) {
-      expect(getCrisisResources(zone, "ro").lines.map((l) => l.number)).not.toContain("116 123");
+  it("shows 116 123 only in Germany, where it is the same line around the clock", () => {
+    for (const zone of zones) {
+      const numbers = getCrisisResources(zone, "ro").lines.map((l) => l.number).join(" ");
+      if (zone === "DE") expect(numbers).toContain("116 123");
+      else expect(numbers).not.toContain("116 123");
     }
+  });
+
+  it("gives a line outside Romania and Moldova only where one was verified", () => {
+    expect(getCrisisResources("UE", "fr").lines).toEqual([]);
+    expect(getCrisisResources("FR", "fr").lines[0].number).toBe("3114");
+    expect(getCrisisResources("AT", "de").lines[0].number).toBe("142");
+  });
+
+  it("does not claim hours for a line whose hours are unconfirmed", () => {
+    expect(getCrisisResources("IT", "it").lines[0].hours).not.toMatch(/24/);
   });
 
   it("never shows internal notes to the person", () => {
@@ -79,7 +93,7 @@ describe("crisis resources", () => {
       for (const locale of locales) {
         const reply = buildCrisisReply(zone, locale);
         expect(reply).not.toMatch(/de completat|to be filled|todo|înainte de lansare|before launch/i);
-        expect(reply).toContain("112");
+        expect(reply).toContain(zone === "CH" ? "144" : "112");
       }
     }
   });

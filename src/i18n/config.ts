@@ -1,5 +1,19 @@
-export const locales = ["ro", "en"] as const;
-export type Locale = (typeof locales)[number];
+/** Every language the code knows how to speak. */
+export const allLocales = ["ro", "en", "fr", "de", "it"] as const;
+export type Locale = (typeof allLocales)[number];
+
+/** French, German and Italian are built but stay switched off until Daniel
+ *  turns them on (their tone has not been read by a native speaker yet). */
+const NEW_LOCALES_ON = process.env.NEXT_PUBLIC_NEW_LOCALES === "true";
+
+/** The languages a visitor can actually reach. */
+export const locales: readonly Locale[] = NEW_LOCALES_ON ? allLocales : ["ro", "en"];
+
+/** Texts that exist only in Romanian and English (the AI's instructions,
+ *  emails, legal pages) fall back to English for the other languages. */
+export function baseLocale(locale: Locale): "ro" | "en" {
+  return locale === "ro" ? "ro" : "en";
+}
 export const defaultLocale: Locale = "ro";
 
 /** Request header the proxy sets so the root layout can put the right
@@ -25,3 +39,12 @@ export function localizedHref(basePath: string, locale: Locale): string {
   if (locale === defaultLocale) return basePath;
   return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
 }
+
+/** The tag for dates, times and Open Graph in each language. */
+export const LOCALE_TAG: Record<Locale, string> = {
+  ro: "ro-RO",
+  en: "en-US",
+  fr: "fr-FR",
+  de: "de-DE",
+  it: "it-IT",
+};

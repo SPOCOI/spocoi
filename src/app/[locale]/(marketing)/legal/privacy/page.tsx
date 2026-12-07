@@ -35,9 +35,9 @@ export default async function PrivacyPage({
       crisisZone={crisisZone}
       locale={locale}
       title={t.privacyTitle}
-      updated={locale === "en" ? "September 12, 2026" : "12 septembrie 2026"}
+      updated={locale !== "ro" ? "September 12, 2026" : "12 septembrie 2026"}
     >
-      {locale === "en" ? (
+      {locale !== "ro" ? (
         <>
           <p>
             This policy describes how <strong>SPOKOI SRL</strong> (Moldova),

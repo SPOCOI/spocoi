@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { locales, isLocale, type Locale } from "@/i18n/config";
+import { locales, isLocale, LOCALE_TAG, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SetHtmlLang } from "@/components/SetHtmlLang";
 import { SupportChatWidget } from "@/components/SupportChatWidget";
@@ -31,7 +31,7 @@ export async function generateMetadata({
       title: t.metaTitle,
       description: t.metaDescription,
       siteName: "spocoi",
-      locale: locale === "en" ? "en_US" : "ro_RO",
+      locale: LOCALE_TAG[locale].replace("-", "_"),
       type: "website",
     },
     twitter: {

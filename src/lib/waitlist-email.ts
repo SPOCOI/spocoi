@@ -1,6 +1,6 @@
 import "server-only";
 import { getResend } from "@/lib/resend";
-import type { Locale } from "@/i18n/config";
+import { baseLocale, type Locale } from "@/i18n/config";
 
 export type WaitlistTier = "founder" | "pioneer" | "early_adopter" | null;
 
@@ -13,31 +13,31 @@ export function tierForPosition(position: number): WaitlistTier {
 
 const FROM_ADDRESS = process.env.WAITLIST_FROM_EMAIL ?? "spocoi <hello@mail.spocoi.com>";
 
-const TIER_LABEL: Record<Exclude<WaitlistTier, null>, Record<Locale, string>> = {
+const TIER_LABEL: Record<Exclude<WaitlistTier, null>, Record<"ro" | "en", string>> = {
   founder: { ro: "Fondator", en: "Founder" },
   pioneer: { ro: "Pioneer", en: "Pioneer" },
   early_adopter: { ro: "Early Adopter", en: "Early Adopter" },
 };
 
 function buildSubject(locale: Locale): string {
-  return locale === "en" ? "You're on the spocoi waitlist" : "Ești pe waitlist-ul spocoi";
+  return locale !== "ro" ? "You're on the spocoi waitlist" : "Ești pe waitlist-ul spocoi";
 }
 
 function buildHtml(locale: Locale, position: number, tier: WaitlistTier): string {
-  const tierLabel = tier ? TIER_LABEL[tier][locale] : null;
+  const tierLabel = tier ? TIER_LABEL[tier][baseLocale(locale)] : null;
 
   const heading =
-    locale === "en" ? "You're on the list." : "Ești pe listă.";
+    locale !== "ro" ? "You're on the list." : "Ești pe listă.";
   const intro =
-    locale === "en"
+    locale !== "ro"
       ? "Thanks for signing up for spocoi. We'll email you as soon as it's your turn to get access."
       : "Mulțumim că te-ai înscris pe waitlist-ul spocoi. Te anunțăm prin email imediat ce e rândul tău să primești acces.";
-  const positionLabel = locale === "en" ? "Your position" : "Poziția ta";
+  const positionLabel = locale !== "ro" ? "Your position" : "Poziția ta";
   const tierIntro =
-    locale === "en"
+    locale !== "ro"
       ? `You're in as part of the <strong>${tierLabel}</strong> group.`
       : `Faci parte din grupul <strong>${tierLabel}</strong>.`;
-  const signature = locale === "en" ? "— the spocoi team" : "— echipa spocoi";
+  const signature = locale !== "ro" ? "— the spocoi team" : "— echipa spocoi";
 
   return `<!DOCTYPE html>
 <html lang="${locale}">

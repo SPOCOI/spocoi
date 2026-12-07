@@ -93,7 +93,7 @@ export async function summarizeConversation(
     // Sonnet 5 thinks by default and the thinking counts against
     // max_tokens; with this little room it can leave no text at all.
     thinking: { type: "disabled" },
-    system: locale === "en" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO,
+    system: locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO,
     messages: [{ role: "user", content: transcript }],
   });
 

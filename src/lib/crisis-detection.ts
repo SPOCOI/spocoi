@@ -1,5 +1,5 @@
 import "server-only";
-import { getCrisisResources, type CrisisZone } from "@/lib/crisis";
+import { formatCrisisLine, getCrisisResources, type CrisisZone } from "@/lib/crisis";
 import type { Locale } from "@/i18n/config";
 
 /**
@@ -157,25 +157,42 @@ export function containsCrisisSignal(text: string): boolean {
 
 export function buildCrisisReply(zone: CrisisZone, locale: Locale): string {
   const resources = getCrisisResources(zone, locale);
-  const lines = resources.lines.map((l) => `${l.label}: ${l.number}`).join("\n");
+  const lines = resources.lines.map(formatCrisisLine).join("\n");
 
-  if (locale === "en") {
-    return [
-      "I'm really sorry you're going through this — but I'm not able to help in a real emergency.",
-      `Please reach out right now: ${resources.emergency}${lines ? `\n${lines}` : ""}`,
-      resources.note ?? "",
-      "You don't have to go through this alone — please talk to someone who can actually help, right now.",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-  }
-
-  return [
-    "Îmi pare rău că treci prin asta — dar nu pot să te ajut într-o urgență reală.",
-    `Te rog să ceri ajutor chiar acum: ${resources.emergency}${lines ? `\n${lines}` : ""}`,
-    resources.note ?? "",
-    "Nu trebuie să treci prin asta singur/ă — te rog vorbește cu cineva care te poate ajuta cu adevărat, chiar acum.",
-  ]
+  const numbers = `${resources.emergency}${lines ? `\n${lines}` : ""}`;
+  const text = CRISIS_REPLY[locale];
+  return [text.sorry, `${text.reachOut} ${numbers}`, resources.note ?? "", text.notAlone]
     .filter(Boolean)
     .join("\n\n");
 }
+
+/** French, German and Italian avoid forms that would assume the person's gender. */
+const CRISIS_REPLY: Record<Locale, { sorry: string; reachOut: string; notAlone: string }> = {
+  ro: {
+    sorry: "Îmi pare rău că treci prin asta — dar nu pot să te ajut într-o urgență reală.",
+    reachOut: "Te rog să ceri ajutor chiar acum:",
+    notAlone:
+      "Nu trebuie să treci prin asta singur/ă — te rog vorbește cu cineva care te poate ajuta cu adevărat, chiar acum.",
+  },
+  en: {
+    sorry: "I'm really sorry you're going through this — but I'm not able to help in a real emergency.",
+    reachOut: "Please reach out right now:",
+    notAlone: "You don't have to go through this alone — please talk to someone who can actually help, right now.",
+  },
+  fr: {
+    sorry: "Je regrette sincèrement que vous traversiez cela, mais je ne peux pas vous aider dans une véritable urgence.",
+    reachOut: "Demandez de l'aide maintenant :",
+    notAlone:
+      "Vous n'avez pas à affronter cela sans aide. Parlez dès maintenant à quelqu'un qui peut réellement vous aider.",
+  },
+  de: {
+    sorry: "Es tut mir sehr leid, dass du das gerade durchmachst. In einem echten Notfall kann ich dir aber nicht helfen.",
+    reachOut: "Bitte hol dir jetzt Hilfe:",
+    notAlone: "Du musst das nicht allein durchstehen. Bitte sprich jetzt mit jemandem, der dir wirklich helfen kann.",
+  },
+  it: {
+    sorry: "Mi dispiace molto che tu stia passando questo, ma in una vera emergenza non posso aiutarti.",
+    reachOut: "Chiedi aiuto adesso:",
+    notAlone: "Non devi affrontarlo senza aiuto. Parla adesso con qualcuno che può aiutarti davvero.",
+  },
+};

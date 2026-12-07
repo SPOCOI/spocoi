@@ -74,7 +74,7 @@ export async function generateSupportReply(
   locale: Locale,
 ): Promise<string> {
   const anthropic = getClient();
-  const system = locale === "en" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
+  const system = locale !== "ro" ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_RO;
 
   const response = await anthropic.messages.create({
     model: MODEL,
@@ -97,7 +97,7 @@ export async function generateSupportReply(
   const textBlock = response.content.find((block) => block.type === "text");
   if (textBlock && textBlock.type === "text") return textBlock.text;
 
-  return locale === "en"
+  return locale !== "ro"
     ? "Sorry, I'm having trouble responding right now. Try again in a moment, or email hello@spocoi.com."
     : "Îmi pare rău, am o problemă tehnică chiar acum. Încearcă din nou peste puțin timp, sau scrie-ne la hello@spocoi.com.";
 }

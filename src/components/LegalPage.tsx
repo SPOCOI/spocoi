@@ -91,6 +91,7 @@ function CrisisNotice({ crisisZone, locale }: { crisisZone: CrisisZone; locale: 
         {resources.lines.map((line) => (
           <li key={line.label}>
             <strong className="text-ink">{line.label}:</strong> {line.number}
+            {line.hours ? ` (${line.hours})` : ""}
           </li>
         ))}
       </ul>

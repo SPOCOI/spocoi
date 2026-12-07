@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { locales, stripLocalePrefix, localizedHref, type Locale } from "@/i18n/config";
 
-const labels: Record<Locale, string> = { ro: "RO", en: "EN" };
+const labels: Record<Locale, string> = { ro: "RO", en: "EN", fr: "FR", de: "DE", it: "IT" };
 
 export function LanguageSwitch({ locale, className = "" }: { locale: Locale; className?: string }) {
   const pathname = usePathname();
