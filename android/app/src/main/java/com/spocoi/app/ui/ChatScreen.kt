@@ -48,7 +48,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -116,7 +122,7 @@ fun ChatScreen(chat: ChatModel, modifier: Modifier = Modifier) {
                     verticalArrangement = Arrangement.spacedBy(22.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    items(chat.messages, key = { it.id }) { message -> MessageRow(message) }
+                    items(chat.messages, key = { it.id }) { message -> MessageRow(message, justArrived = message.id == chat.latestReplyId) }
                     chat.pendingText?.let { text ->
                         item(key = "pending") { UserBubble(text) }
                         item(key = "typing") { Typing() }
@@ -132,7 +138,7 @@ fun ChatScreen(chat: ChatModel, modifier: Modifier = Modifier) {
                 value = chat.draft,
                 onChange = { chat.draft = it },
                 canSend = chat.draft.isNotBlank() && !chat.isSending && !chat.isLoading,
-            ) { scope.launch { chat.send() } }
+            ) { chat.sendInBackground() }
         }
     }
 
@@ -157,8 +163,8 @@ private fun HeaderButton(icon: ImageVector, label: String, onClick: () -> Unit) 
 }
 
 @Composable
-private fun MessageRow(message: ChatMessage) {
-    if (message.role == "user") UserBubble(message.content) else AssistantLine(message.content)
+private fun MessageRow(message: ChatMessage, justArrived: Boolean = false) {
+    if (message.role == "user") UserBubble(message.content) else AssistantLine(message.content, announce = justArrived)
 }
 
 /** What you wrote: a bubble, leaning toward your side. */
@@ -182,9 +188,11 @@ private fun UserBubble(text: String) {
 
 /** What spocoi wrote: plain text on the page, marked by the crescent. */
 @Composable
-private fun AssistantLine(text: String) {
+private fun AssistantLine(text: String, announce: Boolean = false) {
     val palette = LocalPalette.current
-    Row(Modifier.fillMaxWidth().padding(end = 18.dp)) {
+    // Only the reply that just arrived is read out by a screen reader, not every older line scrolled into view.
+    val spoken = if (announce) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier
+    Row(Modifier.fillMaxWidth().padding(end = 18.dp).then(spoken)) {
         Icon(Glyphs.Moon, contentDescription = null, tint = palette.brand, modifier = Modifier.padding(top = 4.dp).size(18.dp))
         GapW(12.dp)
         SelectionContainer { Text(text, style = MaterialTheme.typography.bodyLarge, color = palette.ink) }
@@ -251,6 +259,7 @@ private fun LimitNote(limit: ChatLimit) {
     Column(
         Modifier
             .fillMaxWidth()
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .clip(RoundedCornerShape(20.dp))
             .background(palette.surface)
             .border(1.dp, palette.hairline, RoundedCornerShape(20.dp))
@@ -266,6 +275,7 @@ private fun LimitNote(limit: ChatLimit) {
 private fun Composer(value: String, onChange: (String) -> Unit, canSend: Boolean, onSend: () -> Unit) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(30.dp)
+    val hint = stringResource(R.string.composer_hint)
     Row(
         Modifier
             .fillMaxWidth()
@@ -281,11 +291,12 @@ private fun Composer(value: String, onChange: (String) -> Unit, canSend: Boolean
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = palette.ink),
             cursorBrush = SolidColor(palette.brand),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            modifier = Modifier.weight(1f).heightIn(min = 44.dp, max = 150.dp).padding(vertical = 9.dp),
+            // The hint is the field's name for a screen reader, also once something is typed.
+            modifier = Modifier.weight(1f).heightIn(min = 44.dp, max = 150.dp).padding(vertical = 9.dp).semantics { contentDescription = hint },
             decorationBox = { inner ->
                 Box {
                     if (value.isEmpty()) {
-                        Text(stringResource(R.string.composer_hint), style = MaterialTheme.typography.bodyLarge, color = palette.muted)
+                        Text(hint, style = MaterialTheme.typography.bodyLarge, color = palette.muted, modifier = Modifier.clearAndSetSemantics {})
                     }
                     inner()
                 }
@@ -350,6 +361,7 @@ private fun HistorySheet(chat: ChatModel, onPick: (String) -> Unit) {
                             .clip(RoundedCornerShape(18.dp))
                             .background(palette.surface)
                             .border(1.dp, if (current) palette.brand else palette.hairline, RoundedCornerShape(18.dp))
+                            .semantics { selected = current }
                             .clickable(role = Role.Button) { onPick(item.id) }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                     ) {

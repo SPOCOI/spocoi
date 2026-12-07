@@ -1,17 +1,33 @@
 import Foundation
+import os
 
-enum APIError: Error, LocalizedError {
+enum APIError: Error, LocalizedError, CustomDebugStringConvertible {
     case network
     case decoding
-    case server(String)
+    /// The server answered with a failure. `detail` is its raw body, kept
+    /// for debugging only — it is never shown on screen.
+    case server(status: Int, detail: String)
     case unauthorized
 
+    /// What the person reads: no connection, a problem on the server's
+    /// side, or something else. Never the server's own text or a status code.
     var errorDescription: String? {
         switch self {
         case .network: return L("Problemă de rețea. Verifică conexiunea.")
         case .decoding: return L("Răspuns neașteptat de la server.")
-        case .server(let message): return message
+        case .server(let status, _):
+            if status == 429 { return L("Prea multe încercări. Încearcă din nou mai târziu.") }
+            return status >= 500 ? L("Răspuns neașteptat de la server.") : L("A apărut o eroare.")
         case .unauthorized: return L("Sesiune expirată.")
+        }
+    }
+
+    var debugDescription: String {
+        switch self {
+        case .network: return "APIError.network"
+        case .decoding: return "APIError.decoding"
+        case .server(let status, let detail): return "APIError.server(\(status)): \(detail)"
+        case .unauthorized: return "APIError.unauthorized"
         }
     }
 }
@@ -45,28 +61,43 @@ final class APIClient {
     #endif
     private init() {}
 
+    private static let log = Logger(subsystem: "com.spocoi.app", category: "api")
+
+    /// For the checks made while the app opens: long enough for a slow
+    /// connection, short enough that nobody waits a minute on the logo.
+    static let launchTimeout: TimeInterval = 8
+
     private let decoder: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         return decoder
     }()
 
-    func get<T: Decodable>(_ path: String, token: String) async throws -> T {
-        try await send(path, method: "GET", body: Optional<EmptyBody>.none, token: token)
+    /// `timeout` nil keeps URLSession's default (60 s), which a chat reply
+    /// can legitimately need.
+    func get<T: Decodable>(_ path: String, token: String, timeout: TimeInterval? = nil) async throws -> T {
+        try await send(path, method: "GET", body: Optional<EmptyBody>.none, token: token, timeout: timeout)
     }
 
-    func post<T: Decodable, B: Encodable>(_ path: String, body: B, token: String? = nil) async throws -> T {
-        try await send(path, method: "POST", body: body, token: token)
+    func post<T: Decodable, B: Encodable>(
+        _ path: String,
+        body: B,
+        token: String? = nil,
+        timeout: TimeInterval? = nil
+    ) async throws -> T {
+        try await send(path, method: "POST", body: body, token: token, timeout: timeout)
     }
 
     private func send<T: Decodable, B: Encodable>(
         _ path: String,
         method: String,
         body: B?,
-        token: String?
+        token: String?,
+        timeout: TimeInterval?
     ) async throws -> T {
         let url = baseURL.appendingPathComponent(path)
         var request = URLRequest(url: url)
+        if let timeout { request.timeoutInterval = timeout }
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(AppLanguage.code, forHTTPHeaderField: "Accept-Language")
@@ -82,14 +113,16 @@ final class APIClient {
         do {
             (data, response) = try await URLSession.shared.data(for: request)
         } catch {
+            Self.log.error("\(method, privacy: .public) \(path, privacy: .private) failed: \(String(describing: error), privacy: .private)")
             throw APIError.network
         }
 
         guard let http = response as? HTTPURLResponse else { throw APIError.network }
         if http.statusCode == 401 { throw APIError.unauthorized }
         guard (200..<300).contains(http.statusCode) else {
-            let message = String(data: data, encoding: .utf8) ?? L("Eroare necunoscută (%@).", String(http.statusCode))
-            throw APIError.server(message)
+            let detail = String(data: data, encoding: .utf8) ?? ""
+            Self.log.error("\(method, privacy: .public) \(path, privacy: .private) answered \(http.statusCode, privacy: .public): \(detail, privacy: .private)")
+            throw APIError.server(status: http.statusCode, detail: detail)
         }
 
         do {

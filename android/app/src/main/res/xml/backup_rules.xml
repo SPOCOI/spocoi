@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and earlier. Backup is already off (allowBackup="false"); these
+  rules say the same thing file by file, in case that is ever turned on:
+  the session tokens, the settings and the chosen photo stay on the phone.
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

@@ -197,7 +197,14 @@ private fun SignupScreen(session: Session, onBack: () -> Unit) {
         Gap(12.dp)
         Field(password, { password = it }, stringResource(R.string.password_min), KeyboardType.Password, secret = true)
         Gap(12.dp)
-        Field(repeat, { repeat = it }, stringResource(R.string.confirm_password), KeyboardType.Password, secret = true)
+        Field(
+            repeat,
+            { repeat = it },
+            stringResource(R.string.confirm_password),
+            KeyboardType.Password,
+            secret = true,
+            errorText = if (mismatch) stringResource(R.string.passwords_differ) else null,
+        )
         Gap(18.dp)
         AgeAndConsentFields(answers)
         Gap(20.dp)

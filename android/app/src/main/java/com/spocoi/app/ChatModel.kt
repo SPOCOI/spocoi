@@ -4,6 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.UUID
 
@@ -11,7 +14,7 @@ import java.util.UUID
 enum class ChatLimit { Daily, Burst, Busy }
 
 /** The open conversation. The counterpart of the state in ChatView.swift. */
-class ChatModel(private val session: Session) {
+class ChatModel(private val session: Session, private val scope: CoroutineScope) {
     val messages = mutableStateListOf<ChatMessage>()
     var conversationId by mutableStateOf<String?>(null)
         private set
@@ -31,10 +34,18 @@ class ChatModel(private val session: Session) {
     var historyFailed by mutableStateOf(false)
         private set
 
+    /** The reply that just arrived, so a screen reader can say it once. Not set for messages loaded from history. */
+    var latestReplyId by mutableStateOf<String?>(null)
+        private set
+
     /** The same text sent again after a failure keeps its id, so it is not saved twice. */
     private var lastAttempt: Pair<String, String>? = null
 
+    /** Counts sign-outs, so a send that ends after one leaves nothing on the next person's screen. */
+    private var resets = 0
+
     fun reset() {
+        resets++
         messages.clear()
         conversationId = null
         draft = ""
@@ -43,6 +54,7 @@ class ChatModel(private val session: Session) {
         error = null
         history = null
         lastAttempt = null
+        latestReplyId = null
     }
 
     suspend fun load() {
@@ -52,6 +64,9 @@ class ChatModel(private val session: Session) {
         try {
             val active = session.get("conversation/active").getString("conversationId")
             show(active)
+        } catch (e: CancellationException) {
+            // The screen was left while loading: not a failure, it loads again on return.
+            throw e
         } catch (e: Exception) {
             error = R.string.load_failed
         } finally {
@@ -63,6 +78,7 @@ class ChatModel(private val session: Session) {
         val list = session.get("conversation/$id/messages").optJSONArray("messages").objects().map(ChatMessage::from)
         conversationId = id
         limit = null
+        latestReplyId = null
         messages.clear()
         messages.addAll(list)
     }
@@ -79,6 +95,7 @@ class ChatModel(private val session: Session) {
             conversationId = id
             messages.clear()
             limit = null
+            latestReplyId = null
         } catch (e: Exception) {
             error = R.string.new_failed
         }
@@ -130,15 +147,34 @@ class ChatModel(private val session: Session) {
         return true
     }
 
+    /**
+     * Sends from the model's own scope, which outlives the chat screen: a
+     * message on its way is not dropped, or shown as failed, because the
+     * person switched tab or language while waiting for the reply.
+     */
+    fun sendInBackground() {
+        scope.launch { send() }
+    }
+
     suspend fun send() {
         val content = draft.trim()
         if (content.isEmpty() || isSending) return
+        // Taken before the first pause, so a second tap cannot send the same text twice.
+        isSending = true
+        try {
+            deliver(content)
+        } finally {
+            isSending = false
+        }
+    }
+
+    private suspend fun deliver(content: String) {
         // The conversation didn't load (no signal when the chat opened):
         // sending tries again first, so the button is never a dead end.
         if (conversationId == null) load()
         val sentTo = conversationId ?: return
+        val startedIn = resets
         draft = ""
-        isSending = true
         error = null
         limit = null
         pendingText = content
@@ -162,6 +198,7 @@ class ChatModel(private val session: Session) {
                         for (message in listOf(ChatMessage.from(user), ChatMessage.from(assistant))) {
                             if (messages.none { it.id == message.id }) messages.add(message)
                         }
+                        latestReplyId = assistant.optString("id").ifEmpty { null }
                     }
                 }
                 response.optString("status") == "rate-limited" -> limit = when (response.optString("reason")) {
@@ -171,10 +208,24 @@ class ChatModel(private val session: Session) {
                 }
                 else -> error = R.string.send_failed
             }
+        } catch (e: CancellationException) {
+            // The app itself is closing: nothing failed, so nothing is reported.
+            if (pendingText != null) {
+                pendingText = null
+                if (draft.isEmpty()) draft = content
+            }
+            throw e
         } catch (e: ApiError) {
             error = if (e is ApiError.Network) R.string.err_network else R.string.send_failed
         } catch (e: Exception) {
             error = R.string.send_failed
+        }
+
+        // The session ended while this was on its way: its outcome belongs to nobody now.
+        if (resets != startedIn) {
+            error = null
+            limit = null
+            return
         }
 
         // Nothing was saved, so the text goes back to the field instead of vanishing.
@@ -182,6 +233,5 @@ class ChatModel(private val session: Session) {
             pendingText = null
             if (draft.isEmpty()) draft = content
         }
-        isSending = false
     }
 }

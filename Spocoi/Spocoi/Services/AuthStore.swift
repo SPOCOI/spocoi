@@ -39,6 +39,7 @@ final class AuthStore {
     private let refreshTokenKey = "spocoi.refreshToken"
 
     init() {
+        KeychainStore.clearIfFreshInstall()
         accessToken = KeychainStore.get(accessTokenKey)
         refreshToken = KeychainStore.get(refreshTokenKey)
     }
@@ -46,9 +47,12 @@ final class AuthStore {
     /// Called once at app launch — the stored access token may already be
     /// expired (Supabase access tokens last ~1h), so get a fresh one right
     /// away rather than waiting for the first API call to fail with 401.
+    ///
+    /// Short timeout: offline or on a slow network the app opens anyway
+    /// with the stored session, and each screen reports its own failure.
     func bootstrap() async {
         guard accessToken != nil else { return }
-        _ = await refreshSession()
+        _ = await refreshSession(timeout: APIClient.launchTimeout)
     }
 
     private static let birthDateFormatter: DateFormatter = {
@@ -113,7 +117,10 @@ final class AuthStore {
             adultConfirmed = nil
             return
         }
-        let response: AdultConfirmedResponse? = try? await authorizedGet("account/confirm-adult")
+        let response: AdultConfirmedResponse? = try? await authorizedGet(
+            "account/confirm-adult",
+            timeout: APIClient.launchTimeout
+        )
         adultConfirmed = response?.confirmed ?? true
     }
 
@@ -264,6 +271,9 @@ final class AuthStore {
         KeychainStore.remove(refreshTokenKey)
         // The next person to sign in on this phone shouldn't find it.
         ChatBackdropPhoto.shared.remove()
+        // No reminders while signed out. The choice itself is kept (a session
+        // can also expire by itself); ContentView schedules again on sign-in.
+        NotificationScheduler.cancelDailyReminder()
     }
 
     enum DeleteAccountResult {
@@ -289,12 +299,13 @@ final class AuthStore {
     /// means the refresh token is also no longer valid — the user has to
     /// log in again.
     @discardableResult
-    private func refreshSession() async -> Bool {
+    private func refreshSession(timeout: TimeInterval? = nil) async -> Bool {
         guard let refreshToken else { return false }
         do {
             let response: AuthResponse = try await APIClient.shared.post(
                 "auth/refresh",
-                body: RefreshBody(refreshToken: refreshToken)
+                body: RefreshBody(refreshToken: refreshToken),
+                timeout: timeout
             )
             guard response.status == "ok", let access = response.accessToken, let refresh = response.refreshToken else {
                 signOut()
@@ -341,15 +352,15 @@ final class AuthStore {
 
     // MARK: - Authenticated requests (auto-refresh once on 401)
 
-    func authorizedGet<T: Decodable>(_ path: String) async throws -> T {
+    func authorizedGet<T: Decodable>(_ path: String, timeout: TimeInterval? = nil) async throws -> T {
         guard let token = accessToken else { throw APIError.unauthorized }
         do {
-            return try await APIClient.shared.get(path, token: token)
+            return try await APIClient.shared.get(path, token: token, timeout: timeout)
         } catch APIError.unauthorized {
-            guard await refreshSession(), let newToken = accessToken else {
+            guard await refreshSession(timeout: timeout), let newToken = accessToken else {
                 throw APIError.unauthorized
             }
-            return try await APIClient.shared.get(path, token: newToken)
+            return try await APIClient.shared.get(path, token: newToken, timeout: timeout)
         }
     }
 

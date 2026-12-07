@@ -21,6 +21,9 @@ struct SpocoiApp: App {
                 .environment(subscriptionStore)
                 // Back from the confirmation email: sign in without asking again.
                 .onChange(of: scenePhase) { _, phase in
+                    // Cover first: the app switcher takes its picture as
+                    // soon as the app leaves the front.
+                    PrivacyCover.setVisible(phase != .active)
                     if phase == .active { Task { await authStore.signInAfterConfirmation() } }
                 }
         }

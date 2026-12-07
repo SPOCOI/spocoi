@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -60,6 +61,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.spocoi.app.R
 import com.spocoi.app.Settings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.cos
@@ -108,14 +112,24 @@ object BackdropPhoto {
 
     private fun file(context: Context) = File(context.filesDir, "chat-backdrop.jpg")
 
-    fun load(context: Context) {
+    /** Decoded away from the main thread: a large photo would otherwise hold up the first frame. */
+    suspend fun load(context: Context) {
         if (image != null) return
-        val saved = file(context)
-        if (saved.exists()) image = BitmapFactory.decodeFile(saved.path)?.asImageBitmap()
+        val decoded = withContext(Dispatchers.IO) {
+            val saved = file(context)
+            if (saved.exists()) BitmapFactory.decodeFile(saved.path)?.asImageBitmap() else null
+        }
+        if (image == null && decoded != null) image = decoded
     }
 
-    /** Keeps a copy no larger than a phone screen needs. */
-    fun store(context: Context, uri: Uri): Boolean {
+    /** Keeps a copy no larger than a phone screen needs. Decoded and written away from the main thread. */
+    suspend fun store(context: Context, uri: Uri): Boolean {
+        val stored = withContext(Dispatchers.IO) { decodeAndSave(context, uri) } ?: return false
+        image = stored
+        return true
+    }
+
+    private fun decodeAndSave(context: Context, uri: Uri): ImageBitmap? {
         val bitmap = try {
             if (Build.VERSION.SDK_INT >= 28) {
                 ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
@@ -132,14 +146,13 @@ object BackdropPhoto {
             }
         } catch (e: Exception) {
             null
-        } ?: return false
+        } ?: return null
 
         return try {
             file(context).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 82, it) }
-            image = bitmap.asImageBitmap()
-            true
+            bitmap.asImageBitmap()
         } catch (e: Exception) {
-            false
+            null
         }
     }
 
@@ -397,10 +410,13 @@ fun ChatBackdropPicker() {
     val palette = LocalPalette.current
     val context = LocalContext.current
     var photoFailed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
-            photoFailed = !BackdropPhoto.store(context, uri)
-            if (!photoFailed) Settings.chooseBackdrop(context, "photo")
+            scope.launch {
+                photoFailed = !BackdropPhoto.store(context, uri)
+                if (!photoFailed) Settings.chooseBackdrop(context, "photo")
+            }
         }
     }
 

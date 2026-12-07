@@ -92,6 +92,17 @@ Next.js (App Router) + TypeScript + Tailwind v4. Site de marketing/prezentare co
 - Design tokens (culori, fonturi) sunt în `src/app/globals.css` — folosește variabilele, nu hexuri hardcodate.
 - Aplicația de chat (auth, sesiuni, integrare AI) e **Faza 2**, neînceput încă — vezi `NEXT_STEPS.md`.
 
+## Cum scriem cod — reguli preluate din skill-ul „ponytail" (decizie Daniel, 7 decembrie 2026)
+
+Doar regulile, nu pluginul (pluginul nu e instalat):
+
+- Cea mai mică schimbare care rezolvă complet problema. Înainte de a scrie: citește codul atins și notează tot ce trebuie să ajungă schimbarea (apelanți, teste, texte în cele cinci limbi, aplicațiile iOS și Android).
+- Ordinea: chiar trebuie să existe? → există deja în proiect (componentă, funcție, tipar)? → o face platforma sau o dependență deja instalată? → abia apoi cod nou, cât mai puțin. Nicio dependență nouă pentru câteva rânduri.
+- Fără abstracții, opțiuni, configurări sau cod „pentru mai târziu" pe care nu le-a cerut nimeni. Ștergerea bate adăugarea.
+- Logica nouă netrivială (o ramură, bani, securitate, limite) lasă un test mic. Reparațiile se fac o dată, la rădăcină, după ce ai căutat toți apelanții.
+- Nu se taie niciodată: validarea la intrări, tratarea erorilor care previne pierderea de date, securitatea, accesibilitatea, textele de siguranță și orice a cerut Daniel.
+- La final, un rând-două: ce s-a sărit sau nu s-a verificat și ce risc trebuie știut.
+
 ## Stil de lucru Daniel
 
 Lucrează iterativ, sesiuni lungi; apreciază etichetarea nivelului de certitudine; preferă workflow structurat cu urmărire de task-uri; lucrează în principal în română. Corectează direct mischaracterizările — dacă ceva de mai sus pare depășit, corectează direct în acest fișier.

@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -56,7 +58,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -99,7 +104,8 @@ fun MainTabs(session: Session, chat: ChatModel) {
                         .clip(RoundedCornerShape(34.dp))
                         .background(palette.surface)
                         .border(1.dp, palette.hairline, RoundedCornerShape(34.dp))
-                        .padding(5.dp),
+                        .padding(5.dp)
+                        .selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     TabButton(Glyphs.Home, stringResource(R.string.tab_home), tab == "home") { tab = "home" }
@@ -120,13 +126,16 @@ private fun TabButton(icon: ImageVector, label: String, selected: Boolean, onCli
         modifier = Modifier
             .clip(RoundedCornerShape(28.dp))
             .background(if (selected) palette.ink.copy(alpha = 0.08f) else Color.Transparent)
-            .clickable(role = Role.Tab, onClick = onClick)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 24.dp, vertical = 7.dp),
     ) {
         Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         Text(label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium), color = color)
     }
 }
+
+/** The European emergency number: shown even when the server's list cannot be loaded. */
+private const val EMERGENCY_NUMBER = "112"
 
 @Composable
 fun AccountScreen(session: Session, chat: ChatModel) {
@@ -184,25 +193,29 @@ fun AccountScreen(session: Session, chat: ChatModel) {
                     Text(stringResource(R.string.valid_until, until), style = MaterialTheme.typography.bodySmall, color = palette.muted)
                 }
             }
+        }
 
-            // Help in a crisis: always here, never behind a plan.
-            Card {
-                Text(stringResource(R.string.need_help), style = MaterialTheme.typography.labelMedium, color = palette.muted)
-                Text(stringResource(R.string.in_danger), style = MaterialTheme.typography.titleLarge, color = palette.ink)
-                Gap(4.dp)
-                CallButton(info.emergency, null, strong = true) { open("tel:${info.emergency}") }
-                if (info.lines.isNotEmpty()) {
-                    Text(
-                        stringResource(if (info.lines.size == 1) R.string.crisis_one else R.string.crisis_many),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.muted,
-                    )
-                    info.lines.forEach { line ->
-                        CallButton(line.number, line.label, strong = false) { open("tel:${line.number.replace(" ", "")}") }
-                    }
+        // Help in a crisis: always here, never behind a plan, and never
+        // behind the network either. Until the account has loaded, or if it
+        // cannot, the emergency number is shown on its own.
+        Card {
+            val emergency = account?.emergency?.takeIf { it.isNotBlank() } ?: EMERGENCY_NUMBER
+            val lines = account?.lines.orEmpty()
+            Text(stringResource(R.string.need_help), style = MaterialTheme.typography.labelMedium, color = palette.muted)
+            Text(stringResource(R.string.in_danger), style = MaterialTheme.typography.titleLarge, color = palette.ink)
+            Gap(4.dp)
+            CallButton(emergency, null, strong = true) { open("tel:$emergency") }
+            if (lines.isNotEmpty()) {
+                Text(
+                    stringResource(if (lines.size == 1) R.string.crisis_one else R.string.crisis_many),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                )
+                lines.forEach { line ->
+                    CallButton(line.number, line.label, strong = false) { open("tel:${line.number.replace(" ", "")}") }
                 }
-                info.crisisNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = palette.muted) }
             }
+            account?.crisisNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = palette.muted) }
         }
 
         BackdropCard()
@@ -300,7 +313,7 @@ private fun LanguageCard() {
         Text(stringResource(R.string.language), style = MaterialTheme.typography.labelMedium, color = palette.muted)
         // Five names do not fit on one line of a narrow phone, so they sit three to a row.
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp).selectableGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Settings.languages.chunked(3).forEach { row ->
@@ -317,7 +330,7 @@ private fun LanguageCard() {
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(if (selected) palette.surface else Color.Transparent)
-                                .clickable(role = Role.RadioButton) {
+                                .selectable(selected = selected, role = Role.RadioButton) {
                                     if (!selected) {
                                         Settings.chooseLanguage(context, code)
                                         // The screens are drawn again in the new language.
@@ -343,7 +356,7 @@ fun AddressFormPicker(selected: String?, enabled: Boolean = true, onChoose: (Str
         null to R.string.address_neutral,
     )
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(palette.ink.copy(alpha = 0.06f)).padding(4.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         options.forEach { (value, label) ->
@@ -357,7 +370,7 @@ fun AddressFormPicker(selected: String?, enabled: Boolean = true, onChoose: (Str
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (isSelected) palette.surface else Color.Transparent)
-                    .clickable(enabled = enabled, role = Role.RadioButton) { if (!isSelected) onChoose(value) }
+                    .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) { if (!isSelected) onChoose(value) }
                     .padding(vertical = 10.dp),
             )
         }
@@ -390,6 +403,8 @@ private fun AddressCard(session: Session, current: String?, onSaved: (String?) -
             stringResource(if (failed) R.string.address_failed else R.string.address_note),
             style = MaterialTheme.typography.bodySmall,
             color = palette.muted,
+            // A failed save replaces the note in place; a screen reader says so.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
 }

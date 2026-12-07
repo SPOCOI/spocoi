@@ -33,7 +33,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -100,6 +106,8 @@ fun Field(
     label: String,
     keyboard: KeyboardType = KeyboardType.Text,
     secret: Boolean = false,
+    /** What is wrong with this field, for a screen reader; the visible message is an [ErrorNote]. */
+    errorText: String? = null,
 ) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(18.dp)
@@ -111,7 +119,11 @@ fun Field(
         cursorBrush = SolidColor(palette.brand),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
-        modifier = Modifier.fillMaxWidth(),
+        // The label is drawn only while the field is empty; a screen reader hears it either way.
+        modifier = Modifier.fillMaxWidth().semantics {
+            contentDescription = label
+            if (errorText != null) error(errorText)
+        },
         decorationBox = { inner ->
             Box(
                 Modifier
@@ -120,7 +132,9 @@ fun Field(
                     .border(1.dp, palette.hairline, shape)
                     .padding(horizontal = 18.dp, vertical = 15.dp),
             ) {
-                if (value.isEmpty()) Text(label, style = MaterialTheme.typography.bodyLarge, color = palette.muted)
+                if (value.isEmpty()) {
+                    Text(label, style = MaterialTheme.typography.bodyLarge, color = palette.muted, modifier = Modifier.clearAndSetSemantics {})
+                }
                 inner()
             }
         },
@@ -138,7 +152,9 @@ fun PrimaryButton(text: String, enabled: Boolean = true, busy: Boolean = false, 
             .height(54.dp)
             .clip(RoundedCornerShape(27.dp))
             .background(palette.brand.copy(alpha = if (active) 1f else 0.45f))
-            .clickable(enabled = active, role = Role.Button, onClick = onClick),
+            .clickable(enabled = active, role = Role.Button, onClick = onClick)
+            // While busy the text is replaced by a spinner; the button keeps its name.
+            .semantics { if (busy) contentDescription = text },
     ) {
         if (busy) {
             CircularProgressIndicator(color = palette.onBrand, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
@@ -168,6 +184,8 @@ fun ErrorNote(text: String?) {
         color = palette.ink,
         modifier = Modifier
             .fillMaxWidth()
+            // Read out when it appears or changes, without moving focus.
+            .semantics { liveRegion = LiveRegionMode.Polite }
             .clip(RoundedCornerShape(14.dp))
             .background(palette.brand.copy(alpha = if (palette.dark) 0.16f else 0.28f))
             .padding(horizontal = 14.dp, vertical = 11.dp),

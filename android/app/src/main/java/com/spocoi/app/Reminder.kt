@@ -87,11 +87,16 @@ object Reminder {
     }
 }
 
-/** Runs at the chosen hour, and after the phone restarts (alarms do not survive a restart). */
+/**
+ * Runs at the chosen hour, and after the phone restarts or the app is updated
+ * (alarms survive neither). In those two cases it only sets the next reminder.
+ */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         Settings.load(context)
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED && Settings.reminderOn) Reminder.show(context)
+        val rescheduleOnly = intent.action == Intent.ACTION_BOOT_COMPLETED ||
+            intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        if (!rescheduleOnly && Settings.reminderOn) Reminder.show(context)
         Reminder.schedule(context)
     }
 }

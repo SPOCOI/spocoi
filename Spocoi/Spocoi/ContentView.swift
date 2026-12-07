@@ -12,13 +12,7 @@ struct ContentView: View {
     var body: some View {
         Group {
             if !didBootstrap {
-                Image("BrandMark")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 49, height: 56)
-                    .shadow(color: Color.spocoiBrand.opacity(0.45), radius: 20)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .spocoiCanvas()
+                BrandCover()
                     .transition(.opacity)
             } else if authStore.isAuthenticated, authStore.adultConfirmed == false {
                 AdultConfirmationView()
@@ -49,9 +43,11 @@ struct ContentView: View {
             await authStore.bootstrap()
             didBootstrap = true
             subscriptionStore.start()
-            // Keeps the rolling reminder window topped up — a fresh install of
-            // the 14-day batch every launch is cheap and idempotent.
-            if reminderEnabled {
+        }
+        .task(id: authStore.isAuthenticated) {
+            // Keeps the rolling reminder window topped up at every launch and
+            // after signing in; signing out cancels it and keeps the choice.
+            if authStore.isAuthenticated, reminderEnabled {
                 NotificationScheduler.scheduleDailyReminder(hour: reminderHour, minute: reminderMinute)
             }
         }
