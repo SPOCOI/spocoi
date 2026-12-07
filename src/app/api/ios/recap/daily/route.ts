@@ -2,13 +2,14 @@ import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
 import { loadOrCreateDailyRecap } from "@/lib/recap/daily";
+import { appLocale } from "@/i18n/config";
 
 export async function GET(request: NextRequest) {
   const auth = await getMobileUser(request);
   if (!auth) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   // The app sends the language its screens are in (see APIClient.swift).
-  const locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
+  const locale = appLocale(request.headers.get("accept-language"));
   const recap = await loadOrCreateDailyRecap(auth.supabase, auth.user.id, locale);
   return NextResponse.json({ recap });
 }

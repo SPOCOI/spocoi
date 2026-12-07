@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
 import { sendChatMessage } from "@/lib/chat/send-message";
 import { GEO_COUNTRY_HEADER } from "@/lib/crisis";
-import { isLocale, defaultLocale, type Locale } from "@/i18n/config";
+import { appLocale, defaultLocale, type Locale } from "@/i18n/config";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await getMobileUser(request);
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (typeof content !== "string") {
     return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   }
-  const locale: Locale = typeof rawLocale === "string" && isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const locale: Locale = typeof rawLocale === "string" ? appLocale(rawLocale) : defaultLocale;
 
   const result = await sendChatMessage({
     supabase: auth.supabase,

@@ -4,7 +4,7 @@ import { getMobileUser } from "@/lib/supabase/mobile";
 import { countMessagesToday, dailyMessageCap } from "@/lib/rate-limit";
 import { GEO_COUNTRY_HEADER, getCrisisResources, resolveCrisisZone } from "@/lib/crisis";
 import { readAddressForm } from "@/lib/address-form";
-import type { Locale } from "@/i18n/config";
+import { appLocale, type Locale } from "@/i18n/config";
 import { resolveRegion, type Region } from "@/lib/region";
 
 /** Everything the app's Account tab shows, in one round trip. */
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   // Numbers follow where the person is now; the labels follow the app's
   // own language, which it sends as Accept-Language (see APIClient.swift).
   const crisisZone = resolveCrisisZone(request.headers.get(GEO_COUNTRY_HEADER), region);
-  const locale: Locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
+  const locale: Locale = appLocale(request.headers.get("accept-language"));
   const crisis = getCrisisResources(crisisZone, locale);
 
   return NextResponse.json({

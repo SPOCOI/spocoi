@@ -106,6 +106,15 @@ export function preferredLocale(input: {
 }
 
 /** The language prefix an address starts with, if it is one we serve. */
+/**
+ * The language a phone app asked for. The apps carry all five languages and
+ * have no switch of their own, so this does not look at the site's switch.
+ */
+export function appLocale(acceptLanguage: string | null | undefined): Locale {
+  const code = acceptLanguage?.trim().toLowerCase().slice(0, 2) ?? "";
+  return (allLocales as readonly string[]).includes(code) ? (code as Locale) : defaultLocale;
+}
+
 export function localeFromPath(pathname: string): Locale | null {
   const first = pathname.split("/")[1] ?? "";
   return first !== defaultLocale && isLocale(first) ? first : null;

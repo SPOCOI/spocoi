@@ -57,3 +57,15 @@ describe("preferredLocale", () => {
     expect(preferredLocale({ acceptLanguage: "ru-RU", country: "MD" })).toBe("ro");
   });
 });
+
+describe("appLocale", () => {
+  it("keeps any of the five app languages and falls back to Romanian", async () => {
+    const { appLocale } = await import("./config");
+    expect(appLocale("fr")).toBe("fr");
+    expect(appLocale("de-DE")).toBe("de");
+    expect(appLocale("IT")).toBe("it");
+    expect(appLocale("en-US")).toBe("en");
+    expect(appLocale("pl")).toBe("ro");
+    expect(appLocale(null)).toBe("ro");
+  });
+});

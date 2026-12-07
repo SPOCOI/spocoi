@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getMobileUser } from "@/lib/supabase/mobile";
 import { sendVoiceMessage } from "@/lib/voice/voice-message";
 import { GEO_COUNTRY_HEADER } from "@/lib/crisis";
-import { isLocale, defaultLocale, type Locale } from "@/i18n/config";
+import { appLocale, defaultLocale, type Locale } from "@/i18n/config";
 
 // Transcription, the reply and the speech each take a few seconds.
 export const maxDuration = 60;
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const audio = form.get("audio");
   if (!(audio instanceof File)) return NextResponse.json({ error: "invalid-body" }, { status: 400 });
   const rawLocale = form.get("locale");
-  const locale: Locale = typeof rawLocale === "string" && isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const locale: Locale = typeof rawLocale === "string" ? appLocale(rawLocale) : defaultLocale;
 
   const result = await sendVoiceMessage({
     supabase: auth.supabase,

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { geolocation } from "@vercel/functions";
 import { resolveRegion } from "@/lib/region";
-import { localizedHref, type Locale } from "@/i18n/config";
+import { appLocale, localizedHref, type Locale } from "@/i18n/config";
 import { parseAddressForm, writeAddressForm } from "@/lib/address-form";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { checkAgeAndConsent } from "@/lib/age";
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
 
   // The link in the confirmation email ends on a page that sends the person
   // back to the app, written in the language the app is in.
-  const locale: Locale = request.headers.get("accept-language")?.trim().toLowerCase().startsWith("en") ? "en" : "ro";
+  const locale: Locale = appLocale(request.headers.get("accept-language"));
   const emailRedirectTo = `${new URL(request.url).origin}${localizedHref("/app-confirmed", locale)}`;
 
   const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo, data: { locale } } });
