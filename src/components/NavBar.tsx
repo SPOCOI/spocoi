@@ -84,7 +84,7 @@ export function NavBar({ locale }: { locale: Locale }) {
             </Link>
           ))}
           <div className="flex items-center justify-between px-3">
-            <LanguageSwitch locale={locale} />
+            <LanguageSwitch locale={locale} menuSide="left" />
             <ThemeToggle />
           </div>
           <Link
