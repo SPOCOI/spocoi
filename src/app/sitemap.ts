@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales, localizedHref } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
+import { START_PATH } from "@/lib/signups";
 
 
 // Only public, indexable marketing pages — /chat, /account, /admin are
@@ -13,7 +14,7 @@ const PUBLIC_PATHS = [
   "/legal/terms",
   "/legal/ai-disclaimer",
   "/login",
-  "/signup",
+  START_PATH,
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

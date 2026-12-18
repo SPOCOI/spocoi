@@ -176,9 +176,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Mesaje pe zi: FREE 30, SIMPLU 150, PLUS 400, AVANSAT 1.000. Minute de voce pe lună, când vocea va fi disponibilă: SIMPLU 5, PLUS 25, AVANSAT 75; FREE nu include voce.",
         },
         {
-          question: "Ce s-a întâmplat cu waitlist-ul?",
+          question: "Cum intru pe lista de așteptare?",
           answer:
-            "S-a închis odată cu deschiderea înscrierilor. Dacă erai pe waitlist, îți poți crea cont direct, cu aceeași adresă de email.",
+            "Conturile noi sunt oprite pentru moment. Lasă-ți adresa de e-mail pe pagina listei de așteptare: spocoi se deschide în ziua în care sunt 150 de oameni pe listă și îți scriem atunci.",
         },
         {
           question: "Cum încep?",
@@ -301,9 +301,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Messages a day: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1,000. Voice minutes a month, once voice is available: SIMPLE 5, PLUS 25, ADVANCED 75; FREE has no voice.",
         },
         {
-          question: "What happened to the waitlist?",
+          question: "How do I join the waitlist?",
           answer:
-            "It closed when signups opened. If you were on it, you can create an account directly with the same email address.",
+            "New accounts are paused for now. Leave your email on the waitlist page: spocoi opens the day 150 people are on the list, and we will write to you that day.",
         },
         {
           question: "How do I start?",
@@ -426,9 +426,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Messages par jour : FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1 000. Minutes de voix par mois, lorsque la voix sera disponible : SIMPLE 5, PLUS 25, ADVANCED 75 ; FREE n'inclut pas la voix.",
         },
         {
-          question: "Qu'est devenue la liste d'attente ?",
+          question: "Comment rejoindre la liste d'attente ?",
           answer:
-            "Elle a été fermée à l'ouverture des inscriptions. Si vous en faisiez partie, vous pouvez créer un compte directement, avec la même adresse e-mail.",
+            "La création de comptes est suspendue pour le moment. Laissez votre adresse e-mail sur la page de la liste d'attente : spocoi ouvrira le jour où 150 personnes seront sur la liste, et nous vous écrirons ce jour-là.",
         },
         {
           question: "Comment commencer ?",
@@ -551,9 +551,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Nachrichten pro Tag: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1.000. Sprachminuten pro Monat, sobald die Sprachfunktion verfügbar ist: SIMPLE 5, PLUS 25, ADVANCED 75; FREE enthält keine Sprachfunktion.",
         },
         {
-          question: "Was ist aus der Warteliste geworden?",
+          question: "Wie komme ich auf die Warteliste?",
           answer:
-            "Sie wurde geschlossen, als die Anmeldung geöffnet wurde. Wenn du auf der Warteliste warst, kannst du direkt ein Konto erstellen, mit derselben E-Mail-Adresse.",
+            "Neue Konten sind im Moment pausiert. Hinterlass deine E-Mail-Adresse auf der Seite der Warteliste: spocoi öffnet an dem Tag, an dem 150 Menschen auf der Liste stehen, und dann schreiben wir dir.",
         },
         {
           question: "Wie fange ich an?",
@@ -676,9 +676,9 @@ const QUICK_REPLY_CATEGORIES = {
             "Messaggi al giorno: FREE 30, SIMPLE 150, PLUS 400, ADVANCED 1.000. Minuti di voce al mese, quando la voce sarà disponibile: SIMPLE 5, PLUS 25, ADVANCED 75; FREE non include la voce.",
         },
         {
-          question: "Che fine ha fatto la lista d'attesa?",
+          question: "Come entro nella lista d'attesa?",
           answer:
-            "È stata chiusa quando si sono aperte le iscrizioni. Se ne facevi parte, puoi creare un account direttamente, con lo stesso indirizzo email.",
+            "I nuovi account sono in pausa per il momento. Lascia la tua e-mail nella pagina della lista d'attesa: spocoi apre il giorno in cui nella lista ci saranno 150 persone, e quel giorno ti scriviamo.",
         },
         {
           question: "Come inizio?",

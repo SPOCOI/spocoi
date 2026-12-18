@@ -61,7 +61,9 @@ Freemium, geo-adaptiv (Moldova / România / UE):
 
 **Preț AVANSAT majorat 22 septembrie 2026** (de la $14.99/$19.99/$29.99 la $17.99/$24.99/$34.99) — decizie bazată pe benchmarking competitori, verificare de affordability pe venit mediu MD/RO/UE și îmbunătățirea marjei (56.8%→64.0% MD). Testat acum fiindcă sunt aproape zero abonați AVANSAT existenți de perturbat; reversibil oricând (Stripe Price nou, fără impact pentru abonații deja existenți). Price ID-urile Stripe pentru toate 3 tier-uri (SIMPLU/PLUS/AVANSAT × MD/RO/UE) au fost recreate în contul de test `spocoi sandbox`, care nu avea niciun produs configurat anterior.
 
-Waitlist pe 3 niveluri: Fondator (primii 100), Pioneer (101–500), Early Adopter (501–1000). Peste poziția 1000, înscrierile rămân deschise, doar fără etichetă de tier (decizie 14 septembrie 2026).
+**Listă de așteptare redeschisă — decizie Daniel, 18 decembrie 2026** (înlocuiește nivelurile de mai jos cât timp e activă): pe durata promovării, conturile noi de pe site sunt oprite (`SIGNUPS_OPEN` în `src/lib/signups.ts`) și toate butoanele duc la `/waitlist`. Regula publică: spocoi se deschide în ziua în care sunt 150 de oameni pe listă. Bonus la deschidere, după poziție: locurile 1–50 primesc 3 luni de PLUS gratuit, 51–100 două luni, 101–150 o lună (`src/lib/waitlist-bonus.ts`); acordarea se face manual din admin. La fiecare înscriere pleacă un anunț la `hello@spocoi.com`. Textele publice spun „se deschide", nu „lansăm aplicațiile iOS și Android în aceeași zi" — publicarea în magazine depinde de Apple și Google.
+
+Istoric — waitlist pe 3 niveluri: Fondator (primii 100), Pioneer (101–500), Early Adopter (501–1000). Peste poziția 1000, înscrierile rămân deschise, doar fără etichetă de tier (decizie 14 septembrie 2026).
 
 ## Tech stack (produs, nu neapărat site-ul de marketing)
 

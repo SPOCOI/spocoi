@@ -5,6 +5,7 @@ import { resolvePricingRegion } from "@/lib/region";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 import { pageAlternates } from "@/lib/site";
+import { START_PATH } from "@/lib/signups";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
@@ -54,7 +55,7 @@ export default async function PricingPage({
       <section className="mx-auto max-w-3xl px-5 pb-24">
         <div className="rounded-2xl border border-line bg-surface p-7 text-sm leading-relaxed text-ink-soft">
           <strong className="text-ink">{t.noteStrong}</strong> {t.noteBody}{" "}
-          <Link href={localizedHref("/signup", locale)} className="underline hover:text-ink">
+          <Link href={localizedHref(START_PATH, locale)} className="underline hover:text-ink">
             {t.noteLink}
           </Link>{" "}
           {t.noteAfterLink}

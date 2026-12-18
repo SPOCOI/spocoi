@@ -2,7 +2,7 @@
 export const it = {
   nav: { features: "Cosa facciamo", pricing: "Prezzi", start: "Inizia gratis", login: "Accedi", menu: "Apri il menu", skip: "Vai al contenuto" },
   footer: {
-    blurb: "Senza costi alti, senza liste d'attesa, senza nessuno che ti metta fretta — solo una conversazione con un'IA empatica, ogni volta che ne hai bisogno.",
+    blurb: "Senza costi alti, senza nessuno che ti metta fretta — solo una conversazione con un'IA empatica, ogni volta che ne hai bisogno.",
     social: "Social",
     legal: "Note legali",
     privacy: "Informativa sulla privacy",
@@ -13,11 +13,11 @@ export const it = {
   home: {
     metaTitle: "spocoi — parla di ciò che ti pesa, in qualsiasi momento",
     metaDescription:
-      "spocoi è un'IA di supporto emotivo disponibile 24 ore su 24, 7 giorni su 7, in più lingue europee. Parla di ciò che ti pesa, senza liste d'attesa. Gratis, 30 messaggi al giorno.",
+      "spocoi è un'IA di supporto emotivo disponibile 24 ore su 24, 7 giorni su 7, in più lingue europee. Parla di ciò che ti pesa, senza appuntamento. Gratis, 30 messaggi al giorno.",
     heroTitle1: "Parla di ciò che ti pesa,",
     heroTitle2: "ogni volta che ne hai bisogno",
     heroSub:
-      "Per un buon aiuto psicologico spesso si aspetta a lungo, e può costare molto. spocoi ti ascolta ogni volta che ne hai bisogno, senza liste d'attesa e senza costi che non puoi permetterti.",
+      "Per un buon aiuto psicologico spesso si aspetta a lungo, e può costare molto. spocoi ti ascolta ogni volta che ne hai bisogno, senza appuntamento e senza costi che non puoi permetterti.",
     ctaStart: "Inizia gratis",
     ctaPricing: "Vedi i prezzi",
     heroNote: "Gratis, 30 messaggi al giorno. Non ti chiediamo la carta.",
@@ -114,6 +114,24 @@ export const it = {
     ],
     footnote: "I prezzi qui sopra sono quelli attuali, adattati alla tua regione.",
   },
+  waitlist: {
+    metaTitle: "Lista d'attesa — spocoi",
+    metaDescription: "Lascia la tua e-mail. Quando nella lista ci saranno 150 persone, apriamo spocoi il giorno stesso.",
+    title: "Apriamo a 150 iscritti",
+    sub: "spocoi apre il giorno in cui 150 persone saranno in questa lista. Lascia la tua e-mail e ti scriviamo quel giorno stesso.",
+    formPlaceholder: "tua-email@esempio.it",
+    formSubmit: "Iscrivimi",
+    formSubmitting: "Invio…",
+    formHint: "Ti scriviamo solo per l'apertura.",
+  bonus: "I primi 50 iscritti ricevono 3 mesi di PLUS gratis all'apertura. I 50 successivi ne ricevono 2, e i posti da 101 a 150 un mese.",
+    successTitle: "Sei nella lista.",
+    successBody: (email: string) => `Scriveremo a ${email} il giorno in cui spocoi apre.`,
+    alreadyTitle: "Sei già nella lista.",
+    alreadyBody: (email: string) => `${email} è già nella lista. Ti scriviamo il giorno dell'apertura.`,
+    errorBody: "Qualcosa è andato storto. Riprova.",
+    cta: "Entra nella lista d'attesa",
+    note: "Apriamo il giorno in cui gli iscritti saranno 150.",
+  },
   legal: {
     eyebrow: "Documento legale",
     draftNoticeStrong: "Documento in lavorazione",
@@ -168,7 +186,7 @@ export const it = {
     startChat: "Inizia una conversazione",
     recapTitle: "Ieri, in breve",
     recapDismiss: "Ho capito",
-    closing: "Per quanto oggi sia difficile, qui puoi parlarne. Senza liste d'attesa, senza fretta.",
+    closing: "Per quanto oggi sia difficile, qui puoi parlarne. Senza appuntamento, senza fretta.",
     accountLabel: "Il tuo account",
   },
   chat: {

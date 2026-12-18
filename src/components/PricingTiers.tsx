@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { PricingCheckoutButton } from "@/components/PricingCheckoutButton";
 import type { PaidTier } from "@/lib/stripe";
 import { priceTable } from "@/lib/pricing";
+import { START_PATH } from "@/lib/signups";
 
 export function PricingTiers({ region, locale }: { region: Region; locale: Locale }) {
   const t = getDictionary(locale).pricing;
@@ -65,7 +66,7 @@ export function PricingTiers({ region, locale }: { region: Region; locale: Local
               <div className="mt-auto pt-5">
                 {tier.id === "free" ? (
                   <Link
-                    href={localizedHref("/signup", locale)}
+                    href={localizedHref(START_PATH, locale)}
                     className="block w-full rounded-full border border-line px-5 py-2.5 text-center text-sm font-semibold text-ink transition-colors hover:bg-paper"
                   >
                     {t.freeButton}

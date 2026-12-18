@@ -17,6 +17,7 @@ import {
 import { checkAgeAndConsent } from "@/lib/age";
 import { recordAdultConfirmation } from "@/lib/adult-confirmation";
 import { closeAgeGate, isAgeGateClosed } from "@/lib/age-gate";
+import { SIGNUPS_OPEN } from "@/lib/signups";
 
 export type AuthResult = {
   status: "ok" | "confirm-email" | "error" | "rate-limited" | "consent-required" | "adults-only";
@@ -40,6 +41,8 @@ export async function signUp(
   specialCategoryConsent: boolean,
   addressForm: string | null = null,
 ): Promise<AuthResult> {
+  // Paused while the waitlist runs; the page redirects, this closes the action too.
+  if (!SIGNUPS_OPEN) return { status: "error" };
   // Adults only, plus explicit Art. 9(2)(a) consent to process
   // health-adjacent data (mood, memory entries, conversation content).
   // The form asks for a birth date without naming the threshold, and an

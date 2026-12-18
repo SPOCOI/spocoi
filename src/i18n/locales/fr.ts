@@ -2,7 +2,7 @@
 export const fr = {
   nav: { features: "Ce que nous faisons", pricing: "Tarifs", start: "Commencer gratuitement", login: "Se connecter", menu: "Ouvrir le menu", skip: "Aller au contenu" },
   footer: {
-    blurb: "Sans tarifs élevés, sans liste d'attente, à votre rythme — juste une conversation avec une IA à votre écoute, chaque fois que vous en avez besoin.",
+    blurb: "Sans tarifs élevés, à votre rythme — juste une conversation avec une IA à votre écoute, chaque fois que vous en avez besoin.",
     social: "Réseaux",
     legal: "Informations légales",
     privacy: "Politique de confidentialité",
@@ -13,11 +13,11 @@ export const fr = {
   home: {
     metaTitle: "spocoi — parlez de ce qui vous pèse, à tout moment",
     metaDescription:
-      "spocoi est une IA de soutien émotionnel, disponible 24 h/24 et 7 j/7 en plusieurs langues européennes. Parlez de ce qui vous pèse, sans liste d'attente. Gratuit, 30 messages par jour.",
+      "spocoi est une IA de soutien émotionnel, disponible 24 h/24 et 7 j/7 en plusieurs langues européennes. Parlez de ce qui vous pèse, sans rendez-vous. Gratuit, 30 messages par jour.",
     heroTitle1: "Parlez de ce qui vous pèse,",
     heroTitle2: "chaque fois que vous en avez besoin",
     heroSub:
-      "Pour une aide psychologique, il faut souvent attendre longtemps, et cela peut coûter cher. spocoi vous écoute chaque fois que vous en avez besoin, sans liste d'attente et à un prix qui reste abordable.",
+      "Pour une aide psychologique, il faut souvent attendre longtemps, et cela peut coûter cher. spocoi vous écoute chaque fois que vous en avez besoin, sans rendez-vous et à un prix qui reste abordable.",
     ctaStart: "Commencer gratuitement",
     ctaPricing: "Voir les tarifs",
     heroNote: "Gratuit, 30 messages par jour. Sans carte bancaire.",
@@ -114,6 +114,24 @@ export const fr = {
     ],
     footnote: "Les prix ci-dessus sont les prix actuels, adaptés à votre région.",
   },
+  waitlist: {
+    metaTitle: "Liste d'attente — spocoi",
+    metaDescription: "Laissez votre adresse e-mail. Quand 150 personnes seront sur la liste, nous ouvrirons spocoi le jour même.",
+    title: "Ouverture à 150 inscrits",
+    sub: "spocoi ouvrira le jour où 150 personnes seront sur cette liste. Laissez votre adresse e-mail et nous vous écrirons ce jour-là.",
+    formPlaceholder: "votre-email@exemple.com",
+    formSubmit: "M'inscrire",
+    formSubmitting: "Envoi…",
+    formHint: "Nous vous écrirons uniquement au sujet de l'ouverture.",
+  bonus: "Les 50 premiers inscrits recevront 3 mois de PLUS offerts à l'ouverture. Les 50 suivants, 2 mois, et les places 101 à 150, 1 mois.",
+    successTitle: "Vous êtes sur la liste.",
+    successBody: (email: string) => `Nous écrirons à ${email} le jour de l'ouverture de spocoi.`,
+    alreadyTitle: "Vous êtes déjà sur la liste.",
+    alreadyBody: (email: string) => `${email} est déjà sur la liste. Nous vous écrirons le jour de l'ouverture.`,
+    errorBody: "Une erreur s'est produite. Veuillez réessayer.",
+    cta: "Rejoindre la liste d'attente",
+    note: "Ouverture le jour où 150 personnes seront inscrites.",
+  },
   legal: {
     eyebrow: "Document juridique",
     draftNoticeStrong: "Document en cours de rédaction",
@@ -166,7 +184,7 @@ export const fr = {
     startChat: "Commencer une conversation",
     recapTitle: "Hier, en bref",
     recapDismiss: "C'est noté",
-    closing: "Aussi difficile que soit cette journée, vous pouvez en parler ici. Sans liste d'attente, à votre rythme.",
+    closing: "Aussi difficile que soit cette journée, vous pouvez en parler ici. Sans rendez-vous, à votre rythme.",
     accountLabel: "Votre compte",
   },
   chat: {

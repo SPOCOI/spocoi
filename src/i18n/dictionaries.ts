@@ -8,7 +8,7 @@ export const dictionaries = {
     nav: { features: "Ce facem", pricing: "Prețuri", start: "Începe gratuit", login: "Intră în cont", menu: "Deschide meniul", skip: "Sari la conținut" },
     footer: {
       blurb:
-        "Fără costuri mari, fără liste de așteptare, fără să fii repezit — doar o conversație cu un AI empatic, oricând ai nevoie.",
+        "Fără costuri mari, fără să fii repezit — doar o conversație cu un AI empatic, oricând ai nevoie.",
       social: "Social",
       legal: "Legal",
       privacy: "Politica de confidențialitate",
@@ -19,11 +19,11 @@ export const dictionaries = {
     home: {
       metaTitle: "spocoi — vorbește despre ce te apasă, oricând",
       metaDescription:
-        "spocoi e un AI de suport emoțional în română, disponibil 24/7. Vorbești despre ce te apasă, fără liste de așteptare. Gratuit, 30 de mesaje pe zi.",
+        "spocoi e un AI de suport emoțional în română, disponibil 24/7. Vorbești despre ce te apasă, fără programare. Gratuit, 30 de mesaje pe zi.",
       heroTitle1: "Vorbește despre ce te apasă,",
       heroTitle2: "oricând ai nevoie",
       heroSub:
-        "Un psiholog bun e scump și greu de găsit acasă. spocoi ascultă oricând ai nevoie, fără liste de așteptare și fără costuri pe care nu ți le permiți.",
+        "Un psiholog bun e scump și greu de găsit acasă. spocoi ascultă oricând ai nevoie, fără programare și fără costuri pe care nu ți le permiți.",
       ctaStart: "Începe gratuit",
       ctaPricing: "Vezi prețurile",
       heroNote: "Gratuit, 30 de mesaje pe zi. Nu îți cerem cardul.",
@@ -120,6 +120,24 @@ export const dictionaries = {
       ],
       footnote: "Prețurile de mai sus sunt cele curente, adaptate regiunii.",
     },
+    waitlist: {
+      metaTitle: "Listă de așteptare — spocoi",
+      metaDescription: "Lasă-ți adresa de e-mail. Când sunt 150 de oameni pe listă, deschidem spocoi în aceeași zi.",
+      title: "Deschidem la 150 de înscriși",
+      sub: "spocoi se deschide în ziua în care 150 de oameni sunt pe această listă. Lasă-ți adresa de e-mail și îți scriem chiar în ziua aceea.",
+      formPlaceholder: "adresa-ta@exemplu.com",
+      formSubmit: "Înscrie-mă",
+      formSubmitting: "Se trimite…",
+      formHint: "Îți scriem doar despre deschidere.",
+      bonus: "Primii 50 de înscriși primesc 3 luni de PLUS gratuit la deschidere. Următorii 50 primesc 2 luni, iar cei de pe locurile 101–150, o lună.",
+      successTitle: "Ești pe listă.",
+      successBody: (email: string) => `Îți scriem la ${email} în ziua în care se deschide spocoi.`,
+      alreadyTitle: "Ești deja pe listă.",
+      alreadyBody: (email: string) => `${email} este deja pe listă. Îți scriem în ziua deschiderii.`,
+      errorBody: "Ceva n-a mers. Încearcă din nou.",
+      cta: "Intră pe lista de așteptare",
+      note: "Deschidem în ziua în care se strâng 150 de înscriși.",
+    },
     legal: {
       eyebrow: "Document legal",
       draftNoticeStrong: "Document în lucru",
@@ -174,7 +192,7 @@ export const dictionaries = {
       startChat: "Începe o conversație",
       recapTitle: "Ieri, pe scurt",
       recapDismiss: "Am văzut",
-      closing: "Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără liste de așteptare, fără grabă.",
+      closing: "Oricât de greu ar fi azi, poți vorbi despre asta aici. Fără programare, fără grabă.",
       accountLabel: "Contul tău",
     },
     chat: {
@@ -352,7 +370,7 @@ export const dictionaries = {
   en: {
     nav: { features: "What we do", pricing: "Pricing", start: "Start free", login: "Sign in", menu: "Open menu", skip: "Skip to content" },
     footer: {
-      blurb: "No high fees, no waiting lists, no being rushed — just a conversation with an empathetic AI, whenever you need it.",
+      blurb: "No high fees, no being rushed — just a conversation with an empathetic AI, whenever you need it.",
       social: "Social",
       legal: "Legal",
       privacy: "Privacy Policy",
@@ -363,11 +381,11 @@ export const dictionaries = {
     home: {
       metaTitle: "spocoi — talk about what's weighing on you, anytime",
       metaDescription:
-        "spocoi is an emotional-support AI available 24/7 in Romanian and English. Talk about what's weighing on you, with no waiting list. Free, 30 messages a day.",
+        "spocoi is an emotional-support AI available 24/7 in Romanian and English. Talk about what's weighing on you, with no appointment. Free, 30 messages a day.",
       heroTitle1: "Talk about what's weighing on you,",
       heroTitle2: "whenever you need to",
       heroSub:
-        "A good therapist is expensive and hard to find at home. spocoi listens whenever you need it, with no waiting lists and no costs you can't afford.",
+        "A good therapist is expensive and hard to find at home. spocoi listens whenever you need it, with no appointments and no costs you can't afford.",
       ctaStart: "Start free",
       ctaPricing: "See pricing",
       heroNote: "Free, 30 messages a day. No card needed.",
@@ -464,6 +482,24 @@ export const dictionaries = {
       ],
       footnote: "The prices above are current, adapted to your region.",
     },
+    waitlist: {
+      metaTitle: "Waitlist — spocoi",
+      metaDescription: "Leave your email. When 150 people are on the list, we open spocoi the same day.",
+      title: "We open at 150",
+      sub: "spocoi opens the day 150 people are on this list. Leave your email and we will write to you that same day.",
+      formPlaceholder: "your-email@example.com",
+      formSubmit: "Join the list",
+      formSubmitting: "Sending…",
+      formHint: "We only write to you about the opening.",
+      bonus: "The first 50 people on the list get 3 months of PLUS free at opening. The next 50 get 2 months, and places 101–150 get 1 month.",
+      successTitle: "You are on the list.",
+      successBody: (email: string) => `We will write to ${email} the day spocoi opens.`,
+      alreadyTitle: "You are already on the list.",
+      alreadyBody: (email: string) => `${email} is already on the list. We will write to you on opening day.`,
+      errorBody: "Something went wrong. Please try again.",
+      cta: "Join the waitlist",
+      note: "We open the day 150 people are on the list.",
+    },
     legal: {
       eyebrow: "Legal document",
       draftNoticeStrong: "Work in progress",
@@ -516,7 +552,7 @@ export const dictionaries = {
       startChat: "Start a conversation",
       recapTitle: "Yesterday, in short",
       recapDismiss: "Got it",
-      closing: "However hard today is, you can talk about it here. No waiting lists, no rush.",
+      closing: "However hard today is, you can talk about it here. No appointments, no rush.",
       accountLabel: "Your account",
     },
     chat: {

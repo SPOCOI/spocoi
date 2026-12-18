@@ -7,6 +7,7 @@ import { CRISIS_ZONE_HEADER, getCrisisResources, resolveCrisisZoneHeader } from 
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, localizedHref, defaultLocale, type Locale } from "@/i18n/config";
 import { SITE_URL, pageAlternates } from "@/lib/site";
+import { SIGNUPS_OPEN, START_PATH } from "@/lib/signups";
 
 export async function generateMetadata({
   params,
@@ -26,6 +27,7 @@ export default async function Home({
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = getDictionary(locale).home;
+  const w = getDictionary(locale).waitlist;
 
   const headersList = await headers();
   const crisisZone = resolveCrisisZoneHeader(headersList.get(CRISIS_ZONE_HEADER));
@@ -87,10 +89,10 @@ export default async function Home({
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href={localizedHref("/signup", locale)}
+            href={localizedHref(START_PATH, locale)}
             className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03] sm:w-auto"
           >
-            {t.ctaStart}
+            {SIGNUPS_OPEN ? t.ctaStart : w.cta}
           </Link>
           <Link
             href={localizedHref("/pricing", locale)}
@@ -99,7 +101,7 @@ export default async function Home({
             {t.ctaPricing}
           </Link>
         </div>
-        <p className="mt-6 text-xs text-ink-faint">{t.heroNote}</p>
+        <p className="mt-6 text-xs text-ink-faint">{SIGNUPS_OPEN ? t.heroNote : w.note}</p>
         </div>
       </section>
 
@@ -195,10 +197,10 @@ export default async function Home({
         </h2>
         <p className="mx-auto mt-3 max-w-md text-ink-soft">{t.closingSub}</p>
         <Link
-          href={localizedHref("/signup", locale)}
+          href={localizedHref(START_PATH, locale)}
           className="mt-8 inline-block rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03]"
         >
-          {t.ctaCreate}
+          {SIGNUPS_OPEN ? t.ctaCreate : w.cta}
         </Link>
       </section>
     </>

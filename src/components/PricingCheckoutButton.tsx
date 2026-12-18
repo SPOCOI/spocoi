@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createCheckoutSession } from "@/app/actions/billing";
 import { localizedHref, type Locale } from "@/i18n/config";
 import type { PaidTier } from "@/lib/stripe";
+import { START_PATH } from "@/lib/signups";
 
 export function PricingCheckoutButton({
   tier,
@@ -34,7 +35,7 @@ export function PricingCheckoutButton({
     }
 
     if (result.message === "not-authenticated") {
-      router.push(localizedHref("/signup", locale));
+      router.push(localizedHref(START_PATH, locale));
       return;
     }
 

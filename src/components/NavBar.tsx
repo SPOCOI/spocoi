@@ -7,16 +7,18 @@ import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref, type Locale } from "@/i18n/config";
+import { SIGNUPS_OPEN, START_PATH } from "@/lib/signups";
 
 export function NavBar({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const t = getDictionary(locale).nav;
+  const startLabel = SIGNUPS_OPEN ? t.start : getDictionary(locale).waitlist.cta;
 
   const links = [
     { href: localizedHref("/#features", locale), label: t.features },
     { href: localizedHref("/pricing", locale), label: t.pricing },
   ];
-  const signupHref = localizedHref("/signup", locale);
+  const signupHref = localizedHref(START_PATH, locale);
   const loginHref = localizedHref("/login", locale);
   const homeHref = localizedHref("/", locale);
 
@@ -49,7 +51,7 @@ export function NavBar({ locale }: { locale: Locale }) {
             href={signupHref}
             className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-transform hover:scale-[1.03]"
           >
-            {t.start}
+            {startLabel}
           </Link>
         </div>
 
@@ -97,7 +99,7 @@ export function NavBar({ locale }: { locale: Locale }) {
             onClick={() => setOpen(false)}
             className="mt-1 rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-on-brand"
           >
-            {t.start}
+            {startLabel}
           </Link>
         </nav>
       )}

@@ -2,7 +2,7 @@
 export const de = {
   nav: { features: "Was wir tun", pricing: "Preise", start: "Kostenlos starten", login: "Anmelden", menu: "Menü öffnen", skip: "Zum Inhalt springen" },
   footer: {
-    blurb: "Keine hohen Kosten, keine Wartelisten, kein Zeitdruck – nur ein Gespräch mit einer einfühlsamen KI, wann immer du es brauchst.",
+    blurb: "Keine hohen Kosten, kein Zeitdruck – nur ein Gespräch mit einer einfühlsamen KI, wann immer du es brauchst.",
     social: "Social Media",
     legal: "Rechtliches",
     privacy: "Datenschutzerklärung",
@@ -13,11 +13,11 @@ export const de = {
   home: {
     metaTitle: "spocoi – sprich über das, was dich belastet, jederzeit",
     metaDescription:
-      "spocoi ist eine KI für emotionale Unterstützung, rund um die Uhr erreichbar und in mehreren europäischen Sprachen verfügbar. Sprich über das, was dich belastet, ohne Warteliste. Kostenlos, 30 Nachrichten pro Tag.",
+      "spocoi ist eine KI für emotionale Unterstützung, rund um die Uhr erreichbar und in mehreren europäischen Sprachen verfügbar. Sprich über das, was dich belastet, ohne Termin. Kostenlos, 30 Nachrichten pro Tag.",
     heroTitle1: "Sprich über das, was dich belastet,",
     heroTitle2: "wann immer du es brauchst",
     heroSub:
-      "Auf gute psychologische Hilfe wartet man oft lange, und sie kann teuer sein. spocoi hört zu, wann immer du es brauchst – ohne Warteliste und ohne Kosten, die du dir nicht leisten kannst.",
+      "Auf gute psychologische Hilfe wartet man oft lange, und sie kann teuer sein. spocoi hört zu, wann immer du es brauchst – ohne Termin und ohne Kosten, die du dir nicht leisten kannst.",
     ctaStart: "Kostenlos starten",
     ctaPricing: "Preise ansehen",
     heroNote: "Kostenlos, 30 Nachrichten pro Tag. Keine Kreditkarte nötig.",
@@ -114,6 +114,24 @@ export const de = {
     ],
     footnote: "Die Preise oben sind die aktuellen, angepasst an deine Region.",
   },
+  waitlist: {
+    metaTitle: "Warteliste — spocoi",
+    metaDescription: "Hinterlass deine E-Mail-Adresse. Sobald 150 Menschen auf der Liste stehen, öffnen wir spocoi noch am selben Tag.",
+    title: "Wir öffnen bei 150 Anmeldungen",
+    sub: "spocoi öffnet an dem Tag, an dem 150 Menschen auf dieser Liste stehen. Hinterlass deine E-Mail-Adresse, und wir schreiben dir noch am selben Tag.",
+    formPlaceholder: "deine-email@beispiel.de",
+    formSubmit: "Eintragen",
+    formSubmitting: "Wird gesendet…",
+    formHint: "Wir schreiben dir nur zur Eröffnung.",
+  bonus: "Die ersten 50 auf der Liste bekommen zur Eröffnung 3 Monate PLUS gratis. Die nächsten 50 bekommen 2 Monate, die Plätze 101 bis 150 einen Monat.",
+    successTitle: "Du stehst auf der Liste.",
+    successBody: (email: string) => `Wir schreiben an ${email}, sobald spocoi öffnet.`,
+    alreadyTitle: "Du stehst schon auf der Liste.",
+    alreadyBody: (email: string) => `${email} steht schon auf der Liste. Wir schreiben dir am Tag der Eröffnung.`,
+    errorBody: "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
+    cta: "Auf die Warteliste",
+    note: "Wir öffnen an dem Tag, an dem 150 Menschen eingetragen sind.",
+  },
   legal: {
     eyebrow: "Rechtliches Dokument",
     draftNoticeStrong: "Dokument in Arbeit",
@@ -166,7 +184,7 @@ export const de = {
     startChat: "Ein Gespräch beginnen",
     recapTitle: "Gestern, kurz gefasst",
     recapDismiss: "Gesehen",
-    closing: "Wie schwer der Tag heute auch ist, hier kannst du darüber sprechen. Ohne Wartelisten, ohne Eile.",
+    closing: "Wie schwer der Tag heute auch ist, hier kannst du darüber sprechen. Ohne Termin, ohne Eile.",
     accountLabel: "Dein Konto",
   },
   chat: {
